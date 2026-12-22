@@ -18,6 +18,8 @@ const HATS = {
   top: (a, b) => [tube(0.24, 0.27, 0.42, 0, 0.42, -0.02, a, 20), tube(0.46, 0.46, 0.045, 0, 0.2, -0.02, a, 24), tube(0.275, 0.28, 0.09, 0, 0.28, -0.02, b, 20)],
   guard: (a, b) => [tube(0.31, 0.32, 0.52, 0, 0.4, -0.02, a, 22), torus(0.325, 0.035, 0, 0.17, -0.02, b), torus(0.315, 0.03, 0, 0.64, -0.02, b), ball(0.07, 0, 0.46, 0.3, b), paint(new THREE.CapsuleGeometry(0.05, 0.2, 5, 10).translate(0, 0.76, 0.12), "#e2434f"), paint(new THREE.CylinderGeometry(0.3, 0.34, 0.03, 20, 1, false, -0.9, 1.8).translate(0, 0.165, 0.08), "#1b1626")],
   elf: (a, b) => [paint(new THREE.ConeGeometry(R + 0.02, 0.62, 20).translate(0, 0.42, -0.02), a), ball(0.075, 0, 0.75, -0.02, "#ffcf5a"), torus(R, 0.06, 0, 0.13, -0.015, b), ...[-1, 1].map((k) => paint(new THREE.ConeGeometry(0.08, 0.26, 10).rotateZ(-k * 1.35).translate(k * 0.42, 0.02, -0.02), "#f7d3b2"))],
+  non: (a, b) => [paint(new THREE.ConeGeometry(0.66, 0.42, 26).translate(0, 0.33, -0.02), a), paint(new THREE.TorusGeometry(0.655, 0.018, 6, 30).rotateX(Math.PI / 2).translate(0, 0.125, -0.02), b), ...[0.24, 0.42].map((r) => paint(new THREE.TorusGeometry(r + 0.012, 0.007, 5, 26).rotateX(Math.PI / 2).translate(0, 0.54 - r * 0.636, -0.02), "#d9b978"))],
+  cap: (a, b) => [paint(new THREE.SphereGeometry(R + 0.05, 22, 12, 0, 7, 0, Math.PI * 0.5).scale(1.04, 0.62, 1.12).translate(0, 0.13, 0), a), paint(new THREE.CylinderGeometry(0.31, 0.34, 0.035, 20, 1, false, -0.95, 1.9).translate(0, 0.14, 0.12), b), torus(R + 0.012, 0.03, 0, 0.13, -0.01, b), ball(0.03, 0, 0.35, 0, b)],
   beret: (a) => [paint(new THREE.SphereGeometry(0.36, 20, 12).scale(1, 0.38, 1).rotateZ(0.22).translate(-0.06, 0.29, -0.02), a), tube(0.02, 0.02, 0.09, -0.1, 0.45, -0.02, a, 6)],
   scarf: (a, b) => [paint(new THREE.SphereGeometry(R + 0.03, 22, 14, 0, 7, 0, Math.PI * 0.55).translate(0, 0.03, -0.045), a), ball(0.07, 0, -0.27, 0.13, a), ball(0.03, 0.12, 0.27, 0.23, b), ball(0.03, -0.12, 0.27, 0.23, b), ball(0.03, 0, 0.33, 0.17, b)],
 };
@@ -28,7 +30,7 @@ const HAIR = {
   bun: (c) => [ball(R + 0.012, 0, 0.035, -0.045, c, 0.97), ball(0.16, 0, 0.36, -0.16, c)],
 };
 /** Under a hat the hair lies flat: everything above the rim is pressed onto the head, so nothing sticks through. */
-const RIM = { beanie: 0.1, santa: 0.1, elf: 0.1, top: 0.19, guard: 0.15, beret: 0.24, scarf: 0 };
+const RIM = { beanie: 0.1, santa: 0.1, elf: 0.1, top: 0.19, guard: 0.15, beret: 0.24, scarf: 0, non: 0.14, cap: 0.1 };
 const flat = (list, hat) => { const rim = RIM[hat]; if (rim !== undefined) list.forEach((g) => { const p = g.attributes.position; for (let i = 0; i < p.count; i += 1) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), far = Math.hypot(x, y / 0.95, z); if (y > rim && far > R - 0.012) { const k = (R - 0.012) / far; p.setXYZ(i, x * k, y * k, z * k); } } }); return list; };
 const matter = new THREE.MeshLambertMaterial({ vertexColors: true });
 /** look: { coat, trim, knit, hat, hair, hairTone, skin, beard, glasses, apron, size }. The visitor (hero) has finer clothes, a scarf and a pompom that swing. */
@@ -40,7 +42,7 @@ export function buildPerson(first, hero = false, shadows = false) {
   for (let i = 0, at = body; hero && i < 4; i += 1) { at = part(at, i ? 0 : 0.12, i ? -0.17 : 1, i ? 0 : -0.3); tail.push(at); }
   const held = new THREE.Mesh(new THREE.SphereGeometry(0.1, 12, 10), new THREE.MeshLambertMaterial({ color: "#ffffff" })); held.position.y = -0.53; held.visible = false; arms[0].add(held);
   const wear = (l) => {
-    const set = (m, list) => { m.geometry = merge(list); };
+    const set = (m, list) => { m.geometry = merge(list); }, dark = new THREE.Color(l.coat || "#000").multiplyScalar(0.72), seam = `#${dark.getHexString()}`, long = l.lash || ["long", "bob", "bun"].includes(l.hair);
     if (l.ginger) { // a gingerbread man: flat, brown, iced
       const dough = "#b9733a", ice = "#fff6e6", flat = (r, x, y, z, c, h = 1) => paint(new THREE.SphereGeometry(r, 22, 14).scale(1, h, 0.42).translate(x, y, z), c);
       set(torso, [flat(0.4, 0, 0.72, 0, dough, 1.02), ball(0.055, 0, 0.6, 0.165, "#e2434f"), ball(0.055, 0, 0.78, 0.17, "#2fae74"), torus(0.2, 0.06, 0, 1.03, 0.01, "#e2434f"), box(0.12, 0.3, 0.05, 0.14, 0.88, 0.18, "#c5303c")]);
@@ -50,7 +52,8 @@ export function buildPerson(first, hero = false, shadows = false) {
     }
     set(torso, [paint(new THREE.LatheGeometry([[0, 0.36], [0.38, 0.38], [0.37, 0.5], [0.31, 0.74], [0.25, 0.94], [0.13, 1.03], [0, 1.03]].map(([x, y]) => new THREE.Vector2(x, y)), 26), l.coat), torus(0.365, 0.068, 0, 0.41, 0, l.trim), torus(0.18, 0.085, 0, 1.02, 0.01, l.knit),
       ...(l.apron ? [paint(new THREE.SphereGeometry(0.36, 18, 12, Math.PI * 0.18, Math.PI * 0.64, 0.9, 1.1).scale(1, 1, 1.02).translate(0, 0.62, 0.012), l.apron)] : [0.56, 0.71, 0.85].map((y, i) => ball(0.032, 0, y, [0.365, 0.33, 0.295][i], l.trim))),
-      ...(!hero ? [box(0.17, 0.44, 0.055, 0.12, 0.8, -0.27, l.knit), box(0.175, 0.07, 0.06, 0.12, 0.62, -0.27, l.trim)] : [
+      ...(!hero ? [box(0.17, 0.44, 0.055, 0.12, 0.8, -0.27, l.knit), box(0.175, 0.07, 0.06, 0.12, 0.62, -0.27, l.trim), torus(0.187, 0.024, 0, 1.055, 0.012, l.trim), torus(0.348, 0.02, 0, 0.6, 0, l.belt || seam), box(0.022, 0.5, 0.02, 0, 0.7, 0.332, seam).rotateX(0), ...[-1, 1].flatMap((k) => [paint(new THREE.BoxGeometry(0.13, 0.035, 0.03).rotateY(k * 0.55).translate(k * 0.2, 0.55, 0.3), seam), ball(0.012, k * 0.2, 0.535, 0.318, l.trim)]), ...(l.belt ? [box(0.09, 0.07, 0.03, 0, 0.6, 0.36, "#ffcf5a"), box(0.05, 0.035, 0.034, 0, 0.6, 0.363, l.belt)] : []),
+        ...(l.fur ? [torus(0.235, 0.1, 0, 0.98, 0, l.fur), ...Array.from({ length: 5 }, (_, i) => ball(0.06, 0, 0.88 - i * 0.11, 0.3 + i * 0.022, l.fur))] : []), ...(l.patch || []).map(([a, y, c], i) => paint(new THREE.BoxGeometry(0.13, 0.12, 0.02).rotateZ(0.2 - i * 0.3).translate(0, y, 0.345 - (y - 0.5) * 0.13).rotateY(a), c)), ...(l.extra || [])] : [
         ...[0.52, 0.66, 0.8].flatMap((y, i) => { const z = [0.375, 0.345, 0.31][i]; return [paint(new THREE.CapsuleGeometry(0.02, 0.1, 4, 8).rotateZ(Math.PI / 2).translate(0, y, z + 0.02), "#7d4c30"), ...[-1, 1].map((k) => paint(new THREE.TorusGeometry(0.04, 0.009, 5, 12).scale(1.5, 0.7, 1).translate(k * 0.085, y, z), "#5b3626"))]; }),
         ...[-1, 1].flatMap((k) => [box(0.15, 0.13, 0.03, k * 0.2, 0.55, 0.3, l.coat).rotateY(0), box(0.17, 0.035, 0.05, k * 0.2, 0.62, 0.3, l.trim)]), torus(0.186, 0.03, 0, 1.06, 0.012, l.trim), torus(0.193, 0.026, 0, 0.985, 0.012, l.trim),
         paint(new THREE.TorusGeometry(0.41, 0.022, 6, 30).scale(0.8, 1, 0.92).rotateZ(-0.72).translate(0.02, 0.74, 0), "#7d4c30"), box(0.12, 0.24, 0.3, 0.42, 0.5, -0.03, "#a5683a"), box(0.135, 0.12, 0.31, 0.425, 0.58, -0.03, "#8a5230"), paint(star(0.055, 0.02).rotateY(Math.PI / 2).translate(0.5, 0.56, -0.03), "#ffcf5a")]),
@@ -59,10 +62,12 @@ export function buildPerson(first, hero = false, shadows = false) {
       ...(hero ? [-1, 1].flatMap((k) => [[0.15, -0.05], [0.2, -0.035], [0.18, -0.075]].map(([x, y]) => ball(0.0085, k * x, y, 0.302 - (x - 0.15) * 0.75, "#c98058"))) : []),
       ...flat(HAIR[l.hair || "short"](l.hairTone), l.hat), ...(HATS[l.hat] ? HATS[l.hat](l.hatTone || l.knit, l.trim) : []),
       ...(l.beard ? [ball(0.2, 0, -0.24, 0.16, l.beard, 0.95), ball(0.13, -0.14, -0.17, 0.2, l.beard), ball(0.13, 0.14, -0.17, 0.2, l.beard), ball(0.075, -0.065, -0.095, 0.31, l.beard, 0.6), ball(0.075, 0.065, -0.095, 0.31, l.beard, 0.6)] : []),
+      ...(!hero && !l.beard ? [paint(new THREE.TorusGeometry(0.03, 0.006, 5, 10, Math.PI * 0.8).rotateZ(Math.PI * 1.1).translate(0.075, -0.1, 0.302), "#c97f5f")] : []), ...(long ? [-1, 1].flatMap((k) => [0, 1, 2].map((i) => paint(new THREE.CapsuleGeometry(0.0065, 0.032, 3, 5).rotateZ(-k * (0.5 + i * 0.4)).translate(k * (0.148 + i * 0.012), 0.062 - i * 0.017, 0.316 - i * 0.004), "#1b1626"))) : []), ...(l.old ? [-1, 1].flatMap((k) => [0, 1].map((i) => paint(new THREE.CapsuleGeometry(0.005, 0.045, 3, 5).rotateZ(Math.PI / 2 + k * (0.3 - i * 0.6)).translate(k * 0.225, 0.02 - i * 0.03, 0.262), "#c98a68"))) : []),
+      ...(l.moustache ? [-1, 1].map((k) => paint(new THREE.SphereGeometry(0.06, 12, 8).scale(1.5, 0.6, 0.7).rotateZ(-k * 0.3).translate(k * 0.075, -0.1, 0.32), l.moustache)) : []), ...(l.dust ? [[-0.2, -0.13], [0.16, 0.08]].map(([x, y]) => ball(0.02, x, y, 0.29 - Math.abs(x) * 0.15, "#a98a78", 0.7)) : []), ...(l.face || []),
       ...(l.glasses ? [...[-1, 1].map((s) => paint(new THREE.TorusGeometry(0.085, 0.014, 8, 22).translate(s * 0.125, 0.02, 0.335), "#2a2440")), box(0.08, 0.016, 0.016, 0, 0.03, 0.345, "#2a2440")] : [])]);
     set(eyes, [-1, 1].flatMap((s) => [paint(new THREE.SphereGeometry(0.047, 14, 12).scale(0.92, 1.4, 0.5).translate(s * 0.125, 0, 0.308), "#1b1626"), ball(0.017, s * 0.125 + 0.017, 0.026, 0.334, "#ffffff"), ball(0.008, s * 0.125 - 0.014, -0.024, 0.333, "#cfd8ff")]));
     set(mouth, [paint(new THREE.TorusGeometry(0.052, 0.012, 8, 18, Math.PI).rotateZ(Math.PI).translate(0, 0.022, 0.024), "#8e2f38")]);
-    arms.forEach((m) => set(m, [paint(new THREE.CapsuleGeometry(0.095, 0.25, 6, 14).translate(0, -0.17, 0), l.coat), torus(0.092, 0.038, 0, -0.33, 0, l.trim), ball(0.108, 0, -0.43, 0, l.knit)]));
+    arms.forEach((m, i) => set(m, [paint(new THREE.CapsuleGeometry(0.095, 0.25, 6, 14).translate(0, -0.17, 0), l.coat), torus(0.092, 0.038, 0, -0.33, 0, l.trim), ball(0.108, 0, -0.43, 0, l.knit), paint(new THREE.CapsuleGeometry(0.036, 0.05, 4, 8).rotateX(-0.6).translate(0, -0.4, 0.105), l.knit), torus(0.098, 0.018, 0, -0.375, 0, l.trim), ...(l.hold?.[i] || [])]));
     legs.forEach((m) => set(m, [tube(0.1, 0.1, 0.3, 0, -0.12, 0, "#33415f"), torus(0.105, 0.04, 0, -0.2, 0, l.trim), tube(0.115, 0.12, 0.17, 0, -0.29, 0, "#633a26"), paint(new THREE.SphereGeometry(0.128, 14, 10).scale(1, 0.62, 1.45).translate(0, -0.36, 0.06), "#633a26"), paint(new THREE.CylinderGeometry(0.118, 0.118, 0.03, 18).scale(1, 1, 1.4).translate(0, -0.42, 0.06), "#2f1d15")]));
     tail.forEach((m, i) => set(m, [box(0.17, 0.19, 0.055, 0, -0.085, 0, i % 2 ? l.trim : l.knit)])); group.scale.setScalar(l.size || 1);
   };

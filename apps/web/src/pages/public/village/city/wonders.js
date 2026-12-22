@@ -22,7 +22,7 @@ const WONDERS = {
 };
 /** Placed on a wide oval round village and city, each turned to face the middle. */
 export function buildWonders() {
-  const list = Object.values(WONDERS), order = [0, 7, 4, 1, 6, 3, 9, 2, 8, 5], parts = order.map((k, i) => { const a = ((i + 0.5) / order.length) * PI * 2, x = Math.sin(a) * 96, z = 56 + Math.cos(a) * 146; return merge(list[k]().map((g) => (g.index ? g.toNonIndexed() : g))).scale(0.76, 0.76, 0.76).rotateY(Math.atan2(-x, 56 + Math.cos(a) * 90 - z)).translate(x, 6.5, z); });
+  const list = Object.values(WONDERS), order = [0, 7, 6, 1, 4, 3, 9, 2, 8, 5], parts = order.map((k, i) => { const a = ((i + 0.5) / order.length) * PI * 2, x = Math.sin(a) * 96, z = 56 + Math.cos(a) * 146; return merge(list[k]().map((g) => (g.index ? g.toNonIndexed() : g))).scale(0.76, 0.76, 0.76).rotateY(Math.atan2(-x, 56 + Math.cos(a) * 90 - z)).translate(x, 6.5, z); });
   { const air = new THREE.Color("#c3d2f5"), q = new THREE.Color(); parts.forEach((g) => { const c = g.attributes.color; for (let i = 0; i < c.count; i += 1) { q.fromBufferAttribute(c, i).lerp(air, 0.22); c.setXYZ(i, q.r, q.g, q.b); } }); } // distance is blue
   const m = new THREE.Mesh(merge(parts), new THREE.MeshLambertMaterial({ vertexColors: true, fog: false })); m.matrixAutoUpdate = false; return m;
 }

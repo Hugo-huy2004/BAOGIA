@@ -1,14 +1,16 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { ArrowRight, ArrowUpRight, BookOpen, Camera, CircleHelp, DoorOpen, Map as MapIcon, Stamp, Volume2, VolumeX } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BookOpen, Camera, CircleHelp, DoorOpen, Eye, Map as MapIcon, Stamp, Volume2, VolumeX } from "lucide-react";
 import { API_BASE } from "../../../config/apiBase";
 import { servicePackages } from "../../../data/servicePackages";
 import { FREE_TOOLS as STALLS } from "../../../data/freeTools";
 import { KEEPER_NAMES, KEEPERS } from "./copy";
 import { Contact, Countdown, FILM, POSTER, Screen, shotUrl, WORKS } from "./parts";
 import Smoke from "./Smoke";
-import { Calendar, cityText, FestBar, GameCard, Giver, Hud, Passport, Result, Santa, townOf, useCity, Wardrobe } from "./city/panels";
+import { Calendar, cityText, ErrandBar, FestBar, Friend, GameCard, Giver, Hud, hush, Passport, Result, Santa, speakLine, townOf, useCity, Wardrobe } from "./city/panels";
+import { HEARTS } from "./city/folk";
+import { SHOPS } from "./city/tales.js";
 import { gameOf, medalOf } from "./city/plan";
 import { PLACES, placeOf } from "./world";
 
@@ -35,7 +37,7 @@ function Tune({ c, play }) {
 }
 
 export default function Game({ c, lang, onRead, onBroken }) {
-  const { t } = useTranslation(), k = cityText(lang), city = useCity(), [hud, setHud] = useState(null), [playing, setPlaying] = useState(null), [fest, setFest] = useState(null);
+  const { t } = useTranslation(), k = cityText(lang), city = useCity(), [hud, setHud] = useState(null), [playing, setPlaying] = useState(null), [fest, setFest] = useState(null), [errand, setErrand] = useState(null), [far, setFar] = useState(0), [eyes, setEyes] = useState(false);
   const names = KEEPER_NAMES[lang] || KEEPER_NAMES.en;
   const calm = useMemo(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches, []), [kept] = useState(() => { const old = store(session, KEEP); return old?.v === 2 ? old : null; });
   const [ready, setReady] = useState(false), [mode, setMode] = useState(kept ? "play" : "intro"), [sound, setSound] = useState(() => store(local, `${KEEP}-sound`) !== false);
@@ -51,7 +53,8 @@ export default function Game({ c, lang, onRead, onBroken }) {
   // Tiếng nói của người dẫn: mỗi dòng mới là một chuỗi âm
   useEffect(() => { if (panel?.kind === "npc") world.current?.say(panel.id, 9); }, [panel, line]);
   useEffect(() => { if (!toast) return undefined; const timer = setTimeout(() => setToast(null), toast.big === "count" ? 950 : toast.big ? 4200 : 2200); return () => clearTimeout(timer); }, [toast]);
-  live.current = { onBroken, panel, openPanel, setScreen, mode, say, c, room, stars, k, city, playing };
+  const look = (own) => { const i = world.current.view(own); setEyes(i === 3); say(k.views[i], "#ffcb6b"); };
+  live.current = { onBroken, panel, openPanel, setScreen, mode, say, c, room, stars, k, city, playing, sound, look };
 
   useEffect(() => {
     let dead = false, off = () => {};
@@ -66,18 +69,21 @@ export default function Game({ c, lang, onRead, onBroken }) {
         plus: (n) => now().say(n > 0 ? `+${n}` : `${n}s`, n > 0 ? "#ffe08a" : "#ff8f8f"), hud: setHud, play: (id) => { setPlaying(id); if (id === "deer") now().say(now().k.ride, "#ffcb6b"); },
         fest: (x) => { if (x?.end) now().say(now().k.fest[x.id][2].replace("{{n}}", x.n), "#ffe08a"); else { setFest(x); if (x?.begin) now().say(now().k.fest[x.id][0].split("\n"), "#ffe08a", true); } },
         result: ({ id, score, why }) => { const { city: box } = now(), old = box.save.best[id] || 0; box.score(id, score); now().openPanel({ kind: "result", id: `result-${id}`, game: id, score, why, fresh: score > old }); if (!box.save.full && medalOf(id, score) && !medalOf(id, old) && box.stamps === 7) { box.crown(); v.state.party = 30; now().say(now().k.full, "#ffe08a", true); } },
+        errand: setErrand, far: setFar, note: (text) => now().say(text, "#ffe08a"),
+        greet: (id, show) => { const { k: w, city: box, sound: loud } = now(), hi = w.folk.hi[id]; if (hi && box.save.met.includes(id)) { show(box.save.helped.includes(id) ? hi[2] : hi[1]); v.city.talk(id); } else { show(hi ? hi[0] : w.folk.host[id]); speakLine(world, lang, `${id}-hi`, id, loud); } },
+        helped: (id, by) => { const { city: box } = now(), fresh = !box.save.helped.includes(id); box.help(id); now().openPanel({ kind: "friend", id: by, thanks: id, by }); if (fresh && box.save.helped.length === HEARTS - 1) { v.state.party = 24; setTimeout(() => { if (!dead) now().say(now().k.folk.all, "#ffe08a", true); }, 2500); } },
         star: (score, left, over) => { setStars(over ? null : { score, left }); if (over) { const best = Math.max(score, store(local, `${KEEP}-stars`) || 0); store(local, `${KEEP}-stars`, best); now().openPanel({ kind: "stars", id: "stars", score, best }); } },
       } });
-      world.current = v; if (now().city.save.look) v.city?.wear(now().city.save.look); if (import.meta.env.DEV) window.__village = v;
+      world.current = v; if (now().city.save.look) v.city?.wear(now().city.save.look); v.city?.settle(now().city.save.helped); if (import.meta.env.DEV) window.__village = v;
       const save = () => { if (now().mode === "play" && !v.city?.ride) store(session, KEEP, { v: 2, ...v.keep() }); }, saving = setInterval(save, 4000);
       // Bàn phím
       const held = new Set(), MOVE = { KeyW: [0, 1], ArrowUp: [0, 1], KeyS: [0, -1], ArrowDown: [0, -1], KeyA: [-1, 0], ArrowLeft: [-1, 0], KeyD: [1, 0], ArrowRight: [1, 0] };
-      const push = () => { let x = 0, y = 0; for (const code of held) if (MOVE[code]) { x += MOVE[code][0]; y += MOVE[code][1]; } v.move(x, y, held.has("ShiftLeft") || held.has("ShiftRight")); };
+      const push = () => { let x = 0, y = 0, turn = 0; for (const code of held) if (MOVE[code]) { if (v.state.view === 3 && MOVE[code][0] && code.startsWith("Arrow")) { turn += MOVE[code][0]; continue; } x += MOVE[code][0]; y += MOVE[code][1]; } v.state.in.turn = turn; v.move(x, y, held.has("ShiftLeft") || held.has("ShiftRight")); };
       const typing = (e) => e.target.closest?.("input, textarea, select, details[open], [role=menu]") || e.metaKey || e.ctrlKey || e.altKey;
       const down = (e) => {
         if (now().mode !== "play" || typing(e)) return; const onButton = e.target.closest?.("a, button, summary");
         if (e.code === "Escape" && now().panel) { now().openPanel(null); return; }
-        if (MOVE[e.code]) { e.preventDefault(); if (now().panel?.kind === "result") return; if (now().panel) now().openPanel(null); held.add(e.code); push(); if (!e.repeat) v.key(e.code); } else if (e.code.startsWith("Shift")) { held.add(e.code); push(); } else if (e.code === "Space" && !onButton) { e.preventDefault(); v.lift(true); if (!e.repeat && !now().panel && !v.key(e.code)) v.jump(); } else if (/^Digit[1-4]$/.test(e.code) && !e.repeat) v.key(e.code); else if (e.code === "KeyV" && !e.repeat && !now().panel) now().say(now().k.views[v.view()], "#ffcb6b"); else if (e.code === "Escape" && v.city?.ride) v.city.quit(); else if (e.code === "KeyE" && !e.repeat && !v.city?.ride) { if (now().panel) now().next?.(); else v.act(); } else if (e.code === "KeyF" && !e.repeat && !now().panel) v.toss();
+        if (MOVE[e.code]) { e.preventDefault(); if (now().panel?.kind === "result") return; if (now().panel) now().openPanel(null); held.add(e.code); push(); if (!e.repeat) v.key(e.code); } else if (e.code.startsWith("Shift")) { held.add(e.code); push(); } else if (e.code === "Space" && !onButton) { e.preventDefault(); v.lift(true); if (!e.repeat && !now().panel && !v.key(e.code)) v.jump(); } else if (/^Digit[1-4]$/.test(e.code) && !e.repeat) v.key(e.code); else if ((e.code === "KeyV" || e.code === "KeyC") && !e.repeat && !now().panel) now().look(e.code === "KeyV"); else if (e.code === "Escape" && v.city?.ride) v.city.quit(); else if (e.code === "KeyE" && !e.repeat && !v.city?.ride) { if (now().panel) now().next?.(); else v.act(); } else if (e.code === "KeyF" && !e.repeat && !now().panel) v.toss();
       };
       const up = (e) => { held.delete(e.code); push(); if (e.code === "Space") v.lift(false); }, blur = () => { held.clear(); push(); v.lift(false); save(); };
       // Kéo để nhìn quanh, bấm để đi tới
@@ -99,7 +105,7 @@ export default function Game({ c, lang, onRead, onBroken }) {
   useEffect(() => { if (!ready) return undefined; world.current?.rest(Boolean(screen)); if (screen) world.current?.sound(false); return () => { if (screen) world.current?.sound(sound); }; }, [screen, ready, sound]);
 
   const begin = (far) => { if (far === true) { setMode("play"); world.current?.sound(sound); world.current?.begin(); world.current?.city?.enter(); return; } setMode("play"); world.current?.sound(sound); world.current?.begin(); setTimeout(() => say(`${c.keys[0][0]}: ${c.keys[0][1]}`, "#ffcb6b"), 1700); };
-  const flip = () => { store(local, `${KEEP}-sound`, !sound); setSound(!sound); };
+  const flip = () => { hush(); store(local, `${KEEP}-sound`, !sound); setSound(!sound); };
   const lead = (id) => { openPanel(null); world.current?.lead(id); };
   const game = (id) => { if (id === "tune") { openPanel({ kind: "tune", id: "tune" }); return; } openPanel(null); if (id === "stars") world.current?.stars(); else if (id === "tree") world.current?.again(); else world.current?.bells(); };
 
@@ -114,7 +120,7 @@ export default function Game({ c, lang, onRead, onBroken }) {
   else if (kind === "stall") { const s = STALLS.find((x) => x.id === id); title = s.name; sub = c.places.market; tone = placeOf("market").tone; lines = [s.about[lang] || s.about.en]; end = <a className="vl-go" href={s.href} target="_blank" rel="noreferrer">{c.open} {s.name}<ArrowUpRight size={18} aria-hidden="true" /></a>; }
   else if (kind === "work") { const w = WORKS.find((x) => x.id === id); title = w.title; sub = c.places.works; tone = placeOf("works").tone; lines = [t(`projectsPage.items.${id}.tagline`, w.tagline)]; end = <div className="vl-row">{w.embed && <button type="button" className="vl-go" onClick={() => setScreen({ title: w.title, src: w.url })}>{c.tryIt}<ArrowRight size={18} aria-hidden="true" /></button>}<Link className={w.embed ? "vl-quiet" : "vl-go"} to={`/project/${id}`}>{c.view}</Link>{!w.embed && w.url && <a className="vl-quiet" href={w.url} target="_blank" rel="noreferrer">{c.site}<ArrowUpRight size={16} aria-hidden="true" /></a>}</div>; }
   else if (kind === "map") { title = c.map; lines = [c.mapLede]; end = placeList; }
-  else if (kind === "help") { title = c.help; end = <><Keys c={{ keys: [...c.keys, ...k.keys] }} /><div className="vl-row"><button type="button" className="vl-quiet" onClick={onRead}>{c.quiet}</button>{c.legal.map(([to, name]) => <Link key={to} className="vl-quiet" to={to}>{name}</Link>)}</div></>; }
+  else if (kind === "help") { title = c.help; end = <><Keys c={{ keys: [...c.keys, ...k.keys] }} /><div className="vl-row"><button type="button" className="vl-quiet" onClick={onRead}>{c.quiet}</button>{c.legal.map(([to, name]) => <Link key={to} className="vl-quiet" to={to}>{name}</Link>)}</div><p className="vl-note"><a href="https://elevenlabs.io" target="_blank" rel="noreferrer">{k.folk.credit}</a></p></>; }
   else if (kind === "win") { title = c.winTitle; lines = [c.winLede]; end = <Games c={c} onPick={game} />; }
   else if (kind === "stars") { title = c.starEnd; lines = [<span key="s" className="vl-big">{panel.score} {c.stars}</span>, ]; sub = `${c.best}: ${panel.best}`; end = <Games c={c} onPick={game} />; }
   else if (kind === "tune") { [title] = c.games.tune; end = <Tune c={c} play={(i) => world.current?.note(i)} />; }
@@ -126,12 +132,14 @@ export default function Game({ c, lang, onRead, onBroken }) {
   else if (kind === "giver") { [title, sub] = k.giver; tone = "#ff5f62"; end = <Giver k={k} city={city} onOpen={() => world.current?.city.give()} onWear={(i) => world.current?.city.wear(i)} />; }
   else if (kind === "calendar") { [title] = k.calendar; tone = "#5fe08f"; end = <Calendar k={k} city={city} />; }
   else if (kind === "wardrobe") { [title] = k.wardrobe; tone = "#c78bff"; end = <Wardrobe k={k} city={city} onWear={(i) => world.current?.city.wear(i)} />; }
+  else if (kind === "friend") { [title, sub] = k.folk.who[id]; tone = "#ff9ab0"; end = <Friend key={panel.thanks || id} k={k} lang={lang} id={id} thanks={panel.thanks} by={panel.by} city={city} world={world} sound={sound} job={errand?.id} onAsk={(x) => { openPanel(null); world.current?.city.ask(x); }} />; }
+  else if (kind === "shop") { const shop = SHOPS[lang] || SHOPS.en, [name, about, ...goods] = shop[id]; title = name; tone = "#ffb65c"; lines = [about]; end = <><ul className="vl-goods">{goods.map(([thing, price]) => <li key={thing}><b>{thing}</b>{price && <span>{price} 🍬</span>}</li>)}</ul>{id === "tech" ? <Link className="vl-go" to="/#web">{k.slideSite}<ArrowRight size={18} aria-hidden="true" /></Link> : <p className="vl-note">{shop.note}</p>}</>; }
   else if (kind === "goat" || kind === "church") { [title, sub, lines] = k[kind]; }
   else if (kind === "board") { title = k.board; tone = "#5fb4ff"; lines = [k.boardLede]; end = <div className="vl-row"><Link className="vl-go" to="/#web">{k.slideSite}<ArrowRight size={18} aria-hidden="true" /></Link>{STALLS.map((x) => <a key={x.id} className="vl-quiet" href={x.href} target="_blank" rel="noreferrer">{x.name}<ArrowUpRight size={16} aria-hidden="true" /></a>)}</div>; }
   const more = line < lines.length - 1; live.current.next = () => (more ? setLine(line + 1) : openPanel(null));
-  const label = near && (near.kind === "game" ? fill(k.act.game, k.games[near.id]) : k.act[near.kind] ? k.act[near.kind] : near.kind === "npc" ? fill(c.act.npc, nameOf(near.id)) : near.kind === "stall" ? fill(c.act.stall, STALLS.find((s) => s.id === near.id)?.name) : near.kind === "work" ? fill(c.act.work, WORKS.find((w) => w.id === near.id)?.title) : near.kind === "poster" ? `${c.act.poster}: ${posters(near.id.split(":")[0])[+near.id.split(":")[1]]?.title.replace(/[.。]$/, "")}` : c.act[near.kind]);
+  const label = near && (near.kind === "friend" ? fill(k.folk.talk, k.folk.who[near.id][0]) : near.kind === "pick" ? k.folk.pick[near.id.replace(/\d/, "")] : near.kind === "shop" ? `${(SHOPS[lang] || SHOPS.en).see}: ${(SHOPS[lang] || SHOPS.en)[near.id][0]}` : near.kind === "game" ? fill(k.act.game, k.games[near.id]) : k.act[near.kind] ? k.act[near.kind] : near.kind === "npc" ? fill(c.act.npc, nameOf(near.id)) : near.kind === "stall" ? fill(c.act.stall, STALLS.find((s) => s.id === near.id)?.name) : near.kind === "work" ? fill(c.act.work, WORKS.find((w) => w.id === near.id)?.title) : near.kind === "poster" ? `${c.act.poster}: ${posters(near.id.split(":")[0])[+near.id.split(":")[1]]?.title.replace(/[.。]$/, "")}` : c.act[near.kind]);
 
-  const tools = [[[Stamp, k.passport, () => openPanel(kind === "passport" ? null : { kind: "passport", id: "passport" })], [MapIcon, c.map, () => openPanel(kind === "map" ? null : { kind: "map", id: "map" })], [CircleHelp, c.help, () => openPanel(kind === "help" ? null : { kind: "help", id: "help" })]], [[Camera, k.view, () => say(k.views[world.current.view()], "#ffcb6b")], [sound ? Volume2 : VolumeX, sound ? c.soundOff : c.soundOn, flip, sound], [BookOpen, c.quiet, onRead]]];
+  const tools = [[[Stamp, k.passport, () => openPanel(kind === "passport" ? null : { kind: "passport", id: "passport" })], [MapIcon, c.map, () => openPanel(kind === "map" ? null : { kind: "map", id: "map" })], [CircleHelp, c.help, () => openPanel(kind === "help" ? null : { kind: "help", id: "help" })]], [[Eye, k.eyes, () => look(true), eyes], [Camera, k.view, () => look(false)], [sound ? Volume2 : VolumeX, sound ? c.soundOff : c.soundOn, flip, sound], [BookOpen, c.quiet, onRead]]];
   return (
     <div className={`vl is-game${ready ? " is-ready" : ""}${panel ? " has-panel" : ""}`} data-lg-off>
       <canvas ref={canvasRef} className="vl-canvas" aria-label={c.meta} role="img" />
@@ -151,8 +159,9 @@ export default function Game({ c, lang, onRead, onBroken }) {
       </Smoke>}
 
       {mode === "play" && ready && <>
-        {hud && !panel && <Hud k={k} hud={hud} onQuit={() => world.current?.city.quit()} />}{fest && !panel && !hud && <FestBar k={k} fest={fest} />}{playing === "deer" && !panel && <button type="button" className="vl-prompt" onClick={() => world.current?.act()}><kbd>E</kbd>{k.act.down}</button>}
-        <div className="vl-colours" hidden={Boolean(hud || fest)} role="img" aria-label={`${c.found}: ${found.length}/${PLACES.length}`}>{PLACES.map((p) => <i key={p.id} style={{ "--tone": p.tone }} data-found={found.includes(p.id) || undefined} />)}</div>
+        {eyes && !panel && !hud && <i className="vl-cross" aria-hidden="true" />}
+        {hud && !panel && <Hud k={k} hud={hud} onQuit={() => world.current?.city.quit()} />}{errand && !panel && !hud && !fest && <ErrandBar k={k} errand={errand} far={far} onDrop={() => world.current?.city.drop()} />}{fest && !panel && !hud && <FestBar k={k} fest={fest} />}{playing === "deer" && !panel && <button type="button" className="vl-prompt" onClick={() => world.current?.act()}><kbd>E</kbd>{k.act.down}</button>}
+        <div className="vl-colours" hidden={Boolean(hud || fest || errand)} role="img" aria-label={`${c.found}: ${found.length}/${PLACES.length}`}>{PLACES.map((p) => <i key={p.id} style={{ "--tone": p.tone }} data-found={found.includes(p.id) || undefined} />)}</div>
         {tools.map((side, i) => <div key={i} className={`vl-tools-bar is-${i ? "right" : "left"}`}>{side.map(([Icon, name, act, on]) => <button key={name} type="button" aria-label={name} title={name} aria-pressed={on} onClick={(e) => { act(); e.currentTarget.blur(); }}><Icon size={20} aria-hidden="true" /></button>)}</div>)}
         {room && !panel && <button type="button" className="vl-leave" onClick={() => world.current?.leave()}><DoorOpen size={19} aria-hidden="true" />{c.leave}</button>}
         {near && !panel && !stars && !hud && <button type="button" className="vl-prompt" onClick={() => world.current?.act()}><kbd>E</kbd>{label}</button>}
