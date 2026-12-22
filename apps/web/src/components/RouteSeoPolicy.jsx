@@ -17,12 +17,9 @@ const MEMBER_TITLES = {
 
 const PUBLIC_PATHS = new Set([
   "/introduction",
-  "/services",
   "/faq",
   "/privacy-policy",
   "/terms",
-  "/radio",
-  "/aura",
 ]);
 
 const setMeta = (name, content) => {
@@ -44,7 +41,7 @@ export default function RouteSeoPolicy() {
 
   useEffect(() => {
     const isPublicBio = pathname.startsWith("/bio/");
-    const isPublic = pathname === "/" || PUBLIC_PATHS.has(pathname) || pathname.startsWith("/project") || isPublicBio;
+    const isPublic = pathname === "/" || PUBLIC_PATHS.has(pathname) || pathname.startsWith("/project") || pathname.startsWith("/services") || isPublicBio;
     const robots = isPublic ? INDEX_ROBOTS : PRIVATE_ROBOTS;
 
     setMeta("robots", robots);

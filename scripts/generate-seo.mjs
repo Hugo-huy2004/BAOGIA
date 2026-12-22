@@ -9,14 +9,10 @@
  * interactive app is unchanged.
  *
  * All copy comes from apps/web/src/i18n/locales/vi/translation.json — the author's own
- * strings. Nothing here writes marketing copy or prices; prices are read from
- * servicePkg.items.*.price — the SAME source the live /services page renders —
- * so what a crawler is told can never drift from what a visitor is shown.
+ * strings (trang chủ lấy từ village/copy.js, cùng nguồn với bản đọc thường).
  *
- * (Trước 2026-09-23 phần này đọc `servicesPage.plans`, một bảng giá cũ không
- * còn hiển thị ở đâu. Google, xem trước liên kết Zalo/Facebook và các bot AI
- * vì thế quảng cáo "Website Một Trang 1.490.000đ" trong khi trang thật báo
- * 1.900.000 – 3.900.000₫. Đừng nối lại nguồn cũ đó.)
+ * Trang công khai chỉ GIỚI THIỆU (22/12/2026): không giá, không Offer trong
+ * schema, không đặt mua. Đừng thêm lại khi chưa khai báo Bộ Công Thương.
  *
  * Outputs: dist/<route>/index.html, dist/sitemap.xml, dist/llms.txt
  */
@@ -24,9 +20,9 @@ import fs from "node:fs";
 import { createHash } from "node:crypto";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { PUBLIC_TOOLS } from "../apps/web/src/config/publicTools.js";
-import { priceCurrency, servicePackages } from "../apps/web/src/data/servicePackages.js";
-import { SERVICE_ADDONS, addonPath } from "../apps/web/src/data/serviceAddons.js";
+import { FREE_TOOLS } from "../apps/web/src/data/freeTools.js";
+import { COPY as VILLAGE } from "../apps/web/src/pages/public/village/copy.js";
+import { servicePackages } from "../apps/web/src/data/servicePackages.js";
 import { projects } from "../apps/web/src/data/projects.js";
 import { profileSkills, skillsCopy } from "../apps/web/src/data/profileSkills.js";
 
@@ -35,33 +31,18 @@ const isPortfolio = process.env.SITE_TARGET === "portfolio";
 const DIST = path.join(ROOT, isPortfolio ? "apps/web/dist-portfolio" : "apps/web/dist");
 const ORIGIN = isPortfolio ? "https://portfolio.hugowishpax.studio" : "https://www.hugowishpax.studio";
 
-/** Bốn gói kèm giá, đọc từ cùng nguồn với trang thật. Gói báo giá riêng không
- *  có mức trần nên chỉ in một con số. */
-// Chỉ đọc SỐ ĐẦU TIÊN: bản en/zh ghi "₫5,690,000 (≈ $219)" — gộp mọi chữ số sẽ ra 5690000219.
-const digitsOf = (display) => {
-  const m = String(display || "").match(/\d[\d.,\s]*\d|\d/);
-  return m ? Number(m[0].replace(/[^\d]/g, "")) : undefined;
-};
-
+/** Ba gói kèm phạm vi: thời gian · số trang · bảo hành. */
 const planList = (tr) =>
-  servicePackages.map((pkg) => {
-    const price = tr.servicePkg.items[pkg.id].price;
-    return {
-      name: `${pkg.name} — ${tr.servicePkg.items[pkg.id].title}`,
-      price: price.to ? `${price.from} – ${price.to}` : price.from,
-      // Gói miễn phí có `to` là thời hạn ("365 ngày"), không phải tiền — đọc nó
-      // như một con số sẽ kéo sập khoảng giá của cả trang.
-      free: false,
-      // Một dòng phạm vi cho llms.txt: thời gian · số trang · bảo hành.
-      scope: [
-        tr.servicePkg.compare.cells.time?.[pkg.id],
-        tr.servicePkg.compare.cells.pages?.[pkg.id],
-        tr.servicePkg.stats.warrantyValue?.[pkg.id],
-      ].filter(Boolean).join(" · "),
-      min: digitsOf(price.from),
-      max: digitsOf(price.to) || digitsOf(price.from),
-    };
-  });
+  servicePackages.map((pkg) => ({
+    slug: pkg.slug,
+    name: `${pkg.name} — ${tr.servicePkg.items[pkg.id].title}`,
+    lede: tr.servicePkg.items[pkg.id].lede,
+    scope: [
+      tr.servicePkg.compare.cells.time?.[pkg.id],
+      tr.servicePkg.compare.cells.pages?.[pkg.id],
+      tr.servicePkg.stats.warrantyValue?.[pkg.id],
+    ].filter(Boolean).join(" · "),
+  }));
 
 
 /**
@@ -119,7 +100,7 @@ if (!isPortfolio) fs.writeFileSync(path.join(DIST, "app-shell.html"), sourceTemp
 const ogImage = (file, type, width, height) => ({ url: `${ORIGIN}${file}`, type, width, height });
 const OG = {
   default: ogImage("/og-image.png", "image/png", 1106, 672),
-  services: ogImage("/og/services.jpeg", "image/jpeg", 1200, 630),
+  services: ogImage("/og/village.jpg", "image/jpeg", 1200, 630),
   edu: ogImage("/og/edu.jpeg", "image/jpeg", 1200, 630),
 };
 function ogImageFor(base) {
@@ -151,15 +132,11 @@ function buildLocale(lang, prefix, { emit = true, only = null } = {}) {
       fs.readFileSync(path.join(ROOT, `apps/web/src/i18n/locales/${lang}/translation.json`), "utf8"),
     );
 
-  /** "Từ 1.490.000đ" → 1490000. Schema.org needs a number, not the display string. */
-  /** Số tiền máy đọc cho một gói: 0 nếu miễn phí, mức sàn nếu là khoảng. */
-  const offerAmount = (plan) => (plan.free ? 0 : plan.min);
-
   const esc = (s) =>
     String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;");
 
-  /** Tên gói + giá, lấy đúng nguồn mà trang /services đang hiển thị. */
+  /** Tên gói và phạm vi, lấy đúng nguồn mà trang /services đang hiển thị. */
   const plans = planList(t);
 
   const faqs = (t.faqPage.faqs || []).map(({ question, answer }) => ({ question, answer }));
@@ -168,13 +145,34 @@ function buildLocale(lang, prefix, { emit = true, only = null } = {}) {
   // `body` returns the static block injected into #root. Keep it to real copy the
   // author already wrote plus internal links — thin templated filler is what gets
   // a site classified as doorway pages.
-  const GATE_NOTE = {
-    open: "Dùng tự do, không cần tài khoản.",
-    level: "Chơi ngay không cần tài khoản. Mở màn mới cần tài khoản sinh viên Hugo Studio.",
-    result: "Dùng thử không cần tài khoản. Để nhận và lưu kết quả, cần tài khoản đã xác minh email học sinh/sinh viên.",
-  };
+  const village = VILLAGE[lang];
+  const toolList = FREE_TOOLS.map((tool) => ({ ...tool, text: tool.about[lang] || tool.about.en }));
 
   const routes = [
+    // Trang chủ của Hugo Studio: phần chữ của ngôi làng, để máy tìm kiếm và trợ lý AI đọc được mà không cần 3D.
+    ...(isPortfolio ? [] : [{
+      path: "/",
+      title: village.seoTitle,
+      description: village.meta,
+      keywords: t.servicesPage.meta.keywords,
+      body: () =>
+        `<h1>Hugo Studio</h1><p>${esc(village.plainLede)}</p>` +
+        `<h2>${esc(village.shops)}</h2>` + plans.map((p) => `<h3><a href="${prefix}/services/${p.slug}">${esc(p.name)}</a></h3><p>${esc(p.lede)}</p>`).join("") +
+        `<h2>${esc(village.market)}</h2><ul>${toolList.map((tool) => `<li><a href="${tool.href}">${esc(tool.name)}</a>: ${esc(tool.text)}</li>`).join("")}</ul>` +
+        `<h2>${esc(village.works)}</h2><ul>${projects.map((pr) => `<li><a href="${prefix}/project/${pr.id}">${esc(pr.title)}</a>: ${esc(item(pr.id, "tagline", pr.tagline))}</li>`).join("")}</ul>` +
+        faqs.slice(0, 3).map((f) => `<h2>${esc(f.question)}</h2><p>${esc(f.answer)}</p>`).join("") +
+        `<p>${esc(village.note)}</p>`,
+      schema: () => ({
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        name: village.market,
+        itemListElement: toolList.map((tool, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          item: { "@type": "WebApplication", name: tool.name, url: tool.href, description: tool.text, applicationCategory: tool.id === "education" ? "EducationalApplication" : "UtilitiesApplication", operatingSystem: "Web", isAccessibleForFree: true, publisher: { "@id": `${ORIGIN}/#organization` } },
+        })),
+      }),
+    }]),
     {
       path: "/introduction",
       title: t.intro.cine.meta.title,
@@ -197,59 +195,17 @@ function buildLocale(lang, prefix, { emit = true, only = null } = {}) {
       body: () =>
         `<h1>${esc(h1of(t.servicesPage.meta.title))}</h1>` +
         `<p>${esc(t.servicesPage.meta.description)}</p>` +
-        `<ul>${plans.map((p) => `<li>${esc(p.name)} — ${esc(p.price)}</li>`).join("")}</ul>`,
-      extraSchema: () => {
-        // Khoảng giá của cả studio: sàn thấp nhất tới TRẦN cao nhất, bỏ gói miễn phí.
-        const paid = plans.filter((p) => !p.free && p.min);
-        const amounts = [...paid.map((p) => p.min), ...paid.map((p) => p.max)];
-        return [
-          {
-            "@context": "https://schema.org",
-            "@type": "ProfessionalService",
-            "@id": `${ORIGIN}/#studio`,
-            name: "Hugo Studio",
-            url: `${ORIGIN}/`,
-            image: `${ORIGIN}/og-image.png`,
-            description: t.servicesPage.meta.description,
-            // Mọi bản đều niêm yết VNĐ; en/zh kèm "≈ $…" tham khảo cho khách nước ngoài.
-            ...(lang === "vi" ? { areaServed: { "@type": "Country", name: "Việt Nam" } } : {}),
-            availableLanguage: ["vi", "en", "zh"],
-            priceRange: `${Math.min(...amounts).toLocaleString("vi-VN")}₫ – ${Math.max(...amounts).toLocaleString("vi-VN")}₫`,
-          },
-          {
-            "@context": "https://schema.org",
-            "@type": "BreadcrumbList",
-            itemListElement: [
-              { "@type": "ListItem", position: 1, name: "Hugo Studio", item: `${ORIGIN}/` },
-              { "@type": "ListItem", position: 2, name: "Dịch vụ & báo giá", item: `${ORIGIN}/services` },
-            ],
-          },
-        ];
-      },
+        plans.map((p) => `<h2><a href="${prefix}/services/${p.slug}">${esc(p.name)}</a></h2><p>${esc(p.lede)}</p><p>${esc(p.scope)}</p>`).join("") +
+        `<h2>${esc(t.servicePkg.page.processTitle)}</h2><ol>${t.servicePkg.page.process.map((s) => `<li><strong>${esc(s.title)}</strong> ${esc(s.body)}</li>`).join("")}</ol>`,
       schema: () => ({
         "@context": "https://schema.org",
         "@type": "Service",
-        name: lang === "en" ? "Freelance website and landing page development" : "Thiết kế website",
-        provider: lang === "en"
-          ? { "@type": "Person", name: "Hugo Wishpax", jobTitle: "Freelance Web Developer", url: `${ORIGIN}/en/introduction` }
-          : { "@type": "Organization", name: "Hugo Studio", url: ORIGIN },
-        ...(lang === "en" ? {} : { areaServed: { "@type": "Country", name: "Vietnam" } }),
-        hasOfferCatalog: {
-          "@type": "OfferCatalog",
-          name: "Bảng giá dịch vụ website",
-          itemListElement: plans.map((p) => ({
-            "@type": "Offer",
-            itemOffered: { "@type": "Service", name: p.name },
-            priceCurrency: priceCurrency(lang),
-            description: p.price,
-            priceSpecification: {
-              "@type": "PriceSpecification",
-              priceCurrency: priceCurrency(lang),
-              price: offerAmount(p),
-              valueAddedTaxIncluded: true,
-            },
-          })),
-        },
+        name: t.servicePkg.page.schemaName,
+        serviceType: t.servicePkg.page.schemaName,
+        provider: { "@id": `${ORIGIN}/#organization` },
+        areaServed: { "@type": "Country", name: "Vietnam" },
+        availableLanguage: ["vi", "en", "zh"],
+        url: `${ORIGIN}${prefix}/services`,
       }),
     },
     {
@@ -283,7 +239,7 @@ function buildLocale(lang, prefix, { emit = true, only = null } = {}) {
       path: "/terms",
       title: "Điều Khoản Sử Dụng | Hugo Studio",
       description:
-        "Điều kiện sử dụng Hugo Studio: tài khoản và độ tuổi, điểm JOY, nội dung bạn đăng, ủng hộ, dịch vụ trả phí và giới hạn trách nhiệm.",
+        "Điều kiện sử dụng Hugo Studio: tài khoản và độ tuổi, điểm JOY, nội dung bạn đăng, ủng hộ và giới hạn trách nhiệm.",
       body: () =>
         `<h1>Điều khoản sử dụng</h1>` +
         `<p>${esc("Phạm vi dịch vụ, quyền với nội dung người dùng đăng tải, quy trình báo cáo vi phạm bản quyền, quy định về JOY và thanh toán.")}</p>`,
@@ -372,9 +328,7 @@ function buildLocale(lang, prefix, { emit = true, only = null } = {}) {
   for (const pkg of servicePackages) {
     const it = t.servicePkg.items[pkg.id];
     const cells = t.servicePkg.compare.cells;
-    const price = it.price.to ? `${it.price.from} – ${it.price.to}` : it.price.from;
     const facts = [
-      [t.servicePkg.stats.price, price],
       [t.servicePkg.stats.time, cells.time[pkg.id]],
       [t.servicePkg.stats.pages, cells.pages[pkg.id]],
       [t.servicePkg.stats.warranty, t.servicePkg.stats.warrantyValue[pkg.id]],
@@ -383,41 +337,28 @@ function buildLocale(lang, prefix, { emit = true, only = null } = {}) {
     routes.push({
       path: `/services/${pkg.slug}`,
       title: it.seo?.title || `${pkg.name} — ${it.title} | Hugo Studio`,
-      description: it.seo?.description || `${it.lede} ${price}.`,
+      description: it.seo?.description || it.lede,
       keywords: it.seo?.keywords || `${pkg.name}, ${t.servicesPage.meta.keywords}`,
       body: () =>
         `<h1>${esc(pkg.name)} — ${esc(it.title)}</h1><p>${esc(it.lede)}</p>` +
         `<ul>${facts.map(([k, v]) => `<li>${esc(k)}: ${esc(v)}</li>`).join("")}</ul>` +
         `<h2>${esc(t.servicePkg.detail.includesTitle)}</h2>` +
         `<ul>${includes.map((x) => `<li><strong>${esc(x.title)}</strong> ${esc(x.body)}</li>`).join("")}</ul>` +
-        `<h2>${esc(t.servicePkg.detail.priceTitle)}</h2><p>${esc(it.price.note)}</p>` +
-        `<h2>${esc(t.servicePkg.detail.extraFeesTitle)}</h2>` +
-        `<ul>${SERVICE_ADDONS.map((ad) => { const b = t.servicePkg.addonItems[ad.id]; return `<li><a href="${prefix}${addonPath(ad)}">${esc(b.name)}</a> (${esc(b.for)}): ${esc(b.price)}</li>`; }).join("")}</ul>` +
-        `<h2>${esc(t.servicePkg.detail.unitsTitle)}</h2>` +
-        `<ul>${t.servicePkg.addons.units.map((u) => `<li>${esc(u.title)}: ${esc(u.price)}</li>`).join("")}</ul>` +
         `<h2>${esc(t.servicePkg.detail.excludesTitle)}</h2>` +
         `<ul>${t.servicePkg.excludes.map((x) => `<li><strong>${esc(x.title)}</strong> ${esc(x.body)}</li>`).join("")}</ul>` +
         `<h2>${esc(t.servicePkg.warrantyTerms.title)}</h2>` +
         `<ul>${t.servicePkg.warrantyTerms.lines.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>` +
         `<h2>${esc(t.servicePkg.warrantyExclusions.title)}</h2>` +
         `<ul>${t.servicePkg.warrantyExclusions.lines.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>` +
-        `<h2>${esc(t.servicePkg.feedback.title)}</h2>` +
-        `<ul>${t.servicePkg.feedback.rules.map((r) => `<li><strong>${esc(r.title)}</strong> ${esc(r.body)}</li>`).join("")}</ul>` +
         (it.faq || []).map((f) => `<h2>${esc(f.question)}</h2><p>${esc(f.answer)}</p>`).join("") +
-        `<p><a href="${prefix}/services#dat-lich">${esc(t.servicePkg.detail.closingCta)}</a> · <a href="${prefix}/services">${esc(t.servicePkg.detail.backToAll)}</a></p>`,
+        `<p><a href="${prefix}/services">${esc(t.servicePkg.detail.backToAll)}</a></p>`,
       schema: () => ({
         "@context": "https://schema.org",
         "@type": "Service",
         name: `${pkg.name} — ${it.title}`,
         description: it.lede,
-        provider: { "@id": `${ORIGIN}/#studio` },
+        provider: { "@id": `${ORIGIN}/#organization` },
         url: `${ORIGIN}${prefix}/services/${pkg.slug}`,
-        offers: {
-          "@type": "Offer",
-          priceCurrency: priceCurrency(lang),
-          description: price,
-          ...(digitsOf(it.price.from) ? { price: digitsOf(it.price.from) } : {}),
-        },
       }),
       extraSchema: () => (it.faq?.length
         ? [{
@@ -433,79 +374,15 @@ function buildLocale(lang, prefix, { emit = true, only = null } = {}) {
     });
   }
 
-  // Trang từng gói lẻ /services/add-ons/<slug>: link Hugo copy gửi khách, nên bot và
-  // xem trước liên kết Zalo/Facebook phải đọc được đủ giá và điều khoản.
-  for (const ad of SERVICE_ADDONS) {
-    const b = t.servicePkg.addonItems[ad.id];
-    const pg = t.servicePkg.addonPage;
-    const li = (arr) => `<ul>${arr.map((x) => `<li>${typeof x === "string" ? esc(x) : `<strong>${esc(x.title)}</strong> ${esc(x.body || x.price || "")}`}</li>`).join("")}</ul>`;
-    routes.push({
-      path: addonPath(ad),
-      title: b.seo?.title || `${b.name} — ${b.price} | Hugo Studio`,
-      keywords: b.seo?.keywords,
-      // Mô tả đầy đủ quá 200 (chữ Hán tính 2) thì rút về câu "cần khi nào" + giá.
-      description: b.seo?.description || ([...`${b.when} ${b.lede}`].reduce((n, ch) => n + (/[\u3000-\u9fff\uff00-\uffef]/.test(ch) ? 2 : 1), 0) <= 200
-        ? `${b.when} ${b.lede}`
-        : `${b.when} ${pg.priceLabel}: ${b.price}.`),
-      body: () =>
-        `<h1>${esc(b.name)}</h1><p>${esc(b.when)}</p><p>${esc(b.lede)}</p>` +
-        `<p>${esc(pg.priceLabel)}: ${esc(b.price)}${b.priceNote ? ` — ${esc(b.priceNote)}` : ""} · ${esc(pg.timeLabel)}: ${esc(b.time)} · ${esc(pg.periodLabel)}: ${esc(b.warranty.period)}</p>` +
-        `<h2>${esc(pg.includesTitle)}</h2>${li(b.includes)}` +
-        `<h2>${esc(pg.stepsTitle)}</h2>${li(b.steps || [])}` +
-        `<h2>${esc(pg.excludesTitle)}</h2>${li(b.excludes)}` +
-        `<h2>${esc(pg.priceTitle)}</h2>${li(b.priceRows || [{ title: b.name, price: b.price }])}` +
-        (b.extras?.length ? `<h2>${esc(pg.extrasTitle)}</h2>${li(b.extras)}` : "") +
-        `<h2>${esc(pg.warrantyTitle)}</h2>${li(b.warranty.lines)}` +
-        `<h2>${esc(pg.exclusionsTitle)}</h2>${li(b.exclusions)}` +
-        `<p><a href="${prefix}/services#dat-lich">${esc(pg.cta)}</a> · <a href="${prefix}/services">${esc(pg.back)}</a></p>`,
-      schema: () => ({
-        "@context": "https://schema.org",
-        "@type": "Service",
-        name: b.name,
-        description: b.lede,
-        provider: { "@id": `${ORIGIN}/#studio` },
-        url: `${ORIGIN}${prefix}${addonPath(ad)}`,
-        offers: { "@type": "Offer", priceCurrency: priceCurrency(lang), description: b.price, ...(digitsOf(b.price) && !/%/.test(b.price) ? { price: digitsOf(b.price) } : {}) },
-      }),
-    });
-  }
-
-  // Every standalone app gets its own indexable page. Adding a tool to the
-  // registry in apps/web/src/config/publicTools.js is enough — nothing here needs editing.
-  for (const [slug, tool] of Object.entries(PUBLIC_TOOLS)) {
-    routes.push({
-      path: `/${slug}`,
-      title: tool.title,
-      description: tool.description,
-      priority: "0.7",
-      body: () =>
-        `<h1>${esc(tool.heading)}</h1><p>${esc(tool.summary)}</p>` +
-        `<p>${esc(GATE_NOTE[tool.gate])}</p>`,
-      schema: () => ({
-        "@context": "https://schema.org",
-        "@type": "WebApplication",
-        name: tool.heading,
-        url: `${ORIGIN}/${slug}`,
-        applicationCategory: "UtilitiesApplication",
-        operatingSystem: "Web",
-        browserRequirements: "Requires JavaScript",
-        description: tool.description,
-        isAccessibleForFree: true,
-        offers: { "@type": "Offer", price: 0, priceCurrency: "VND" },
-        publisher: { "@id": `${ORIGIN}/#studio` },
-      }),
-    });
-  }
-
   // ── Per-route static HTML ─────────────────────────────────────────────────────
   const navLabels = {
-    vi: ["Giới thiệu", "Dịch vụ & báo giá", "Câu hỏi thường gặp", "Đặt lịch", "Quyền lợi sinh viên", "Bảo mật"],
-    en: ["About", "Services & pricing", "FAQ", "Start a conversation", "Student benefits", "Privacy"],
-    zh: ["介绍", "服务与价格", "常见问题", "开始沟通", "学生权益", "隐私"],
+    vi: ["Giới thiệu", "Dịch vụ", "Câu hỏi thường gặp", "Dự án", "Bảo mật"],
+    en: ["About", "Services", "FAQ", "Projects", "Privacy"],
+    zh: ["介绍", "服务", "常见问题", "项目", "隐私"],
   }[lang];
   const NAV = isPortfolio
     ? `<nav><a href="${prefix}/">Hugo Wishpax</a> · <a href="${prefix}/project">${esc(t.projectsPage.title)}</a> · <a href="/cv/index.html">CV</a> · <a href="https://www.hugowishpax.studio/">${navLabels[1]}</a></nav>`
-    : `<nav style="margin-top:2.5rem;display:flex;flex-wrap:wrap;gap:1rem;font-size:0.9rem"><a href="https://portfolio.hugowishpax.studio${prefix}/">${navLabels[0]}</a><a href="${prefix}/">${navLabels[1]}</a><a href="${prefix}/faq">${navLabels[2]}</a><a href="${prefix}/services#dat-lich">${navLabels[3]}</a><a href="${prefix}/privacy-policy">${navLabels[5]}</a></nav>`;
+    : `<nav style="margin-top:2.5rem;display:flex;flex-wrap:wrap;gap:1rem;font-size:0.9rem"><a href="${prefix}/">Hugo Studio</a><a href="${prefix}/services">${navLabels[1]}</a><a href="${prefix}/project">${navLabels[3]}</a><a href="${prefix}/faq">${navLabels[2]}</a><a href="https://portfolio.hugowishpax.studio${prefix}/">${navLabels[0]}</a><a href="/privacy-policy">${navLabels[4]}</a></nav>`;
 
   // Scoped so it cannot leak into the React tree that replaces this block.
   const BLOCK_CSS =
@@ -527,7 +404,7 @@ function buildLocale(lang, prefix, { emit = true, only = null } = {}) {
     .filter((r) => isPortfolio
       ? r.path === "/introduction" || r.path === "/project" || r.path.startsWith("/project/")
       : r.path !== "/introduction")
-    .map((r) => ({ ...r, path: r.path === (isPortfolio ? "/introduction" : "/services") ? "/" : r.path }));
+    .map((r) => ({ ...r, path: isPortfolio && r.path === "/introduction" ? "/" : r.path }));
   for (const r of (emit ? siteRoutes : []).filter((r) => !only || only.has(r.path))) {
     const url = ORIGIN + prefix + r.path;
     let html = template.replace(/<html lang="[^"]*"/, `<html lang="${lang}"`);
@@ -768,35 +645,20 @@ const tVI = JSON.parse(
 );
 const plans = planList(tVI);
 const faqs = (tVI.faqPage.faqs || []).map(({ question, answer }) => ({ question, answer }));
-// Bản tiếng Anh cho trợ lý AI khi khách quốc tế hỏi — cùng nguồn trang /en (VNĐ, kèm USD tham khảo).
+// Bản tiếng Anh cho trợ lý AI khi khách quốc tế hỏi, cùng nguồn trang /en.
 const tEN = JSON.parse(fs.readFileSync(path.join(ROOT, "apps/web/src/i18n/locales/en/translation.json"), "utf8"));
-const enPricing =
-  `## Pricing in English (for clients outside Vietnam; prices in VND, US$ figures approximate)\n\n` +
-  servicePackages.map((p) => {
-    const it = tEN.servicePkg.items[p.id];
-    const price = it.price.to ? `${it.price.from} – ${it.price.to}` : it.price.from;
-    return `- [${p.name}](${ORIGIN}/en/services/${p.slug}): ${price} — ${it.seo?.description || it.lede}`;
-  }).join("\n") + "\n\n" +
-  `### Add-ons\n\n` +
-  SERVICE_ADDONS.map((ad) => {
-    const b = tEN.servicePkg.addonItems[ad.id];
-    return `- [${b.name}](${ORIGIN}/en${addonPath(ad)}) (${b.for}): ${b.price} — ${b.when} Warranty: ${b.warranty.period}.`;
-  }).join("\n") + "\n\n" +
-  `### ${tEN.servicePkg.warrantyTerms.title}\n\n${tEN.servicePkg.warrantyTerms.lines.map((l) => `- ${l}`).join("\n")}\n\n` +
-  `### ${tEN.servicePkg.warrantyExclusions.title}\n\n${tEN.servicePkg.warrantyExclusions.lines.map((l) => `- ${l}`).join("\n")}\n\n`;
+const enPlans = planList(tEN);
+const bullets = (rows) => rows.map((r) => `- ${r}`).join("\n");
 fs.writeFileSync(
   path.join(DIST, "llms.txt"),
-  `# Hugo Wishpax / Hugo Studio\n\n` +
-    `> Hugo Wishpax is a software engineer and product builder. Hugo Studio is the product lab and portfolio behind the work. He is open to software engineering internships, junior roles and freelance web projects.\n\n` +
-    `## Start here\n\n- [Portfolio and CV](https://portfolio.hugowishpax.studio/en/)\n- [English freelance services](${ORIGIN}/en/services)\n- [Selected projects](${ORIGIN}/en/project)\n\n` +
-    `## Hugo Studio services\n\n> ${tVI.servicesPage.meta.description}\n\n` +
-    enPricing +
-    `## Bảng giá\n\n${plans.map((p) => `- ${p.name}: ${p.price}${p.scope ? ` — ${p.scope}` : ""}`).join("\n")}\n\n` +
-    `## Gói lẻ\n\n${SERVICE_ADDONS.map((ad) => { const b = tVI.servicePkg.addonItems[ad.id]; return `- [${b.name}](${ORIGIN}${addonPath(ad)}) (${b.for}): ${b.price} — ${b.when} Bảo hành: ${b.warranty.period}.`; }).join("\n")}\n\n` +
-    `## Đơn giá lẻ\n\n${tVI.servicePkg.addons.units.map((u) => `- ${u.title}: ${u.price}`).join("\n")}\n\n` +
-    `## ${tVI.servicePkg.warrantyTerms.title}\n\n${tVI.servicePkg.warrantyTerms.lines.map((l) => `- ${l}`).join("\n")}\n\n` +
-    `## ${tVI.servicePkg.warrantyExclusions.title}\n\n${tVI.servicePkg.warrantyExclusions.lines.map((l) => `- ${l}`).join("\n")}\n\n` +
-    `Giá niêm yết bằng VNĐ ở mọi ngôn ngữ; bản tiếng Anh/Trung (${ORIGIN}/en/services) là giá cho khách nước ngoài, kèm số USD quy đổi chỉ để tham khảo.\n\n` +
+  `# Hugo Studio\n\n` +
+    `> Hugo Studio is a personal, nonprofit project by Hugo Wishpax, a software engineer in Saigon, Vietnam. It introduces hand-coded website design and three free tools: Education, QR Hugo and Kairo. The site only introduces: it sells nothing and takes no payment.\n\n` +
+    `## Start here\n\n- [Home](${ORIGIN}/en/)\n- [Services](${ORIGIN}/en/services)\n- [Projects](${ORIGIN}/en/project)\n- [Questions and answers](${ORIGIN}/en/faq)\n- [Portfolio and CV of Hugo Wishpax](https://portfolio.hugowishpax.studio/en/)\n\n` +
+    `## Free tools\n\n${bullets(FREE_TOOLS.map((tool) => `[${tool.name}](${tool.href}): ${tool.about.en}`))}\n\n` +
+    `## Website services\n\n${bullets(enPlans.map((p) => `[${p.name}](${ORIGIN}/en/services/${p.slug}): ${p.lede} (${p.scope})`))}\n\n` +
+    `## Questions\n\n${tEN.faqPage.faqs.map((f) => `### ${f.question}\n${f.answer}`).join("\n\n")}\n\n` +
+    `## Tiện ích miễn phí\n\n${bullets(FREE_TOOLS.map((tool) => `[${tool.name}](${tool.href}): ${tool.about.vi}`))}\n\n` +
+    `## Dịch vụ làm website\n\n${bullets(plans.map((p) => `[${p.name}](${ORIGIN}/services/${p.slug}): ${p.lede} (${p.scope})`))}\n\n` +
     `## Trang\n\n${routes.map((r) => `- [${r.title}](${ORIGIN}${r.path}): ${r.description}`).join("\n")}\n\n` +
     `## Câu hỏi thường gặp\n\n${faqs.map((f) => `### ${f.question}\n${f.answer}`).join("\n\n")}\n`,
 );
@@ -838,25 +700,16 @@ if (JSON.stringify(vercel.rewrites) !== JSON.stringify(next)) {
   console.log(`SEO: vercel.json cập nhật ${generated.length} rewrite trang tĩnh.`);
 }
 
-// ── Guard: meta must not advertise a price the pricing page no longer offers ──
-// index.html's description is hand-written, so it silently goes stale whenever
-// the author re-prices. Fail loudly instead of shipping a wrong price to Google.
-const priceTokens = template.match(/\b\d{2,3}k\b/gi) || [];
-const livePrices = plans.map((p) => p.price).join(" ").replace(/[.\s]/g, "");
-const stale = priceTokens.filter((tok) => {
-  const digits = tok.toLowerCase().replace("k", "");
-  return !livePrices.includes(digits + "000");
-});
+// ── Guard: trang công khai chỉ giới thiệu, không được lọt giá ra ngoài ────────
+const priced = isPortfolio ? [] : perLocale.flatMap(({ prefix, routes: list }) => list.map((r) => prefix + r.path)).filter((p) =>
+  /\d\s?₫|₫\s?\d|"@type":"Offer"/.test(fs.readFileSync(path.join(DIST, p.replace(/^\//, ""), "index.html"), "utf8")));
 
 console.log(
   `SEO: ${routes.length} trang × ${LOCALES.length} ngôn ngữ = ${urls.length} URL trong sitemap, llms.txt đã ghi.`,
 );
-if (stale.length) {
-  console.warn(
-    `SEO WARNING: index.html meta quotes ${[...new Set(stale)].join(", ")} ` +
-      `but servicePkg.items.*.price has ${plans.map((p) => p.price).join(", ")}. ` +
-      `Update the meta description in index.html.`,
-  );
+if (priced.length) {
+  console.error(`SEO: trang công khai còn ghi giá: ${priced.join(", ")}`);
+  process.exit(1);
 }
 
 // Each deployment advertises only its own sitemap and purpose.

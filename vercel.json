@@ -85,17 +85,17 @@
     },
     {
       "source": "/booking",
-      "destination": "/services#dat-lich",
+      "destination": "/services#lien-he",
       "permanent": true
     },
     {
       "source": "/en/booking",
-      "destination": "/en/services#dat-lich",
+      "destination": "/en/services#lien-he",
       "permanent": true
     },
     {
       "source": "/zh/booking",
-      "destination": "/zh/services#dat-lich",
+      "destination": "/zh/services#lien-he",
       "permanent": true
     },
     {
@@ -125,21 +125,6 @@
       "permanent": true
     },
     {
-      "source": "/services",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/en/services",
-      "destination": "/en/",
-      "permanent": true
-    },
-    {
-      "source": "/zh/services",
-      "destination": "/zh/",
-      "permanent": true
-    },
-    {
       "source": "/student-pricing",
       "destination": "/services",
       "permanent": true
@@ -152,6 +137,41 @@
     {
       "source": "/zh/student-pricing",
       "destination": "/zh/services",
+      "permanent": true
+    },
+    {
+      "source": "/services/add-ons/:slug",
+      "destination": "/services",
+      "permanent": true
+    },
+    {
+      "source": "/en/services/add-ons/:slug",
+      "destination": "/en/services",
+      "permanent": true
+    },
+    {
+      "source": "/zh/services/add-ons/:slug",
+      "destination": "/zh/services",
+      "permanent": true
+    },
+    {
+      "source": "/radio",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/radio/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/aura",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/aura/:path*",
+      "destination": "/",
       "permanent": true
     }
   ],
@@ -171,6 +191,10 @@
     {
       "source": "/",
       "destination": "/index.html"
+    },
+    {
+      "source": "/services",
+      "destination": "/services/index.html"
     },
     {
       "source": "/faq",
@@ -225,32 +249,12 @@
       "destination": "/services/hugo-flow-plus/index.html"
     },
     {
-      "source": "/services/add-ons/domain-setup",
-      "destination": "/services/add-ons/domain-setup/index.html"
-    },
-    {
-      "source": "/services/add-ons/seo",
-      "destination": "/services/add-ons/seo/index.html"
-    },
-    {
-      "source": "/services/add-ons/flow-care-plan",
-      "destination": "/services/add-ons/flow-care-plan/index.html"
-    },
-    {
-      "source": "/services/add-ons/support",
-      "destination": "/services/add-ons/support/index.html"
-    },
-    {
-      "source": "/radio",
-      "destination": "/radio/index.html"
-    },
-    {
-      "source": "/aura",
-      "destination": "/aura/index.html"
-    },
-    {
       "source": "/en/",
       "destination": "/en/index.html"
+    },
+    {
+      "source": "/en/services",
+      "destination": "/en/services/index.html"
     },
     {
       "source": "/en/faq",
@@ -297,24 +301,12 @@
       "destination": "/en/services/hugo-flow-plus/index.html"
     },
     {
-      "source": "/en/services/add-ons/domain-setup",
-      "destination": "/en/services/add-ons/domain-setup/index.html"
-    },
-    {
-      "source": "/en/services/add-ons/seo",
-      "destination": "/en/services/add-ons/seo/index.html"
-    },
-    {
-      "source": "/en/services/add-ons/flow-care-plan",
-      "destination": "/en/services/add-ons/flow-care-plan/index.html"
-    },
-    {
-      "source": "/en/services/add-ons/support",
-      "destination": "/en/services/add-ons/support/index.html"
-    },
-    {
       "source": "/zh/",
       "destination": "/zh/index.html"
+    },
+    {
+      "source": "/zh/services",
+      "destination": "/zh/services/index.html"
     },
     {
       "source": "/zh/faq",
@@ -359,22 +351,6 @@
     {
       "source": "/zh/services/hugo-flow-plus",
       "destination": "/zh/services/hugo-flow-plus/index.html"
-    },
-    {
-      "source": "/zh/services/add-ons/domain-setup",
-      "destination": "/zh/services/add-ons/domain-setup/index.html"
-    },
-    {
-      "source": "/zh/services/add-ons/seo",
-      "destination": "/zh/services/add-ons/seo/index.html"
-    },
-    {
-      "source": "/zh/services/add-ons/flow-care-plan",
-      "destination": "/zh/services/add-ons/flow-care-plan/index.html"
-    },
-    {
-      "source": "/zh/services/add-ons/support",
-      "destination": "/zh/services/add-ons/support/index.html"
     },
     {
       "source": "/member",

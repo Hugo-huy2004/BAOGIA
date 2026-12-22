@@ -2,6 +2,7 @@
 // Introduction only: no prices, no ordering, no payment.
 export const COPY = {
   vi: {
+    seoTitle: "Hugo Studio | Thiết Kế Website Và Tiện Ích Miễn Phí",
     meta: "Hugo Studio là dự án cá nhân, phi lợi nhuận: thiết kế website viết tay và các tiện ích miễn phí Education, QR Hugo, Kairo. Dạo làng Giáng Sinh để khám phá.",
     loading: "Tuyết đang rơi xuống làng", hello: "Ngôi làng\nmất màu.", lede: "Đêm qua, bảy màu của Hugo Studio trốn vào bảy nơi. Tìm giúp mình nhé?", pick: "Bạn là ai đêm nay?", looks: ["Mũ len đỏ", "Mũ Noel xanh", "Bịt tai xanh biển", "Áo choàng mận"], start: "Vào làng", quiet: "Đọc trang thường", play: "Vào chơi", soundNote: "Có âm thanh, đeo tai nghe sẽ hay hơn.",
     keys: [["W A S D", "đi"], ["Shift", "chạy"], ["Space", "nhảy"], ["E", "trò chuyện"], ["F", "ném tuyết"], ["Kéo chuột", "nhìn quanh"]], touch: [["Vuốt", "đi"], ["Chạm", "nói chuyện, ném tuyết"], ["Ngón thứ hai", "nhìn quanh"]],
@@ -28,6 +29,7 @@ export const COPY = {
     legal: [["/privacy-policy", "Bảo mật"], ["/terms", "Điều khoản"]],
   },
   en: {
+    seoTitle: "Hugo Studio | Website Design and Free Tools",
     meta: "Hugo Studio is a personal, nonprofit project: hand-written websites and free tools (Education, QR Hugo, Kairo). Walk its Christmas village to explore.",
     loading: "Snow is settling on the village", hello: "The village\nlost its colours.", lede: "Last night the seven colours of Hugo Studio hid in seven places. Help me find them?", pick: "Who are you tonight?", looks: ["Red beanie", "Green Santa hat", "Blue earmuffs", "Plum hood"], start: "Enter the village", quiet: "Read the plain page", play: "Play", soundNote: "There is sound. Headphones make it better.",
     keys: [["W A S D", "walk"], ["Shift", "run"], ["Space", "jump"], ["E", "talk"], ["F", "throw snow"], ["Drag", "look around"]], touch: [["Swipe", "walk"], ["Tap", "talk, throw snow"], ["Second finger", "look around"]],
@@ -54,6 +56,7 @@ export const COPY = {
     legal: [["/privacy-policy", "Privacy"], ["/terms", "Terms"]],
   },
   zh: {
+    seoTitle: "Hugo Studio | 网站设计与免费工具",
     meta: "Hugo Studio 是个人非营利项目：手写代码的网站，以及免费工具 Education、QR Hugo、Kairo。走进圣诞村来探索。",
     loading: "雪正落在村庄里", hello: "村庄\n失去了颜色。", lede: "昨夜，Hugo Studio 的七种颜色躲进了七个地方。帮我找回来好吗？", pick: "今晚你是谁？", looks: ["红色毛线帽", "绿色圣诞帽", "蓝色耳罩", "紫色斗篷"], start: "走进村庄", quiet: "阅读普通页面", play: "开始玩", soundNote: "有声音，戴耳机更好听。",
     keys: [["W A S D", "行走"], ["Shift", "奔跑"], ["空格", "跳跃"], ["E", "交谈"], ["F", "扔雪球"], ["拖动鼠标", "环顾"]], touch: [["滑动", "行走"], ["轻点", "交谈、扔雪球"], ["第二根手指", "环顾"]],

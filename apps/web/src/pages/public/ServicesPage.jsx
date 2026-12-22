@@ -5,31 +5,30 @@ import { useTranslation } from "react-i18next";
 import { motion } from "motion/react";
 import { DocScroll, useStory, wipe } from "../../components/public/landing/Story";
 import PackageName from "../../components/brand/PackageName";
-import ServicesBookingForm from "../../components/public/ServicesBookingForm";
+import { API_BASE } from "../../config/apiBase";
+import { createMailtoUrl } from "../../../../../packages/shared/emailChannels";
 import { PackageStill } from "../../components/public/hwagfu/ServicesStory";
 import { servicePackages } from "../../data/servicePackages";
 import { useHeadMeta } from "../../hooks/useHeadMeta";
 import { useJsonLd } from "../../hooks/useJsonLd";
 import { useServicesFonts } from "../../hooks/useServicesFonts";
-import { formatServicePrice } from "../../utils/servicePrice";
 import "../../components/public/hwagfu/hwagfu.css";
 import "./services-editorial.css";
 
 /**
  * Trang Dịch vụ (/services), 08/11/2026: chỉ phục vụ việc chọn gói — mở đầu
- * gọn, ba gói (trượt ngang trên màn rộng), quy trình, form đặt lịch. Hiệu ứng
+ * gọn, ba gói (trượt ngang trên màn rộng), quy trình, lời mời nhắn tin. Chỉ giới thiệu: không giá, không đặt mua. Hiệu ứng
  * cuộn ở components/public/landing/Story.jsx.
  * Chữ trên trang là chữ tác giả (servicePkg.page.*) — không sửa lời ở đây.
  */
 const OBJ = { returnObjects: true };
 function useServices() {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   return servicePackages.map((pkg) => ({
     ...pkg,
     title: t(`servicePkg.items.${pkg.id}.title`),
     description: t(`servicePkg.items.${pkg.id}.lede`),
     features: t(`servicePkg.items.${pkg.id}.features`, OBJ),
-    price: formatServicePrice(t(`servicePkg.items.${pkg.id}.price`, OBJ), i18n.resolvedLanguage),
   }));
 }
 
@@ -108,7 +107,6 @@ function Packages({ services }) {
                 {s.features.slice(0, 3).map((f) => <li key={f}><Check aria-hidden="true" />{f}</li>)}
               </ul>
               <div className="hs-pack__foot">
-                <p className="hs-pack__price">{t("servicePkg.page.startingPriceLabel")} <b>{s.price}</b></p>
                 <Link to={`/services/${s.slug}`} className="hs-link">{t("servicePkg.page.detailCta")} <ArrowRight aria-hidden="true" /></Link>
               </div>
             </div>
@@ -148,10 +146,10 @@ function Process() {
 }
 
 function Closing() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const location = useLocation();
   return (
-    <section id="dat-lich" className="hs-closing" aria-labelledby="hs-closing-title">
+    <section id="lien-he" className="hs-closing" aria-labelledby="hs-closing-title">
       <div className="hs-shell hs-closing__grid">
         <div>
           <p className="hs-kicker">{t("servicePkg.page.closingKicker")}</p>
@@ -160,11 +158,14 @@ function Closing() {
             <motion.em custom={1} variants={wipe}>{t("servicePkg.page.closingTitle2")}</motion.em>
           </motion.h2>
           <p className="hs-closing__lede">{t("servicePkg.page.closingLede")}</p>
+          <div className="hs-top__actions">
+          <a href={`${API_BASE}/contact/zalo`} target="_blank" rel="noreferrer" className="hs-cta">{t("servicePkg.page.closingCta")}</a>
+          <a href={createMailtoUrl("contact", { lang: i18n.language })} className="hs-cta hs-cta--quiet">{t("servicePkg.page.mailCta")}</a>
           <Link to="/project" state={{ from: `${location.pathname}${location.search}${location.hash}` }} className="hs-link">
             {t("servicePkg.page.closingCtaAlt")} <ArrowUpRight aria-hidden="true" />
           </Link>
+          </div>
         </div>
-        <ServicesBookingForm />
       </div>
     </section>
   );
@@ -177,10 +178,10 @@ export default function ServicesPage() {
   const rootRef = useRef(null);
   useServicesFonts();
   useStory(rootRef);
-  // /booking chuyển về đây kèm #dat-lich: đợi cảnh ghim dựng xong khoảng đệm rồi mới nhảy.
+  // /booking chuyển về đây kèm #lien-he: đợi cảnh ghim dựng xong khoảng đệm rồi mới nhảy.
   useEffect(() => {
-    if (location.hash !== "#dat-lich") return undefined;
-    const timer = window.setTimeout(() => document.getElementById("dat-lich")?.scrollIntoView({ block: "start" }), 400);
+    if (location.hash !== "#lien-he") return undefined;
+    const timer = window.setTimeout(() => document.getElementById("lien-he")?.scrollIntoView({ block: "start" }), 400);
     return () => window.clearTimeout(timer);
   }, [location.hash]);
 
@@ -200,10 +201,10 @@ export default function ServicesPage() {
       : { "@type": "Organization", name: "Hugo Studio", url: "https://www.hugowishpax.studio" },
     ...(i18n.language === "en" ? {} : { areaServed: { "@type": "Country", name: "Vietnam" } }),
     url: "https://www.hugowishpax.studio/services",
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
+    subjectOf: {
+      "@type": "ItemList",
       name: t("servicePkg.page.catalogName"),
-      itemListElement: services.map((s) => ({ "@type": "Offer", name: s.name, description: s.description })),
+      itemListElement: services.map((s, i) => ({ "@type": "ListItem", position: i + 1, name: s.name, description: s.description, url: `https://www.hugowishpax.studio/services/${s.slug}` })),
     },
   }), [i18n.language, services, t]));
 
@@ -216,7 +217,7 @@ export default function ServicesPage() {
           <h1 id="hs-top-title">{t("servicePkg.page.heroLine1")} <em>{t("servicePkg.page.heroLine2")}</em></h1>
           <p className="hs-top__lede">{t("servicePkg.page.studioIntro")}</p>
           <div className="hs-top__actions">
-            <a href="#dat-lich" className="hs-cta">{t("servicePkg.page.heroCta")}</a>
+            <a href="#lien-he" className="hs-cta">{t("servicePkg.page.heroCta")}</a>
             <Link to="/project" className="hs-cta hs-cta--quiet">{t("servicePkg.page.heroCtaAlt")}</Link>
           </div>
         </div>

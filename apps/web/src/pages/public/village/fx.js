@@ -59,7 +59,7 @@ export function buildSnow(count) {
   const mesh = new THREE.Points(g, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: u,
     vertexShader: `attribute float seed; uniform float time, wind, dpr; uniform vec3 eye; varying float a;
       void main(){ vec3 q = position; q.y -= time * (.9 + seed * 1.1); q.x += sin(time * .7 + seed * 30.) * .7 + wind * (.5 + seed); q.z += cos(time * .5 + seed * 20.) * .5;
-        q = mod(q - eye, 26.) - 13. + eye; vec4 v = viewMatrix * vec4(q, 1.); gl_Position = projectionMatrix * v; float d = -v.z; a = smoothstep(.4, 1.6, d) * smoothstep(13., 8., d); gl_PointSize = dpr * (26. + seed * 34.) / max(d, .5); }`,
+        q = mod(q - eye, 26.) - 13. + eye; vec4 v = viewMatrix * vec4(q, 1.); gl_Position = projectionMatrix * v; float d = -v.z; a = smoothstep(2., 4.5, d) * smoothstep(13., 8., d); gl_PointSize = dpr * (26. + seed * 34.) / max(d, .5); }`,
     fragmentShader: "varying float a; uniform float amount; void main(){ float d = length(gl_PointCoord - .5); gl_FragColor = vec4(1., 1., 1., smoothstep(.5, .1, d) * a * amount * .85); }" }));
   mesh.frustumCulled = false; mesh.renderOrder = 6; return { mesh, u };
 }

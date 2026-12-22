@@ -72,7 +72,6 @@
   "navbar": {
     "services": "Services",
     "faq": "FAQ",
-    "booking": "Booking",
     "account": "Account",
     "hello": "Hello",
     "mainMenu": "Main Menu",
@@ -84,7 +83,6 @@
   "footer": {
     "tagline": "A considered digital space for learners, individuals and small enterprises seeking a distinctive online presence.",
     "introduction": "Introduction",
-    "booking": "Start a Conversation",
     "privacyPolicy": "Privacy Policy",
     "supportServer": "Support Server",
     "terms": "Terms of Use"
@@ -290,50 +288,53 @@
   },
   "servicesPage": {
     "meta": {
-      "title": "Freelance Websites & Landing Pages | Hugo Wishpax",
-      "description": "Landing pages ₫5.69M (≈ $219) with no deposit, 4-page websites ₫11.67M (≈ $449), booking or order sites from ₫19.47M (≈ $749). Fully online, hand-written code you own.",
-      "keywords": "freelance web developer, independent web developer, cost-effective website development, freelance website designer, landing page developer, small business website, Hugo Wishpax"
+      "title": "Website and Landing Page Design Services | Hugo Studio",
+      "description": "Three ways Hugo Studio builds websites: Hugo One, a single page; Hugo Story, several pages; Hugo Flow+, with bookings and an admin panel. Hand-written code you own.",
+      "keywords": "website design, landing page design, small business website, booking website, freelance web developer, Hugo Studio, Hugo Wishpax"
     }
   },
   "faqPage": {
     "header": {
-      "badge": "Customer Support",
+      "badge": "Questions",
       "title1": "Answering",
       "title2": "your questions",
-      "desc": "Have questions about Hugo Studio? Below are the most frequently asked questions. If you still can't find an answer, don't hesitate to contact us directly!"
+      "desc": "Short answers to what people often ask. If yours isn't here, send me a message."
     },
     "faqs": [
       {
-        "question": "Does Hugo Studio have fixed working hours?",
-        "answer": "I work directly 1-1, so there are no rigid working hours. Feel free to message me anytime, and I will get back to you as soon as possible!"
+        "question": "What is Hugo Studio?",
+        "answer": "Hugo Studio is a personal, nonprofit project by Hugo Wishpax in Saigon. It offers hand-coded website design and three free tools: Education, QR Hugo and Kairo."
+      },
+      {
+        "question": "What kinds of websites does Hugo Studio build?",
+        "answer": "There are three ways. Hugo One is a single page for a single goal. Hugo Story is a four-page website for people, cafés and small businesses. Hugo Flow+ adds bookings or orders and an admin panel of your own."
+      },
+      {
+        "question": "What are Education, QR Hugo and Kairo for?",
+        "answer": "Education has short courses on web programming and SQL for students. QR Hugo makes QR codes in your colours with your logo. Kairo gathers tasks, classes and mail on one screen, by invitation. All three are free."
       },
       {
         "question": "How many members are in the Hugo Studio team?",
         "answer": "I am Hugo, a final-year Information Technology student and the primary developer. I collaborate with Jason Phan (co-development partner) on technical discussions and optimising the full-stack experience."
       },
       {
-        "question": "Is there any promotional or trial policy at Hugo Studio?",
-        "answer": "Understanding that students desire a professional personal brand, I support creating customized Bio Portfolios completely free for students with .edu or .edu.vn educational emails.",
-        "actionText": "Claim the Student Offer"
+        "question": "Can I buy or pay for anything on this site?",
+        "answer": "No. This site only introduces the work. It sells nothing and takes no payment. If you'd like a website, message me and we'll talk privately."
       },
       {
-        "question": "How is the design cost at Hugo Studio?",
-        "answer": "Since I work directly 1-1, the pricing is highly affordable and tailored to students or small businesses. To maintain quality, I only accept 1 project at a time in a queue."
-      },
-      {
-        "question": "Does Hugo Studio work on holidays?",
-        "answer": "When there is a long holiday, I will post an update directly on the homepage. (Secret: Sometimes I take a short trip to recharge 🏖️)"
+        "question": "When will I get a reply?",
+        "answer": "Write whenever you like. I work directly with you and usually reply within 1 to 2 working days. During long holidays I post a note on the homepage."
       }
     ],
     "contact": {
-      "title": "Still have questions?",
-      "desc": "Don't worry! Send a direct message to the Hugo Studio team for a detailed 1:1 answer.",
-      "chatBtn": "Message"
+      "title": "Still wondering?",
+      "desc": "Message me directly and I'll answer when I can.",
+      "chatBtn": "Message on Zalo"
     },
     "meta": {
       "title": "Frequently Asked Questions About Hugo Studio",
-      "description": "Answers about website design services, Bio pages for students, cost, timelines, and how Hugo Studio works alongside each project.",
-      "keywords": "Hugo Studio questions, website design service, student Bio page, website cost"
+      "description": "What Hugo Studio is, who makes it, which services and free tools it has, and how one account works across them. Short, clear answers, and a way to write.",
+      "keywords": "what is Hugo Studio, Hugo Wishpax, website design service, Education, QR Hugo, Kairo"
     }
   },
   "bookingPage": {
@@ -2311,9 +2312,7 @@
       "current": "You are here",
       "yes": "Included",
       "no": "Not included",
-      "extra": "Charged separately",
       "labels": {
-        "price": "What you pay",
         "time": "How soon it is live",
         "pages": "How many pages you get",
         "found": "People finding you on Google",
@@ -2321,37 +2320,28 @@
         "selling": "Customers buying and paying on the site",
         "selfEdit": "Changing text and images later",
         "warranty": "Who fixes it when it breaks",
-        "deposit": "Do I pay a deposit",
-        "live": "How your site goes live on your domain",
-        "monthly": "Do I pay anything monthly"
+        "live": "How your site goes live on your domain"
       },
       "cells": {
-        "price": {
-          "hugo-edu-plus": "Free for 365 days"
-        },
         "time": {
           "hugo-one": "7 – 10 days",
           "hugo-story": "2 – 3 weeks",
-          "hugo-flow-plus": "3 – 5 weeks",
-          "hugo-edu-plus": "Open right after verification"
+          "hugo-flow-plus": "3 – 5 weeks"
         },
         "pages": {
           "hugo-one": "1 page, up to 7 sections",
           "hugo-story": "4 pages, up to 6",
-          "hugo-flow-plus": "4 pages + 1 feature",
-          "hugo-edu-plus": "1 Bio page"
+          "hugo-flow-plus": "4 pages + 1 feature"
         },
         "found": {
           "hugo-one": "Looks right on Google and when shared",
           "hugo-story": "Every page shows up on Google on its own",
-          "hugo-flow-plus": "Every page shows up on Google on its own",
-          "hugo-edu-plus": "No search optimisation"
+          "hugo-flow-plus": "Every page shows up on Google on its own"
         },
         "contact": {
           "hugo-one": "A form straight to your inbox",
           "hugo-story": "Form, map, call and chat buttons",
-          "hugo-flow-plus": "Bookings or orders, into your admin panel and email",
-          "hugo-edu-plus": "Links to your personal channels"
+          "hugo-flow-plus": "Bookings or orders, into your admin panel and email"
         },
         "selling": {
           "hugo-flow-plus": "Customers order on the site and pay by QR or payment link"
@@ -2359,45 +2349,28 @@
         "selfEdit": {
           "hugo-one": "Message me, or edit the source yourself",
           "hugo-story": "Message me, or edit the source yourself",
-          "hugo-flow-plus": "Products, prices, slots: edit in your admin panel",
-          "hugo-edu-plus": "In your account, any time"
+          "hugo-flow-plus": "Products, prices, slots: edit in your admin panel"
         },
         "warranty": {
           "hugo-one": "Lifetime bug fixes · 7 days of copy changes",
           "hugo-story": "Lifetime bug fixes · 14 days of copy changes",
-          "hugo-flow-plus": "Lifetime bug fixes · 30 days of copy changes",
-          "hugo-edu-plus": "Support for all 365 days"
-        },
-        "deposit": {
-          "hugo-one": "No deposit, pay at acceptance",
-          "hugo-story": "50% deposit, the rest at acceptance",
-          "hugo-flow-plus": "50% deposit, the rest at acceptance",
-          "hugo-edu-plus": "Free"
+          "hugo-flow-plus": "Lifetime bug fixes · 30 days of copy changes"
         },
         "live": {
-          "hugo-one": "Source code .ZIP. Have me put it live: Link bundle ₫350,000 (≈ $14)",
+          "hugo-one": "Source code .ZIP, ready to publish",
           "hugo-story": "Included: connected during the build, live link delivered",
-          "hugo-flow-plus": "Included: connected during the build, live link delivered",
-          "hugo-edu-plus": "On Hugo Studio's shared domain"
-        },
-        "monthly": {
-          "hugo-one": "Nothing monthly to me. Only domain and hosting fees to providers",
-          "hugo-story": "Nothing monthly to me. Only domain and hosting fees to providers",
-          "hugo-flow-plus": "Optional care plan at ₫490,000 (≈ $19)/month, plus provider fees",
-          "hugo-edu-plus": "Free"
+          "hugo-flow-plus": "Included: connected during the build, live link delivered"
         }
       }
     },
     "stats": {
-      "price": "Cost",
       "time": "Delivery",
       "pages": "Pages",
       "warranty": "Warranty",
       "warrantyValue": {
         "hugo-one": "Lifetime",
         "hugo-story": "Lifetime",
-        "hugo-flow-plus": "Lifetime",
-        "hugo-edu-plus": "365 days"
+        "hugo-flow-plus": "Lifetime"
       }
     },
     "handCoded": {
@@ -2439,34 +2412,9 @@
       },
       {
         "title": "Anything not listed.",
-        "body": "Everything outside What you get is quoted in writing before I start."
+        "body": "Everything outside What you get. I tell you clearly before I start."
       }
     ],
-    "policy": [
-      {
-        "title": "100% online.",
-        "body": "Email, chat or video call. Wherever you are."
-      },
-      {
-        "title": "50% deposit, the rest when you're happy.",
-        "body": "The deposit starts the work; the rest is due at acceptance, before handover. If you stop midway, the work done so far is handed over and the deposit is not refunded."
-      },
-      {
-        "title": "The rights are yours.",
-        "body": "Once paid in full, the design and code belong to you. Shared framework code stays with Hugo Studio, with a perpetual licence for you. I may show the project in my portfolio unless you say no."
-      }
-    ],
-    "priceNotice": {
-      "updated": "Updated 09/2026",
-      "lines": [
-        "Prices are listed in Vietnamese đồng (VND). US dollar figures are approximate, for reference only, at about ₫26,000 per US$1. The final figure is in the quote and contract, and does not change once signed.",
-        "Domain, hosting and third-party fees are not included. I quote these services before you buy; anything priced in another currency is converted by your bank with its fee; third-party taxes depend on each service."
-      ]
-    },
-    "studentDiscount": {
-      "title": "Students booking a paid package: 15% off",
-      "body": "With your student status verified, Hugo One, Hugo Story and Hugo Flow+ are 15% off the design fee. It applies to personal projects, coursework or club work, one project per person per academic year, and never to amounts paid to third-party providers."
-    },
     "items": {
       "hugo-one": {
         "title": "One page. One purpose.",
@@ -2491,7 +2439,7 @@
           },
           {
             "title": "Ready to go live.",
-            "body": "Optimised source code (.ZIP) that runs right away. To have me connect your domain, add the Link bundle."
+            "body": "Optimised source code (.ZIP) that runs right away on the hosting you choose."
           }
         ],
         "warranty": [
@@ -2504,12 +2452,6 @@
             "body": "Wording, photos and phone numbers after handover."
           }
         ],
-        "policyExtra": [],
-        "price": {
-          "from": "₫1,290,000 (≈ $50)",
-          "note": "One all-in price for a page of up to 7 sections, using text and images you already have. You get source code ready to go live; to have me put it on your domain, add the Link bundle for ₫350,000 (≈ $14).",
-          "factors": []
-        },
         "faq": [
           {
             "question": "Can I run ads to Hugo One?",
@@ -2532,9 +2474,9 @@
           "Lifetime bug fixes"
         ],
         "seo": {
-          "title": "Landing Page Design from ₫1.29M, No Deposit | Hugo One",
-          "description": "A hand-coded, fast one-page landing page for ads, launches and portfolios. ₫1.29M (≈ $50) all in, no deposit, delivered in 7–10 days, with lifetime bug fixes.",
-          "keywords": "landing page design, affordable landing page, landing page for ads, freelance landing page designer, one page website, Hugo One"
+          "title": "Hand-Coded One-Page Landing Page Design | Hugo One",
+          "description": "Hugo One is a one-page, seven-section landing page, coded by hand and quick to load. For campaigns, events and portfolios. Source code handed over in 7–10 days.",
+          "keywords": "landing page design, hand coded landing page, one page website, portfolio website, Hugo One"
         }
       },
       "hugo-story": {
@@ -2568,7 +2510,7 @@
           },
           {
             "title": "Linked during the build.",
-            "body": "You buy domain and hosting with your own accounts from the price list I send; I connect them during the build. You get the source code (.ZIP) and the live website link."
+            "body": "Domain and hosting stay in your name; I connect them during the build. You get the source code (.ZIP) and the live website link."
           }
         ],
         "warranty": [
@@ -2581,16 +2523,10 @@
             "body": "Wording, photos and opening hours on the delivered pages."
           }
         ],
-        "policyExtra": [],
-        "price": {
-          "from": "₫2,990,000 (≈ $115)",
-          "note": "All in for 4 pages using text and images you already have, including going live on your domain. Extra pages are ₫390,000 (≈ $15) each, up to 6 pages.",
-          "factors": []
-        },
         "faq": [
           {
             "question": "Can I publish articles myself?",
-            "answer": "No. Hugo Story has no admin panel. For new posts or text changes after handover, message me for one-off support."
+            "answer": "No. Hugo Story has no admin panel. For new posts or text changes after handover, message me or edit the source code yourself."
           },
           {
             "question": "Can you move my old website over?",
@@ -2598,7 +2534,7 @@
           },
           {
             "question": "Are domain and hosting included?",
-            "answer": "No, you buy them in your name so you keep ownership. I send the prices before you buy and connect them during the build, included in the price."
+            "answer": "No, they stay in your name so you keep ownership. I help you choose and connect them during the build."
           }
         ],
         "features": [
@@ -2610,9 +2546,9 @@
           "Lifetime bug fixes"
         ],
         "seo": {
-          "title": "Small Business Website Design, 4 Pages ₫2.99M | Hugo Story",
-          "description": "A 4-page website for shops, cafés and small businesses: menus, map, call and chat buttons, every page on Google. ₫2.99M (≈ $115), live on your domain in 2–3 weeks.",
-          "keywords": "small business website design, affordable website design, website for cafe, website for shop, freelance web designer, Hugo Story"
+          "title": "4-Page Website Design for Small Businesses | Hugo Story",
+          "description": "Hugo Story is a four-page website for people, cafés and small businesses: menus, map, call and chat buttons, and each page listed on Google. Built in 2–3 weeks.",
+          "keywords": "small business website design, website for cafe, website for shop, brochure website, Hugo Story"
         }
       },
       "hugo-flow-plus": {
@@ -2659,24 +2595,10 @@
             "body": "Step by step order management, to rewatch any time."
           }
         ],
-        "policyExtra": [
-          {
-            "title": "Your accounts, your data.",
-            "body": "Hosting, database, email and payment accounts are all in your name. You decide how customer information is collected and used; I only touch it to fix bugs, at your request."
-          }
-        ],
-        "price": {
-          "from": "From ₫4,990,000 (≈ $192)",
-          "note": "The starting price for a 4-page site plus one feature and an admin panel. A second feature, automatic payments or a multi-product cart are quoted after we talk.",
-          "factors": [
-            "Which feature you pick: bookings are the simplest, a large product list takes the most work.",
-            "How many products or services need entering."
-          ]
-        },
         "faq": [
           {
             "question": "Do you do automatic payments and carts?",
-            "answer": "Not in this package. I work alone, so I choose what runs reliably: orders in the admin panel, payment by QR or payment link. For more, I quote after we talk, or tell you straight if it's too much for one person."
+            "answer": "Not in this package. I work alone, so I choose what runs reliably: orders in the admin panel, payment by your own QR code or link. If you need more we can talk, and I'll tell you straight if it's too much for one person."
           },
           {
             "question": "What do I need to prepare?",
@@ -2684,7 +2606,7 @@
           },
           {
             "question": "Can features be added after launch?",
-            "answer": "Yes, new features are quoted separately. Bugs in accepted work are still fixed free within the warranty."
+            "answer": "Yes, depending on the feature. We talk it through and I treat it as new work. Bugs in accepted work are still covered by the warranty."
           }
         ],
         "features": [
@@ -2696,9 +2618,9 @@
           "Lifetime bug fixes"
         ],
         "seo": {
-          "title": "Booking & Order Website with Admin Panel | Hugo Flow+",
-          "description": "A website with online booking or ordering, your own admin panel and QR or payment-link checkout. From ₫19.47M (≈ $749), delivered in 3–5 weeks, lifetime bug fixes.",
-          "keywords": "booking website design, online ordering website, website with admin panel, appointment booking website, small business ordering system, Hugo Flow+"
+          "title": "Booking and Order Website with Admin Panel | Hugo Flow+",
+          "description": "Hugo Flow+ is a website with one working feature: bookings, orders or a product list, plus an admin panel of your own. Built in 3–5 weeks.",
+          "keywords": "booking website design, online ordering website, website with admin panel, appointment website, Hugo Flow+"
         }
       }
     },
@@ -2711,45 +2633,25 @@
         "includes": "Included",
         "excludes": "Not included",
         "warranty": "Warranty",
-        "feedback": "Feedback",
-        "price": "Add-ons",
         "compare": "Compare"
       },
       "audienceKicker": "Who it is for",
       "audienceTitle": "Who this package fits.",
       "includesKicker": "What's included",
       "includesTitle": "What you get.",
-      "includesLede": "All of it is in the price.",
+      "includesLede": "All of it is in the package.",
       "excludesTitle": "What you bring.",
       "warrantyKicker": "Warranty",
       "warrantyTitle": "Lifetime bug fixes. Clear conditions.",
-      "policyKicker": "How we work",
-      "policyTitle": "How working with me goes.",
-      "priceKicker": "Add-ons",
-      "priceTitle": "Need more? It's priced already.",
-      "priceScope": "The price is locked in the quote and contract. Once signed, nothing new appears at handover.",
-      "priceCta": "Request a quote",
-      "priceFactors": "When the price changes",
-      "extraFeesTitle": "Add-on bundles",
-      "priceNoticeTitle": "About these figures",
       "faqKicker": "Frequently asked",
       "faqTitle": "Ask first, save time later.",
       "closingKicker": "Next step",
       "closingTitle": "Tell me what you need.",
-      "closingTitleQuiet": "I listen first, then quote.",
-      "closingCta": "Book a conversation",
+      "closingTitleQuiet": "I listen first, then draw.",
+      "closingCta": "Message on Zalo",
       "nextPackage": "See",
       "sampleAlt": "Sample of",
       "metaFallback": "Services | Hugo Studio",
-      "guarantees": [
-        "Your project-specific source code is handed over",
-        "Price locked in the contract",
-        "Lifetime bug fixes"
-      ],
-      "unitsTitle": "Single items",
-      "priceLabel": "All in",
-      "fixedPriceLabel": "Fixed package price for this scope",
-      "startingPriceLabel": "Starting at",
       "excludesKicker": "Not included",
       "excludesLede": "In your name, so you keep ownership."
     },
@@ -2774,8 +2676,7 @@
       "heroLine1": "Website and",
       "heroLine2": "landing page design,",
       "heroLine3": "written by hand.",
-      "heroLede": "Landing pages are ₫1,290,000 (≈ $50) all in, with no deposit. Four-page websites are ₫2,990,000 (≈ $115) all in, including launch on your domain. Booking or ordering websites start at ₫4,990,000 (≈ $192). Fully online, and the code is yours.",
-      "heroCta": "Get a quote",
+      "heroCta": "Send me a message",
       "heroCtaAlt": "See the work",
       "scrollHint": "Scroll through the packages",
       "proofTitle": "Proof, not promises.",
@@ -2830,46 +2731,21 @@
       "closingKicker": "Your next project",
       "closingTitle1": "You bring the goal.",
       "closingTitle2": "I build the way there.",
-      "closingLede": "Each package has one all-in price and a fixed price list for every add-on. I work alone, so I take a limited number of projects each month. Book early to hold a spot.",
-      "closingCta": "Get a quote",
+      "closingLede": "This page is only an introduction. If you have an idea, message me and we'll look at which way suits it.",
+      "closingCta": "Message on Zalo",
       "closingCtaAlt": "See every project",
       "catalogName": "Hugo Studio service packages",
       "catalogIncludes": "Includes",
       "schemaName": "Landing page, brochure website and dynamic website design",
-      "pricingKicker": "Pricing",
-      "pricingTitle": "Clear prices for each package scope.",
-      "pricingLede": "Choose the scope that fits: fixed packages include the listed work, and Flow+ starts at ₫4,990,000 (≈ $192). Anything outside that scope is quoted before work begins.",
       "studioIntro": "From brochure sites to full application systems, Hugo Studio designs, builds and ships each project. Every project has a live demo you can open and try.",
       "socialLinks": "Hugo Studio social links",
       "socialTikTok": "TikTok",
       "socialGroupChat": "Group chat",
       "socialInstagram": "Instagram",
       "socialFacebook": "Facebook",
-      "fixedPriceLabel": "Fixed package price for this scope",
-      "startingPriceLabel": "Starting at",
-      "addonsKicker": "Add-ons",
-      "addonsTitle": "Need more? It's priced already.",
-      "addonsLede": "Bundles for the things people often add, and single prices for the rest. Agreed before signing.",
-      "recommended": "Best fit for shops and small businesses"
-    },
-    "addons": {
-      "lede": "Need more? Pick an add-on bundle. Prices are set and agreed before signing.",
-      "note": "Anything not listed here gets a written price before I start. Nothing is done first and billed later.",
-      "forLabel": "Works with",
-      "units": [
-        {
-          "title": "One more page (Story, Flow+, up to 6 pages)",
-          "price": "₫390,000 (≈ $15) / page"
-        },
-        {
-          "title": "One more section on a Hugo One page (e.g. prices, reviews)",
-          "price": "₫150,000 (≈ $6) / section"
-        },
-        {
-          "title": "Design changes from the third round (first two free)",
-          "price": "₫200,000 (≈ $8) / round"
-        }
-      ]
+      "recommended": "Best fit for shops and small businesses",
+      "mailCta": "Send an email",
+      "navPackages": "See the three packages"
     },
     "warrantyTerms": {
       "title": "Warranty conditions",
@@ -2892,7 +2768,7 @@
     "warrantyExclusions": {
       "title": "Not covered",
       "lines": [
-        "Code modified compared with the ZIP. The warranty ends and I stop supporting that site; to continue, use one-off support.",
+        "Code modified compared with the ZIP. The warranty ends for that site.",
         "Changes by third parties: Google, payment providers, hosting providers, browsers.",
         "Expired domain or hosting; passwords leaked on your side.",
         "Text, images or code added by you or someone else.",
@@ -2900,458 +2776,7 @@
         "Browsers no longer updated, such as Internet Explorer."
       ]
     },
-    "feedback": {
-      "kicker": "Feedback and revisions",
-      "title": "Say it clearly once. Get it right once.",
-      "lede": "A site looks good because of a consistent design system, not because of piecemeal tweaks. Here's how I take feedback.",
-      "rules": [
-        {
-          "title": "One list per revision.",
-          "body": "For each revision, send one complete list in writing. I work through it in one pass. Scattered one-line messages roll into the next revision."
-        },
-        {
-          "title": "Be specific, not a feeling.",
-          "body": "“Not wow yet” isn't something I can change. Point to the part: text, image, colour or layout, and what you want instead. Not sure? I'll propose two directions to choose from."
-        },
-        {
-          "title": "Spacing follows the grid, not the eye.",
-          "body": "Margins, spacing and type sizes follow one scale across every screen. I don't nudge details by a few pixels, because what looks right on one device drifts on another."
-        },
-        {
-          "title": "Approved means final.",
-          "body": "The approved design is what I code. Changes after approval count as an extra revision, ₫750,000 (≈ $29) each."
-        },
-        {
-          "title": "One channel, working hours.",
-          "body": "We talk on one agreed channel. I reply within 1 to 2 working days and don't take requests through surprise calls."
-        }
-      ]
-    },
-    "policyNoDeposit": {
-      "title": "No deposit.",
-      "body": "Hugo One is built first, paid after. You pay in full once, at acceptance, before handover."
-    },
-    "faqShared": [
-      {
-        "question": "After approval, can you nudge one detail up a little?",
-        "answer": "If it's a display bug, I fix it free. If it's a change of taste after approval, it counts as an extra revision at ₫750,000 (≈ $29) and needs a specific list. That keeps your site on one consistent design instead of a patchwork."
-      }
-    ],
-    "addonPage": {
-      "back": "All add-ons",
-      "detailCta": "See details",
-      "includesTitle": "What's included",
-      "excludesTitle": "What's not included",
-      "extrasTitle": "You can add",
-      "priceTitle": "How it's priced",
-      "warrantyTitle": "Warranty",
-      "exclusionsTitle": "Not covered",
-      "periodLabel": "Warranty",
-      "priceLabel": "Price",
-      "cta": "Talk about this add-on",
-      "note": "The price is agreed in writing before work starts. Third-party costs are not included.",
-      "groups": {
-        "start": "Getting started",
-        "after": "After handover",
-        "care": "Monthly care"
-      },
-      "timeLabel": "Timing",
-      "stepsTitle": "How it works",
-      "relatedTitle": "Other add-ons",
-      "copyLabel": "Link to this add-on",
-      "copy": "Copy",
-      "copied": "Link copied",
-      "seeMore": "See more",
-      "careTitle": "Care plan, optional"
-    },
-    "addonItems": {
-      "link": {
-        "name": "Link bundle",
-        "when": "Your site live on your domain, through your own accounts.",
-        "price": "₫350,000 (≈ $14)",
-        "priceNote": "One-off, for Hugo One. Hugo Story and Flow+ include it during the build.",
-        "for": "Hugo One",
-        "items": [
-          "Third-party prices quoted before you buy",
-          "You buy with your own accounts",
-          "I connect the site through your accounts",
-          "You set aside 30 minutes for verification codes"
-        ],
-        "lede": "You buy, I connect. Every account is in your name, and every login and verification step happens on your own account.",
-        "includes": [
-          {
-            "title": "Third-party price list.",
-            "body": "Domain, hosting and email prices as listed by the providers, sent before you buy."
-          },
-          {
-            "title": "Your domain written into the code.",
-            "body": "Canonical URLs, sitemap and share previews use your real domain."
-          },
-          {
-            "title": "Connected through your accounts.",
-            "body": "Domain connected, security certificate installed, site published to your hosting, form email linked."
-          },
-          {
-            "title": "Checked before handover.",
-            "body": "Every page opened, the form tested, phone and desktop checked."
-          },
-          {
-            "title": "Handover.",
-            "body": "The live website link and a sheet of the accounts used. You keep the passwords."
-          }
-        ],
-        "excludes": [
-          {
-            "title": "Third-party purchases.",
-            "body": "Domain, hosting, email: you pay the providers directly."
-          },
-          {
-            "title": "Exchange rates and conversion fees.",
-            "body": "Services priced in another currency are converted by your bank, with its conversion fee."
-          },
-          {
-            "title": "Third-party taxes.",
-            "body": "Depending on each service and provider, paid with their invoice."
-          },
-          {
-            "title": "Holding accounts or passwords.",
-            "body": "I don't register accounts in my name or keep your passwords."
-          },
-          {
-            "title": "Yearly renewals.",
-            "body": "You renew when the provider reminds you."
-          },
-          {
-            "title": "Registration documents.",
-            "body": "Some domain endings need personal or business papers, which you prepare."
-          }
-        ],
-        "warranty": {
-          "period": "30 days",
-          "lines": [
-            "For 30 days, if the setup I did fails (domain not pointing, email not receiving), I fix it free."
-          ]
-        },
-        "exclusions": [
-          "You change domain, email or password settings after the session.",
-          "Domain, hosting or email expired because it wasn't renewed.",
-          "A provider changes its policy, locks or suspends your account.",
-          "Mail landing in spam because of its content or the recipient's filters."
-        ],
-        "time": "1 – 2 days, including 30 minutes with you",
-        "steps": [
-          "I send the providers' prices for domain, hosting and email.",
-          "You buy them with your own accounts.",
-          "You send back the source code (.ZIP) I delivered.",
-          "I connect the site through your accounts. You set aside about 30 minutes for login and verification codes.",
-          "I check every page and hand over the live link."
-        ],
-        "illo": [
-          "yourname.com",
-          "Website",
-          "hello@yourname.com"
-        ],
-        "seo": {
-          "title": "Domain & Hosting Setup for Your Website | Hugo Studio",
-          "description": "Buy your domain, hosting and email in your own name while I connect everything to your site on a 30-minute call. ₫350,000 (≈ $14) one-off, 30-day setup warranty.",
-          "keywords": "domain setup service, connect domain to website, website hosting setup, custom domain email setup, website go-live service"
-        }
-      },
-      "support": {
-        "name": "One-off support",
-        "when": "Need content changed after handover, or your site was edited by someone else and the warranty ended.",
-        "price": "From ₫300,000 (≈ $12) / request",
-        "priceNote": "No monthly plan. The price includes re-reading the code before any change.",
-        "for": "All packages",
-        "items": [
-          "Change text, swap photos, update details",
-          "Fix bugs, add a small section",
-          "Check a site someone else has edited",
-          "Priced first, done only once you agree"
-        ],
-        "lede": "No monthly plan. Message me what you need, get a price first, and I start only when you agree.",
-        "includes": [
-          {
-            "title": "Re-reading the code first.",
-            "body": "Every time, I reopen the project, rebuild the environment and re-read the relevant parts. That work is in the price, which is why there's no ₫130,000 tier."
-          },
-          {
-            "title": "Price first.",
-            "body": "Send your request in writing; I reply with price and timing within 1 to 2 working days."
-          },
-          {
-            "title": "Exactly what was asked.",
-            "body": "I only touch the agreed part, nothing else."
-          },
-          {
-            "title": "Updated backup.",
-            "body": "Afterwards I keep a new ZIP to compare against next time."
-          }
-        ],
-        "excludes": [
-          {
-            "title": "Parts of the site I didn't touch.",
-            "body": "One-off support doesn't warrant the whole site."
-          },
-          {
-            "title": "Recovering lost data.",
-            "body": "I don't hold your data and can't restore what was deleted."
-          },
-          {
-            "title": "Redesigns or big features.",
-            "body": "That's a new project, priced by package."
-          },
-          {
-            "title": "Sites not built by Hugo Studio.",
-            "body": "I only support sites I delivered."
-          },
-          {
-            "title": "Anything over 3 hours isn't one-off support",
-            "body": "Anything over 3 hours isn't one-off support: I quote it as a project."
-          }
-        ],
-        "priceRows": [
-          {
-            "title": "Text or photo changes, one batch of up to 10 spots",
-            "price": "₫300,000 (≈ $12) / request"
-          },
-          {
-            "title": "Bug fix or small new section",
-            "price": "₫500,000 – ₫1,000,000 (≈ $19 – $38)"
-          },
-          {
-            "title": "Check a site someone else edited",
-            "price": "₫500,000 (≈ $19), deducted if I do the fix"
-          }
-        ],
-        "extras": [
-          {
-            "title": "Restore the site to the standard version and reopen the lifetime warranty",
-            "price": "Priced after the check"
-          }
-        ],
-        "warranty": {
-          "period": "7 days",
-          "lines": [
-            "If what I just fixed breaks within 7 days, I fix it again free."
-          ]
-        },
-        "exclusions": [
-          "Other parts of the site outside the request.",
-          "The site being edited by someone else again afterwards.",
-          "Third-party issues: Google, payment providers, hosting, browsers."
-        ],
-        "time": "1 – 3 working days after you accept the price",
-        "steps": [
-          "Send your request in writing, with screenshots if you have them.",
-          "I reply with price and timing within 1 to 2 working days.",
-          "You agree, I do the work and save a new ZIP."
-        ],
-        "illo": [
-          "Could you change opening time to 8:00?",
-          "₫300,000 (≈ $12) · done in 2 days",
-          "Done"
-        ],
-        "seo": {
-          "title": "Website Fixes & Content Updates, Pay per Job | Hugo Studio",
-          "description": "Pay-per-job edits for sites Hugo Studio built: text and photo updates, small fixes, checks after third-party edits. From ₫300,000 (≈ $12), priced before any work.",
-          "keywords": "website fixes, website content updates, pay per job web support, website edits, small website changes"
-        }
-      },
-      "seo": {
-        "name": "SEO bundle",
-        "when": "So Google understands your site, and customers find you when they search for what you sell.",
-        "price": "From ₫990,000 (≈ $38)",
-        "priceNote": "Hugo One ₫990,000 (≈ $38) · Hugo Story, Flow+ ₫1,790,000 (≈ $69). One-off, for a live website.",
-        "for": "All packages",
-        "items": [
-          "Keywords your customers actually search",
-          "Page titles and descriptions written around them",
-          "Site registered with Google, sitemap submitted",
-          "Google Maps profile and visitor tracking"
-        ],
-        "lede": "A beautiful site nobody finds does nothing. This bundle lays the groundwork: Google reads your site correctly, and you know where visitors come from.",
-        "includes": [
-          {
-            "title": "Keyword selection.",
-            "body": "5 – 10 phrases people in your area search for, each mapped to the right page."
-          },
-          {
-            "title": "Titles and descriptions.",
-            "body": "Rewritten for every page around the chosen keywords."
-          },
-          {
-            "title": "Registered with Google.",
-            "body": "Site verified in Google Search Console, sitemap submitted, unindexed pages checked."
-          },
-          {
-            "title": "Structured data.",
-            "body": "Business details — name, address, opening hours — so Google shows them correctly."
-          },
-          {
-            "title": "Google Maps profile.",
-            "body": "Create or fix your business profile with you: website link, hours, photos."
-          },
-          {
-            "title": "Visitor tracking.",
-            "body": "Google Analytics, plus a short video on reading the numbers."
-          }
-        ],
-        "excludes": [
-          {
-            "title": "Ranking guarantees.",
-            "body": "Google decides rankings, so I don't guarantee a position or a timeline."
-          },
-          {
-            "title": "Regular blog posts.",
-            "body": "This lays the groundwork once; no monthly writing."
-          },
-          {
-            "title": "Buying or swapping links.",
-            "body": "I don't use shortcuts that can get your site penalised by Google."
-          },
-          {
-            "title": "Running or optimising ads.",
-            "body": "No campaigns, no ad budget management."
-          },
-          {
-            "title": "Verifying your Maps profile.",
-            "body": "Google sends a code or asks the owner for a video. You complete that step."
-          }
-        ],
-        "time": "2 – 3 days",
-        "steps": [
-          "Tell me who your customers are and where.",
-          "I choose keywords, rewrite page titles and descriptions, add structured data.",
-          "I register the site with Google, set up Maps with you and send a video on the numbers."
-        ],
-        "warranty": {
-          "period": "30 days",
-          "lines": [
-            "For 30 days, if Google reports a verification, sitemap or structured-data error caused by my setup, I fix it free."
-          ]
-        },
-        "exclusions": [
-          "Google being slow to show your site, or not showing it: that's Google's decision.",
-          "Google rejecting or suspending your Maps profile.",
-          "You changing titles, descriptions or deleting pages after handover.",
-          "Google changing how it ranks."
-        ],
-        "illo": [
-          "bakery near me",
-          "Your bakery",
-          "Open · 7:00 – 21:00"
-        ],
-        "priceRows": [
-          {
-            "title": "Hugo One: one page",
-            "price": "₫990,000 (≈ $38)"
-          },
-          {
-            "title": "Hugo Story, Hugo Flow+: up to 6 pages",
-            "price": "₫1,790,000 (≈ $69)"
-          }
-        ],
-        "seo": {
-          "title": "One-Time SEO Setup & Google Maps Profile | Hugo Studio",
-          "description": "One-time SEO groundwork: keyword research, page titles and descriptions, Google Search Console, structured data and a Google Maps profile. From ₫990,000 (≈ $38).",
-          "keywords": "one-time seo setup, on-page seo service, google business profile setup, local seo setup, google search console setup"
-        }
-      },
-      "maintain": {
-        "name": "Flow+ care plan",
-        "when": "A site with orders and money flowing through needs someone watching. I watch it every month.",
-        "price": "₫490,000 (≈ $19) / month",
-        "priceNote": "Yearly ₫4,900,000 (≈ $188), the price of 10 months. Optional, cancel any time with one month's notice.",
-        "for": "Hugo Flow+",
-        "items": [
-          "Weekly backups of your order data",
-          "Continuous monitoring: if the site goes down, I know",
-          "Security patches and payment-provider changes kept up",
-          "One end-to-end test order every month"
-        ],
-        "lede": "The lifetime warranty covers bugs I caused. The care plan covers the rest: libraries that need patching, payment providers changing their integration, data that needs backing up.",
-        "includes": [
-          {
-            "title": "Weekly backups.",
-            "body": "Order and product data backed up to storage in your name, keeping the latest 8 copies."
-          },
-          {
-            "title": "Uptime monitoring.",
-            "body": "If the site can't be reached, I get an alert and handle it within the working day."
-          },
-          {
-            "title": "Security patches.",
-            "body": "Vulnerable libraries updated monthly, tested before going live."
-          },
-          {
-            "title": "Keeping up with third parties.",
-            "body": "When payment providers, Google or hosting change their integration, I update it at no extra cost."
-          },
-          {
-            "title": "Monthly check.",
-            "body": "One order tested end to end, with a short report to you."
-          }
-        ],
-        "excludes": [
-          {
-            "title": "New features.",
-            "body": "New functions or design changes are quoted separately."
-          },
-          {
-            "title": "Third-party fees.",
-            "body": "Hosting, database, payment provider: you pay them directly."
-          },
-          {
-            "title": "Data entry for you.",
-            "body": "Adding products and handling orders happens in your admin panel."
-          },
-          {
-            "title": "Data from before you subscribed.",
-            "body": "Restores only from backups made while the plan is active."
-          }
-        ],
-        "extras": [
-          {
-            "title": "Work outside the plan: one-off support",
-            "price": "From ₫300,000 (≈ $12) / request"
-          }
-        ],
-        "time": "Starts right after handover",
-        "steps": [
-          "Subscribe after handover, monthly or yearly.",
-          "I set up backups and monitoring on your accounts.",
-          "Every month you get a short report: backups, updates, test order."
-        ],
-        "warranty": {
-          "period": "While subscribed",
-          "lines": [
-            "Issues caused by updates I made are fixed free while the plan is active."
-          ]
-        },
-        "exclusions": [
-          "Code modified by someone else: the plan stops, like the main warranty.",
-          "Hosting or database expired or locked for non-payment.",
-          "Provider-side incidents I can't touch: I tell you and follow up until they fix it.",
-          "Months not paid for."
-        ],
-        "illo": [
-          "This week's backup",
-          "Site is up",
-          "Security update"
-        ],
-        "seo": {
-          "title": "Website Maintenance Plan ₫490K/Month | Hugo Studio",
-          "description": "Monthly care for booking and order websites: weekly backups, uptime monitoring, security patches and a monthly test order. ₫490K (≈ $19)/month, cancel anytime.",
-          "keywords": "website maintenance plan, monthly website care, website backup service, website security updates, uptime monitoring"
-        }
-      }
-    },
-    "trademarkNote": "Google, Google Maps, Facebook, TikTok, Zalo, PayOS, Stripe, PayPal and other names on this page are trademarks of their respective owners. Hugo Studio names them only to describe compatible services and is not their partner or agent.",
-    "linkIncludedNote": {
-      "title": "Linking included.",
-      "body": "I send domain, hosting and email prices first; you buy with your own accounts and I connect them during the build. You get the source code (.ZIP) and the live website link."
-    }
+    "trademarkNote": "Google, Google Maps, Facebook, TikTok, Zalo, PayOS, Stripe, PayPal and other names on this page are trademarks of their respective owners. Hugo Studio names them only to describe compatible services and is not their partner or agent."
   },
   "projectsPage": {
     "navLabel": "Projects",

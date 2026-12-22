@@ -2,7 +2,6 @@ import { useEffect, useReducer, useState, Suspense, lazy } from "react";
 import i18n from "./i18n/config";
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { DataProvider, useData } from "./context/DataContext";
-import { isPublicToolPath } from "./config/publicTools";
 import { detectInstallTarget, isStandalone, subscribeDisplayMode } from "./config/platform";
 import { useStandalone } from "./hooks/usePWA";
 import { ensureTranslations } from "./i18n/config";
@@ -58,7 +57,6 @@ const ProjectsPage = lazyRoute(() => import("./pages/public/ProjectsPage"));
 const ProjectDetailPage = lazyRoute(() => import("./pages/public/ProjectDetailPage"));
 const ServicesPage = lazyRoute(() => import("./pages/public/ServicesPage"));
 const ServiceDetailPage = lazyRoute(() => import("./pages/public/ServiceDetailPage"));
-const ServiceAddonPage = lazyRoute(() => import("./pages/public/ServiceAddonPage"));
 const LoginPage = lazyRoute(() => import("./pages/public/LoginPage"));
 const PWALoginPage = lazyRoute(() => import("./pages/public/PWALoginPage"));
 const MemberPortalPage = lazyRoute(() => import("./pages/member/MemberPortalPage"));
@@ -75,7 +73,6 @@ const PaymentGatewayPage = lazyRoute(() => import("./pages/PaymentGatewayPage"))
 const DonatePage = lazyRoute(() => import("./pages/DonatePage"));
 // Chế độ Bảo vệ môi trường sống tách hẳn trong src/Save_E/, không đụng portal thường.
 const EcoPortal = lazyRoute(() => import("./Save_E/EcoPortal"));
-const UtilityPublicPage = lazyRoute(() => import("./pages/public/UtilityPublicPage"));
 const OAuthAuthorizePage = lazyRoute(() => import("./pages/public/OAuthAuthorizePage"));
 const IntroPage = lazyRoute(() => import("./pages/public/village/VillagePage"));
 
@@ -90,11 +87,6 @@ const Cursor = lazy(() =>
   import("@hwagfu/cursor").then((module) => ({ default: module.CursorEffect })),
 );
 
-
-function BookingRedirect() {
-  const { search } = useLocation();
-  return <Navigate to={`/services${search}#dat-lich`} replace />;
-}
 
 function AppContent() {
   const location = useLocation();
@@ -167,9 +159,6 @@ function AppContent() {
   const isSecretLinkRoute = location.pathname.startsWith("/s/");
   const isPayRoute = location.pathname.startsWith("/pay/");
   const isIdeRoute = location.pathname === "/member/ide";
-  // Allowed standalone-app paths come from the registry so this can no longer
-  // drift out of sync with the tools UtilityPublicPage actually renders.
-  const isPublicUtilityRoute = isPublicToolPath(location.pathname);
   const [bypassMobileGate, setBypassMobileGate] = useState(() => {
     try {
       if (sessionStorage.getItem("pwa_gate_dismissed") === "true") return true;
@@ -300,7 +289,8 @@ function AppContent() {
             } />
             <Route path="/services" element={<ServicesPage />} />
             <Route path="/services/:slug" element={<ServiceDetailPage />} />
-            <Route path="/services/add-ons/:slug" element={<ServiceAddonPage />} />
+            {/* Trang gói lẻ đã gỡ: trang công khai chỉ giới thiệu, không niêm yết giá. */}
+            <Route path="/services/add-ons/:slug" element={<Navigate to="/services" replace />} />
             <Route path="/project" element={<ProjectsPage />} />
             <Route path="/project/:slug" element={<ProjectDetailPage />} />
             {/* Ví JOY không còn là app riêng — số dư, ưu đãi và mọi thao tác
@@ -310,11 +300,9 @@ function AppContent() {
             {/* Quyền lợi HSSV + bảng giá HSSV đã gộp thành một trang. */}
             <Route path="/student-benefits" element={<Navigate to="/services" replace />} />
             <Route path="/student-pricing" element={<Navigate to="/services" replace />} />
-            <Route path="/templates" element={<Navigate to="/services#templates" replace />} />
+            <Route path="/templates" element={<Navigate to="/services" replace />} />
             <Route path="/faq" element={<FAQPage />} />
-            {/* Form đặt lịch đã gộp vào cuối trang Dịch vụ (25/10/2026). Giữ
-                đường cũ để mọi nút "Đặt lịch" và ?type=student vẫn chạy. */}
-            <Route path="/booking" element={<BookingRedirect />} />
+            <Route path="/booking" element={<Navigate to="/services#lien-he" replace />} />
             {/* Installed PWA (standalone) gets the app-style, member-only Google
                 login; the web keeps the full 3-tab LoginPage. */}
             <Route path="/login" element={isPWA ? <PWALoginPage /> : <LoginPage />} />
@@ -366,15 +354,8 @@ function AppContent() {
               } />
             ))}
             <Route path="/support-request" element={<SupportRequestPage />} />
-            
-            {/* Dynamic Public Utility Route */}
-            <Route path="/:tool" element={isPublicUtilityRoute ? <UtilityPublicPage /> : <NotFoundPage />} />
-            {/* Đường thứ hai bên trong một app công khai.
-                Không có nhánh này thì mở app rồi tải lại trang là văng ra
-                /introduction, vì địa chỉ hai đoạn rơi xuống route "*". */}
-            <Route path="/:tool/:page" element={isPublicUtilityRoute ? <UtilityPublicPage /> : <NotFoundPage />} />
-            {/* Đường thứ ba bên trong một app công khai. */}
-            <Route path="/:tool/:page/:sub" element={isPublicUtilityRoute ? <UtilityPublicPage /> : <NotFoundPage />} />
+            {/* Radio và Aura không còn trang công khai (22/12/2026), chỉ còn trong app thành viên. */}
+            {["/radio/*", "/aura/*"].map((path) => <Route key={path} path={path} element={<Navigate to="/" replace />} />)}
             
             <Route path="*" element={<NotFoundPage />} />
           </Routes>

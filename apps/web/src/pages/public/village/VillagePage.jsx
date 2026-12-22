@@ -69,7 +69,7 @@ export default function VillagePage() {
   const canvasRef = useRef(null), world = useRef(null), live = useRef({});
   const works = useMemo(() => projects.slice(0, 6), []);
   useServicesFonts();
-  useHeadMeta({ title: "Hugo Studio — Hugo Wishpax", description: c.meta, canonicalUrl: "https://www.hugowishpax.studio/" });
+  useHeadMeta({ title: c.seoTitle, description: c.meta, canonicalUrl: "https://www.hugowishpax.studio/" });
 
   const list = useCallback((key) => { const value = t(key, { returnObjects: true }); return Array.isArray(value) ? value : []; }, [t]);
   const posters = useCallback((id) => [...list(`servicePkg.items.${id}.includes`), ...list(`servicePkg.items.${id}.warranty`)], [list]);

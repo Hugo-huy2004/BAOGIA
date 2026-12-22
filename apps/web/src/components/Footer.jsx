@@ -4,6 +4,7 @@ import HugoLogo from "./HugoLogo";
 import { API_BASE } from "../config/apiBase";
 import { DONATION_CONFIG } from "../config/donationConfig";
 import { STUDIO_SOCIAL_LINKS } from "../config/studioSocialLinks";
+import { FREE_TOOLS } from "../data/freeTools";
 import { servicePackages } from "../data/servicePackages";
 import { SocialBrandIcon } from "../utils/socialBrandHelper";
 import { EMAIL_CHANNELS, createMailtoUrl } from "../../../../packages/shared/emailChannels";
@@ -13,11 +14,11 @@ import "./footer.css";
 // thương hiệu + bốn cột liên kết, dòng bản quyền và chữ "HUGO STUDIO" chìm.
 // Băng logo "chứng nhận" cũ đã bỏ: phần lớn không phải chứng nhận thật.
 const COPY = {
-  vi: { packages: "Gói dịch vụ", contact: "Liên hệ", support: "Ủng hộ", about: "Giới thiệu", all: "Bảng giá đầy đủ →",
+  vi: { packages: "Gói dịch vụ", contact: "Liên hệ", support: "Ủng hộ", about: "Giới thiệu", all: "Xem tất cả dịch vụ", tools: "Tiện ích",
     rights: "Dự án cá nhân, phi lợi nhuận." },
-  en: { packages: "Packages", contact: "Contact", support: "Support", about: "About", all: "Full pricing →",
+  en: { packages: "Packages", contact: "Contact", support: "Support", about: "About", all: "See all services", tools: "Tools",
     rights: "A personal, nonprofit project." },
-  zh: { packages: "服务套餐", contact: "联系", support: "支持", about: "关于", all: "完整价格 →",
+  zh: { packages: "服务套餐", contact: "联系", support: "支持", about: "关于", all: "查看全部服务", tools: "工具",
     rights: "个人非营利项目。" },
 };
 
@@ -51,14 +52,20 @@ export default function Footer() {
             <h4>{c.packages}</h4>
             <ul>
               {servicePackages.map((pkg) => <li key={pkg.id}><Link to={`/services/${pkg.slug}`} translate="no">{pkg.name}</Link></li>)}
-              <li><Link to="/services#services-packages">{c.all}</Link></li>
+              <li><Link to="/services">{c.all}</Link></li>
+            </ul>
+          </div>
+
+          <div className="hs-footer__col">
+            <h4>{c.tools}</h4>
+            <ul>
+              {FREE_TOOLS.map((tool) => <li key={tool.id}><a href={tool.href} target="_blank" rel="noreferrer" translate="no">{tool.name}</a></li>)}
             </ul>
           </div>
 
           <div className="hs-footer__col">
             <h4>{c.contact}</h4>
             <ul>
-              <li><Link to="/services#dat-lich">{t("footer.booking", "Đặt lịch")}</Link></li>
               <li><a href={`${API_BASE}/contact/zalo`} target="_blank" rel="noreferrer">Zalo</a></li>
               {Object.values(EMAIL_CHANNELS).map((channel) => (
                 <li key={channel.id}><a href={createMailtoUrl(channel.id, { lang })}>{channel.label[lang] || channel.label.vi}</a></li>

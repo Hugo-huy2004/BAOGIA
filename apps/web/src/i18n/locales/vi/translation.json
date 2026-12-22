@@ -72,7 +72,6 @@
   "navbar": {
     "services": "Dịch vụ",
     "faq": "Hỏi đáp",
-    "booking": "Đặt lịch",
     "account": "Tài khoản",
     "hello": "Xin Chào",
     "mainMenu": "Menu Chính",
@@ -84,7 +83,6 @@
   "footer": {
     "tagline": "Một góc số dành cho người học, cá nhân và những thương điếm nhỏ cần hiện diện chỉn chu trên internet.",
     "introduction": "Giới Thiệu",
-    "booking": "Đặt Lịch",
     "privacyPolicy": "Chính sách bảo mật",
     "supportServer": "Ủng hộ máy chủ",
     "terms": "Điều khoản sử dụng"
@@ -290,50 +288,53 @@
   },
   "servicesPage": {
     "meta": {
-      "title": "Thiết Kế Website & Landing Page Từ 1,29 Triệu | Hugo Studio",
-      "description": "Landing page 1.290.000₫ không cần cọc, website 4 trang 2.990.000₫, web đặt lịch/nhận đơn từ 4.990.000₫. Làm online, mã nguồn giao cho bạn.",
-      "keywords": "thiết kế website, thiết kế landing page, làm website doanh nghiệp nhỏ, website quán cà phê, website bán hàng, báo giá thiết kế web, freelancer thiết kế website, Hugo Studio"
+      "title": "Dịch Vụ Thiết Kế Website Và Landing Page | Hugo Studio",
+      "description": "Ba cách làm website của Hugo Studio: Hugo One một trang, Hugo Story nhiều trang, Hugo Flow+ có đặt lịch và trang quản trị. Viết mã tay, mã nguồn giao cho bạn.",
+      "keywords": "thiết kế website, thiết kế landing page, website doanh nghiệp nhỏ, website quán cà phê, website đặt lịch, Hugo Studio, Hugo Wishpax"
     }
   },
   "faqPage": {
     "header": {
-      "badge": "Hỗ trợ khách hàng",
+      "badge": "Hỏi đáp",
       "title1": "Giải đáp",
       "title2": "những thắc mắc",
-      "desc": "Quý khách có câu hỏi về Hugo Studio? Dưới đây là những vấn đề thường được hỏi. Nếu chưa tìm thấy câu trả lời, hãy liên hệ trực tiếp với tụi mình."
+      "desc": "Câu trả lời ngắn cho những điều hay được hỏi. Chưa thấy điều cần tìm, Quý khách cứ nhắn mình."
     },
     "faqs": [
       {
-        "question": "Hugo Studio có giờ làm việc cố định không?",
-        "answer": "Mình làm việc trực tiếp 1-1 nên không gò bó thời gian. Quý khách có thể gửi tin nhắn bất cứ lúc nào, mình sẽ phản hồi ngay khi có thể."
+        "question": "Hugo Studio là gì?",
+        "answer": "Hugo Studio là dự án cá nhân, phi lợi nhuận của Hugo Wishpax tại Sài Gòn. Ở đây có dịch vụ thiết kế website viết mã tay và ba tiện ích mở miễn phí: Education, QR Hugo và Kairo."
+      },
+      {
+        "question": "Hugo Studio làm những loại website nào?",
+        "answer": "Có ba cách làm. Hugo One là một trang cho một mục tiêu. Hugo Story là website bốn trang cho cá nhân, quán và doanh nghiệp nhỏ. Hugo Flow+ thêm đặt lịch hoặc nhận đơn cùng trang quản trị riêng."
+      },
+      {
+        "question": "Education, QR Hugo và Kairo dùng để làm gì?",
+        "answer": "Education có khoá học ngắn về lập trình web và SQL cho học sinh, sinh viên. QR Hugo tạo mã QR có màu và logo riêng. Kairo gom việc, lịch học và thư về một màn hình, vào bằng lời mời. Cả ba đều miễn phí."
       },
       {
         "question": "Team Hugo Studio có bao nhiêu thành viên?",
         "answer": "Mình là Hugo, sinh viên năm cuối ngành Kỹ thuật Phần mềm và là người thực hiện chính các dự án. Jason Phan đồng hành trong vai trò đối tác đồng phát triển, cùng trao đổi kỹ thuật và rà soát trải nghiệm full-stack."
       },
       {
-        "question": "Có chính sách ưu đãi hay dùng thử nào tại Hugo Studio không?",
-        "answer": "Mình hỗ trợ tạo trang Bio cá nhân miễn phí cho học sinh, sinh viên có email giáo dục đuôi.edu hoặc.edu.vn, để Quý vị có nơi giới thiệu bản thân, dự án và liên kết học tập.",
-        "actionText": "Nhận ưu đãi Sinh Viên"
+        "question": "Có mua hàng hay thanh toán trên trang này không?",
+        "answer": "Không. Trang này chỉ giới thiệu, không bán hàng và không nhận thanh toán. Quý khách muốn làm một website thì nhắn mình để trao đổi riêng."
       },
       {
-        "question": "Chi phí thiết kế tại Hugo Studio như thế nào?",
-        "answer": "Vì mình làm việc trực tiếp 1-1 nên chi phí tập trung vào phần thiết kế và phát triển. Mình nhận một dự án tại một thời điểm và xếp lịch các dự án tiếp theo theo hàng đợi."
-      },
-      {
-        "question": "Ngày lễ, Hugo Studio có làm việc không?",
-        "answer": "Khi nào nghỉ lễ dài ngày mình sẽ có thông báo trực tiếp trên trang chủ. (Bật mí là đôi khi mình cũng đi du lịch xả stress chút xíu 🏖️)"
+        "question": "Khi nào mình nhận được trả lời?",
+        "answer": "Quý khách nhắn lúc nào cũng được. Mình làm việc trực tiếp, thường trả lời trong 1 – 2 ngày làm việc. Dịp nghỉ lễ dài, mình báo trên trang chủ."
       }
     ],
     "contact": {
       "title": "Vẫn còn thắc mắc?",
-      "desc": "Đừng lo lắng. Hãy nhắn tin trực tiếp cho đội ngũ Hugo Studio để được giải đáp cặn kẽ 1:1.",
-      "chatBtn": "Nhắn tin"
+      "desc": "Nhắn trực tiếp cho mình, mình trả lời khi có thể.",
+      "chatBtn": "Nhắn Zalo"
     },
     "meta": {
       "title": "Câu Hỏi Thường Gặp Về Hugo Studio",
-      "description": "Giải đáp về dịch vụ thiết kế website, trang Bio dành cho người học, chi phí, thời gian thực hiện và cách Hugo Studio đồng hành cùng từng dự án.",
-      "keywords": "câu hỏi Hugo Studio, dịch vụ thiết kế website, trang Bio sinh viên, chi phí làm website"
+      "description": "Hugo Studio là gì, ai làm, có những dịch vụ và tiện ích miễn phí nào, dùng chung một tài khoản ra sao. Trả lời ngắn, rõ, có chỗ nhắn tin khi cần.",
+      "keywords": "Hugo Studio là gì, Hugo Wishpax, dịch vụ thiết kế website, Education, QR Hugo, Kairo"
     }
   },
   "bookingPage": {
@@ -2120,9 +2121,9 @@
     "donateRedirect": "Tự động về trang chủ sau {{seconds}} giây.",
     "hugoSecureCheckout": "Thanh toán bảo mật · Hugo Studio",
     "donateTitle": "Ủng hộ Hugo Studio",
-    "donateIntro": "Nếu những sản phẩm miễn phí của Hugo Studio hữu ích với bạn, một khoản ủng hộ tự nguyện sẽ giúp chúng tôi duy trì và tiếp tục phát triển chúng.",
+    "donateIntro": "Nếu những sản phẩm miễn phí của Hugo Studio hữu ích với Quý khách, một khoản ủng hộ tự nguyện sẽ giúp chúng tôi duy trì và tiếp tục phát triển chúng.",
     "donateSecure": "Thanh toán được xử lý qua PayOS. Sau khi ngân hàng xác nhận, trạng thái giao dịch sẽ tự cập nhật.",
-    "donateRoundRule": "Số tiền phải tròn 10.000 VNĐ. Bạn có thể bấm làm tròn.",
+    "donateRoundRule": "Số tiền phải tròn 10.000 VNĐ. Quý khách có thể bấm làm tròn.",
     "donateRoundNearest": "Làm tròn đến 10.000 VNĐ gần nhất",
     "donateRoundButton": "Làm tròn",
     "donateReviewInfoTitle": "Thông tin đối soát cho khoản lớn",
@@ -2131,10 +2132,10 @@
     "donateEmail": "Email",
     "donatePhone": "Số điện thoại",
     "closeDialog": "Đóng cửa sổ",
-    "donateExpiryNotice": "Mã thanh toán có hiệu lực trong 15 phút. Hết thời gian, bạn cần tạo giao dịch mới.",
+    "donateExpiryNotice": "Mã thanh toán có hiệu lực trong 15 phút. Hết thời gian, Quý khách cần tạo giao dịch mới.",
     "donateExpiryCountdown": "Còn {{time}} để hoàn tất",
     "donateExpiredTitle": "Mã thanh toán đã hết hạn",
-    "donateExpiredBody": "Vì lý do an toàn, mã thanh toán chỉ dùng trong 15 phút. Hãy tạo yêu cầu mới để tiếp tục.",
+    "donateExpiredBody": "Để an toàn, mã thanh toán chỉ dùng trong 15 phút. Hãy tạo yêu cầu mới để tiếp tục.",
     "donateNewPayment": "Tạo mã mới",
     "donateReviewPolicies": "Xem quy định trước khi tiếp tục",
     "donateScrollToAccept": "Kéo đến cuối để xác nhận đã đọc",
@@ -2145,10 +2146,10 @@
     "autofillBadge": "Tự điền thông tin",
     "autofillHint": "Ưu tiên ngân hàng có thể tự điền số tiền và nội dung chuyển khoản.",
     "donateChoose": "Chọn mức ủng hộ",
-    "donateFastHint": "Chọn nhanh một mức hoặc nhập số tiền bạn muốn ủng hộ.",
+    "donateFastHint": "Chọn nhanh một mức hoặc nhập số tiền Quý khách muốn ủng hộ.",
     "donateImpactEyebrow": "Trân trọng sự đồng hành",
-    "donateImpactTitle": "Cảm ơn bạn đã tin vào những điều có ích",
-    "donateImpactBody": "Hugo Studio tin rằng công nghệ nên gần gũi và dễ tiếp cận. Sự ủng hộ tự nguyện của bạn tiếp thêm động lực để chúng tôi chăm chút những sản phẩm miễn phí, từng bước một.",
+    "donateImpactTitle": "Cảm ơn Quý khách đã tin vào những điều có ích",
+    "donateImpactBody": "Hugo Studio tin rằng công nghệ nên gần gũi và dễ tiếp cận. Sự ủng hộ tự nguyện của Quý khách tiếp thêm động lực để chúng tôi chăm chút những sản phẩm miễn phí, từng bước một.",
     "donateImpactArt": "Minh hoạ những đóng góp nhỏ cùng hỗ trợ các sản phẩm Hugo Studio",
     "donateImpactOneTitle": "Luôn sẵn sàng",
     "donateImpactOne": "Giúp duy trì những sản phẩm miễn phí mỗi ngày.",
@@ -2156,14 +2157,14 @@
     "donateImpactTwo": "Thêm thời gian để sửa lỗi và lắng nghe người dùng.",
     "donateImpactThreeTitle": "Mở rộng điều tốt",
     "donateImpactThree": "Tạo thêm công cụ hữu ích, dễ tiếp cận cho mọi người.",
-    "donatePolicyEyebrow": "Rõ ràng trước khi bạn quyết định",
+    "donatePolicyEyebrow": "Rõ ràng trước khi Quý khách quyết định",
     "donatePolicyIntro": "Điều cần biết về khoản ủng hộ, hoàn tiền và dữ liệu giao dịch.",
     "donateContactTitle": "Cần hỗ trợ giao dịch?",
     "donateContactHint": "Gửi yêu cầu tra soát hoặc hoàn tiền tại đây.",
     "donateContactCta": "Gửi yêu cầu",
     "donateContactEmail": "Email nhận phản hồi",
     "donateContactCode": "Mã giao dịch PayOS (nếu có)",
-    "donateContactMessage": "Mô tả ngắn yêu cầu của bạn",
+    "donateContactMessage": "Mô tả ngắn yêu cầu của Quý khách",
     "donateContactTopic": "Yêu cầu hỗ trợ khoản ủng hộ",
     "donateContactSent": "Đã gửi. Hugo Studio sẽ phản hồi qua email.",
     "donateContactLimited": "Mỗi địa chỉ mạng chỉ gửi được một yêu cầu.",
@@ -2213,7 +2214,7 @@
     "dangHuy": "Đang hủy…",
     "cancelDonation": "Hủy giao dịch này",
     "cancelDonationTitle": "Hủy khoản ủng hộ?",
-    "cancelDonationBody": "Giao dịch đang chờ sẽ được hủy. Nếu bạn đã chuyển tiền, hãy đợi trạng thái cập nhật hoặc liên hệ hỗ trợ.",
+    "cancelDonationBody": "Giao dịch đang chờ sẽ được hủy. Nếu Quý khách đã chuyển tiền, hãy đợi trạng thái cập nhật hoặc liên hệ hỗ trợ.",
     "cancelDonationConfirm": "Xác nhận hủy",
     "huyVaXoaGiao": "Hủy và xóa giao dịch",
     "maVietqrThanhToan": "Mã VietQR thanh toán",
@@ -2326,9 +2327,7 @@
       "current": "Bạn đang xem",
       "yes": "Có",
       "no": "Không có",
-      "extra": "Tính thêm",
       "labels": {
-        "price": "Bạn trả bao nhiêu",
         "time": "Bao lâu thì có bản chạy thật",
         "pages": "Bạn được bao nhiêu trang",
         "found": "Khách tìm thấy bạn trên Google",
@@ -2336,37 +2335,28 @@
         "selling": "Khách mua và trả tiền ngay trên web",
         "selfEdit": "Bạn tự đổi chữ, đổi ảnh sau này",
         "warranty": "Web lỗi thì ai sửa",
-        "deposit": "Có phải đặt cọc không",
-        "live": "Web lên tên miền của bạn thế nào",
-        "monthly": "Có tốn phí hằng tháng không"
+        "live": "Web lên tên miền của bạn thế nào"
       },
       "cells": {
-        "price": {
-          "hugo-edu-plus": "Miễn phí 365 ngày"
-        },
         "time": {
           "hugo-one": "7 – 10 ngày",
           "hugo-story": "2 – 3 tuần",
-          "hugo-flow-plus": "3 – 5 tuần",
-          "hugo-edu-plus": "Mở ngay sau khi xác minh"
+          "hugo-flow-plus": "3 – 5 tuần"
         },
         "pages": {
           "hugo-one": "01 trang, tối đa 7 phần",
           "hugo-story": "4 trang, mở tới 6",
-          "hugo-flow-plus": "4 trang + 1 chức năng",
-          "hugo-edu-plus": "01 trang Bio"
+          "hugo-flow-plus": "4 trang + 1 chức năng"
         },
         "found": {
           "hugo-one": "Hiện đẹp trên Google và khi gửi link",
           "hugo-story": "Mỗi trang hiện riêng trên Google",
-          "hugo-flow-plus": "Mỗi trang hiện riêng trên Google",
-          "hugo-edu-plus": "Không làm tối ưu tìm kiếm"
+          "hugo-flow-plus": "Mỗi trang hiện riêng trên Google"
         },
         "contact": {
           "hugo-one": "Form gửi thẳng về email của bạn",
           "hugo-story": "Form, bản đồ, nút gọi và Zalo",
-          "hugo-flow-plus": "Đặt lịch hoặc đặt đơn, về trang quản trị và email",
-          "hugo-edu-plus": "Liên kết tới các kênh cá nhân của bạn"
+          "hugo-flow-plus": "Đặt lịch hoặc đặt đơn, về trang quản trị và email"
         },
         "selling": {
           "hugo-flow-plus": "Khách đặt trên web, trả bằng QR chuyển khoản"
@@ -2374,45 +2364,28 @@
         "selfEdit": {
           "hugo-one": "Nhắn mình sửa, hoặc tự sửa trong mã nguồn",
           "hugo-story": "Nhắn mình sửa, hoặc tự sửa trong mã nguồn",
-          "hugo-flow-plus": "Sản phẩm, giá, lịch: tự sửa trong trang quản trị",
-          "hugo-edu-plus": "Tự làm trong tài khoản, bất cứ lúc nào"
+          "hugo-flow-plus": "Sản phẩm, giá, lịch: tự sửa trong trang quản trị"
         },
         "warranty": {
           "hugo-one": "Sửa lỗi trọn đời · 7 ngày đổi chữ, ảnh",
           "hugo-story": "Sửa lỗi trọn đời · 14 ngày đổi chữ, ảnh",
-          "hugo-flow-plus": "Sửa lỗi trọn đời · 30 ngày đổi chữ, ảnh",
-          "hugo-edu-plus": "Hỗ trợ suốt 365 ngày"
-        },
-        "deposit": {
-          "hugo-one": "Không cần cọc, trả khi nghiệm thu",
-          "hugo-story": "Cọc 50%, trả nốt khi nghiệm thu",
-          "hugo-flow-plus": "Cọc 50%, trả nốt khi nghiệm thu",
-          "hugo-edu-plus": "Miễn phí"
+          "hugo-flow-plus": "Sửa lỗi trọn đời · 30 ngày đổi chữ, ảnh"
         },
         "live": {
-          "hugo-one": "Giao mã nguồn .ZIP. Nhờ mình đưa lên: Gói Liên kết 350.000₫",
+          "hugo-one": "Giao mã nguồn .ZIP, sẵn sàng đưa lên",
           "hugo-story": "Đã gồm: mình nối trong lúc làm, giao link đã chạy",
-          "hugo-flow-plus": "Đã gồm: mình nối trong lúc làm, giao link đã chạy",
-          "hugo-edu-plus": "Dùng chung tên miền của Hugo Studio"
-        },
-        "monthly": {
-          "hugo-one": "Không trả mình hằng tháng. Chỉ phí tên miền, hosting cho nhà cung cấp",
-          "hugo-story": "Không trả mình hằng tháng. Chỉ phí tên miền, hosting cho nhà cung cấp",
-          "hugo-flow-plus": "Tuỳ chọn Gói Duy trì 490.000₫/tháng, cộng phí nhà cung cấp",
-          "hugo-edu-plus": "Miễn phí"
+          "hugo-flow-plus": "Đã gồm: mình nối trong lúc làm, giao link đã chạy"
         }
       }
     },
     "stats": {
-      "price": "Chi phí",
       "time": "Bàn giao",
       "pages": "Số trang",
       "warranty": "Bảo hành",
       "warrantyValue": {
         "hugo-one": "Trọn đời",
         "hugo-story": "Trọn đời",
-        "hugo-flow-plus": "Trọn đời",
-        "hugo-edu-plus": "365 ngày"
+        "hugo-flow-plus": "Trọn đời"
       }
     },
     "handCoded": {
@@ -2454,34 +2427,9 @@
       },
       {
         "title": "Việc ngoài danh sách.",
-        "body": "Mọi thứ không có trong mục Gói bao gồm. Mình báo giá bằng tin nhắn trước khi làm."
+        "body": "Mọi thứ không có trong mục Gói bao gồm. Mình nói rõ với bạn trước khi làm."
       }
     ],
-    "policy": [
-      {
-        "title": "Làm việc 100% online.",
-        "body": "Qua Zalo, email hoặc gọi video. Bạn ở đâu cũng làm được."
-      },
-      {
-        "title": "Cọc 50%, trả nốt khi ưng.",
-        "body": "Cọc để bắt đầu, phần còn lại khi bạn nghiệm thu, trước lúc bàn giao. Bạn dừng giữa chừng thì phần đã làm được giao lại, cọc không hoàn."
-      },
-      {
-        "title": "Bản quyền là của bạn.",
-        "body": "Thanh toán đủ là thiết kế và mã nguồn thuộc về bạn. Khung mã dùng chung giữa các dự án vẫn của Hugo Studio, bạn được dùng vĩnh viễn. Mình xin đưa dự án vào hồ sơ năng lực, trừ khi bạn không muốn."
-      }
-    ],
-    "priceNotice": {
-      "updated": "Cập nhật 09/2026",
-      "lines": [
-        "Giá tính bằng VNĐ. Con số chính thức ghi trong báo giá và hợp đồng, đã ký thì không đổi.",
-        "Chưa gồm tên miền, hosting và phí trả cho bên thứ ba. Mình báo giá các dịch vụ này bằng VNĐ trước khi bạn mua; dịch vụ niêm yết bằng USD quy đổi theo ngân hàng của bạn, kèm phí chuyển đổi; thuế tuỳ theo dịch vụ của bên thứ ba."
-      ]
-    },
-    "studentDiscount": {
-      "title": "Người học đặt gói trả phí: giảm 15%",
-      "body": "Đã xác minh tư cách người học thì Hugo One, Hugo Story và Hugo Flow+ giảm 15% trên giá thiết kế. Áp cho dự án cá nhân, đồ án hoặc câu lạc bộ, mỗi người một dự án trong mỗi năm học. Không áp lên chi phí trả cho nhà cung cấp bên thứ ba."
-    },
     "items": {
       "hugo-one": {
         "title": "Một trang. Trọn một mục tiêu.",
@@ -2506,7 +2454,7 @@
           },
           {
             "title": "Sẵn sàng đưa lên mạng.",
-            "body": "Bàn giao mã nguồn (.ZIP) đã tối ưu, chạy được ngay. Muốn mình gắn tên miền và kết nối giúp thì thêm Gói Liên kết."
+            "body": "Bàn giao mã nguồn (.ZIP) đã tối ưu, chạy được ngay trên nơi lưu trữ bạn chọn."
           }
         ],
         "warranty": [
@@ -2519,12 +2467,6 @@
             "body": "Sửa câu chữ, thay ảnh, đổi số điện thoại sau khi bàn giao."
           }
         ],
-        "policyExtra": [],
-        "price": {
-          "from": "1.290.000₫",
-          "note": "Một con số trọn gói cho trang tối đa 7 phần, với chữ và ảnh bạn đã có. Bàn giao mã nguồn sẵn sàng lên mạng; cần mình đưa lên tên miền của bạn thì thêm Gói Liên kết 350.000₫.",
-          "factors": []
-        },
         "faq": [
           {
             "question": "Hugo One có dùng để chạy quảng cáo được không?",
@@ -2547,9 +2489,9 @@
           "Sửa lỗi trọn đời"
         ],
         "seo": {
-          "title": "Thiết Kế Landing Page 1,29 Triệu, Không Cọc | Hugo One",
-          "description": "Thiết kế landing page một trang, viết mã tay, tải nhanh, cho quảng cáo, ra mắt sản phẩm, portfolio. Trọn gói 1.290.000₫, không cần cọc, giao trong 7–10 ngày, sửa lỗi trọn đời.",
-          "keywords": "thiết kế landing page, landing page giá rẻ, làm landing page chạy quảng cáo, landing page không cọc, trang đích bán hàng, Hugo One"
+          "title": "Thiết Kế Landing Page Một Trang, Viết Mã Tay | Hugo One",
+          "description": "Hugo One là landing page một trang, bảy phần, viết mã tay và tải nhanh. Hợp với chiến dịch, sự kiện, portfolio. Bàn giao mã nguồn trong 7–10 ngày.",
+          "keywords": "thiết kế landing page, landing page viết tay, landing page cho quảng cáo, website portfolio, Hugo One"
         }
       },
       "hugo-story": {
@@ -2583,7 +2525,7 @@
           },
           {
             "title": "Liên kết trong lúc làm.",
-            "body": "Bạn mua tên miền, hosting bằng tài khoản của bạn theo bảng giá mình gửi; mình nối ngay trong quá trình làm. Bàn giao mã nguồn (.ZIP) và link website đã chạy."
+            "body": "Tên miền và nơi lưu trữ đứng tên bạn; mình nối ngay trong quá trình làm. Bàn giao mã nguồn (.ZIP) và link website đã chạy."
           }
         ],
         "warranty": [
@@ -2596,16 +2538,10 @@
             "body": "Sửa câu chữ, thay ảnh, cập nhật giờ mở cửa trên các trang đã bàn giao."
           }
         ],
-        "policyExtra": [],
-        "price": {
-          "from": "2.990.000₫",
-          "note": "Trọn gói 4 trang với chữ và ảnh bạn đã có, đã gồm đưa website lên tên miền của bạn. Cần thêm trang thì 390.000₫ mỗi trang, tối đa 6 trang.",
-          "factors": []
-        },
         "faq": [
           {
             "question": "Tôi có tự đăng bài viết được không?",
-            "answer": "Không. Hugo Story không có trang quản trị. Thêm bài hay đổi chữ sau bàn giao thì nhắn mình qua Hỗ trợ lẻ."
+            "answer": "Không. Hugo Story không có trang quản trị. Cần đổi chữ hay thêm bài sau bàn giao thì nhắn mình, hoặc tự sửa trên mã nguồn."
           },
           {
             "question": "Có chuyển website cũ sang không?",
@@ -2613,7 +2549,7 @@
           },
           {
             "question": "Tên miền và hosting có nằm trong gói không?",
-            "answer": "Không, bạn tự đứng tên mua để giữ quyền sở hữu. Mình gửi bảng giá trước khi mua và nối vào web ngay trong lúc làm, đã gồm trong giá."
+            "answer": "Không, bạn tự đứng tên để giữ quyền sở hữu. Mình hướng dẫn chọn và nối vào web ngay trong lúc làm."
           }
         ],
         "features": [
@@ -2626,8 +2562,8 @@
         ],
         "seo": {
           "title": "Thiết Kế Website 4 Trang Cho Doanh Nghiệp Nhỏ | Hugo Story",
-          "description": "Website 4 trang cho quán, cửa hàng, doanh nghiệp nhỏ: menu, bản đồ, nút gọi, Zalo, mỗi trang hiện trên Google. 2.990.000₫, đã gồm đưa lên tên miền, giao trong 2–3 tuần.",
-          "keywords": "thiết kế website doanh nghiệp nhỏ, website quán cà phê, website cửa hàng, thiết kế web giới thiệu công ty, làm website giá rẻ, Hugo Story"
+          "description": "Hugo Story là website bốn trang cho cá nhân, quán và doanh nghiệp nhỏ: menu, bản đồ, nút gọi, Zalo, mỗi trang hiện riêng trên Google. Làm trong 2–3 tuần.",
+          "keywords": "thiết kế website doanh nghiệp nhỏ, website quán cà phê, website cửa hàng, web giới thiệu công ty, Hugo Story"
         }
       },
       "hugo-flow-plus": {
@@ -2674,24 +2610,10 @@
             "body": "Từng bước quản lý đơn, xem lại bất cứ lúc nào."
           }
         ],
-        "policyExtra": [
-          {
-            "title": "Tài khoản và dữ liệu là của bạn.",
-            "body": "Nơi lưu trữ, cơ sở dữ liệu, email và tài khoản ngân hàng đều đứng tên bạn. Bạn quyết định việc thu thập và dùng thông tin khách; mình chỉ đụng tới khi sửa lỗi, theo yêu cầu của bạn."
-          }
-        ],
-        "price": {
-          "from": "Từ 4.990.000₫",
-          "note": "Giá sàn cho website 4 trang cộng một chức năng và trang quản trị. Chức năng thứ hai, thanh toán tự động hay giỏ hàng nhiều sản phẩm thì mình báo giá sau buổi trao đổi.",
-          "factors": [
-            "Chức năng bạn chọn: đặt lịch là gọn nhất, danh mục nhiều sản phẩm tốn công nhất.",
-            "Số sản phẩm hoặc dịch vụ cần nhập sẵn."
-          ]
-        },
         "faq": [
           {
             "question": "Có thanh toán tự động và giỏ hàng không?",
-            "answer": "Gói này không có sẵn. Mình làm một mình nên chọn cách chạy chắc: đơn về trang quản trị, trả tiền bằng QR chuyển khoản. Cần thêm thì mình báo giá riêng sau buổi trao đổi, hoặc nói thẳng nếu việc đó quá sức một người."
+            "answer": "Gói này không có sẵn. Mình làm một mình nên chọn cách chạy chắc: đơn về trang quản trị, khách chuyển khoản bằng mã QR của bạn. Cần thêm thì mình trao đổi, và nói thẳng nếu việc đó quá sức một người."
           },
           {
             "question": "Tôi cần chuẩn bị gì?",
@@ -2699,7 +2621,7 @@
           },
           {
             "question": "Thêm chức năng sau khi web đã chạy được không?",
-            "answer": "Được, chức năng mới báo giá riêng. Lỗi thuộc phần đã nghiệm thu vẫn sửa miễn phí trong thời hạn bảo hành."
+            "answer": "Được, tuỳ chức năng, mình trao đổi rồi làm như một việc mới. Lỗi thuộc phần đã nghiệm thu vẫn được sửa theo bảo hành."
           }
         ],
         "features": [
@@ -2712,8 +2634,8 @@
         ],
         "seo": {
           "title": "Website Đặt Lịch, Nhận Đơn Có Trang Quản Trị | Hugo Flow+",
-          "description": "Website đặt lịch, nhận đơn online với trang quản trị riêng, trả tiền bằng mã QR chuyển khoản. Từ 4.990.000₫, giao trong 3–5 tuần, sửa lỗi trọn đời.",
-          "keywords": "website đặt lịch online, website nhận đơn, web bán hàng có trang quản trị, website đặt chỗ spa salon, thanh toán QR trên website, Hugo Flow+"
+          "description": "Hugo Flow+ là website kèm một chức năng chạy thật: đặt lịch, nhận đơn hoặc danh mục sản phẩm, có trang quản trị riêng của bạn. Làm trong 3–5 tuần.",
+          "keywords": "website đặt lịch online, website nhận đơn, website có trang quản trị, website đặt chỗ spa salon, Hugo Flow+"
         }
       }
     },
@@ -2726,45 +2648,25 @@
         "includes": "Bao gồm",
         "excludes": "Chưa bao gồm",
         "warranty": "Bảo hành",
-        "feedback": "Góp ý",
-        "price": "Đính kèm",
         "compare": "So sánh"
       },
       "audienceKicker": "Dành cho tệp nhu cầu",
       "audienceTitle": "Gói này hợp với ai.",
       "includesKicker": "Gói bao gồm",
       "includesTitle": "Bạn nhận được gì.",
-      "includesLede": "Tất cả nằm trong giá.",
+      "includesLede": "Tất cả nằm trong gói.",
       "excludesTitle": "Những thứ bạn tự trang bị.",
       "warrantyKicker": "Bảo hành",
       "warrantyTitle": "Sửa lỗi trọn đời. Điều kiện nói rõ.",
-      "policyKicker": "Cách làm việc",
-      "policyTitle": "Làm việc với mình thế nào.",
-      "priceKicker": "Đính kèm thêm",
-      "priceTitle": "Cần thêm gì, giá có sẵn.",
-      "priceScope": "Giá chốt trong báo giá và hợp đồng. Đã ký thì không phát sinh lúc bàn giao.",
-      "priceCta": "Nhận báo giá",
-      "priceFactors": "Khi nào giá khác đi",
-      "extraFeesTitle": "Gói đính kèm",
-      "priceNoticeTitle": "Ghi chú về giá",
       "faqKicker": "Câu hỏi thường gặp",
       "faqTitle": "Hỏi trước cho đỡ mất thời gian.",
       "closingKicker": "Bước tiếp theo",
       "closingTitle": "Kể mình nghe bạn cần gì.",
-      "closingTitleQuiet": "Nghe nhu cầu trước, báo giá sau.",
-      "closingCta": "Đặt lịch trao đổi",
+      "closingTitleQuiet": "Mình nghe trước, vẽ sau.",
+      "closingCta": "Nhắn Zalo",
       "nextPackage": "Xem gói",
       "sampleAlt": "Bản mẫu",
       "metaFallback": "Dịch vụ | Hugo Studio",
-      "guarantees": [
-        "Mã nguồn là của bạn",
-        "Giá chốt trong hợp đồng, không phát sinh",
-        "Sửa lỗi trọn đời"
-      ],
-      "unitsTitle": "Đơn giá lẻ",
-      "priceLabel": "Trọn gói",
-      "fixedPriceLabel": "Giá trọn gói theo phạm vi",
-      "startingPriceLabel": "Chỉ từ",
       "excludesKicker": "Chưa bao gồm",
       "excludesLede": "Đứng tên bạn để bạn giữ quyền sở hữu."
     },
@@ -2789,8 +2691,7 @@
       "heroLine1": "Thiết kế website",
       "heroLine2": "và landing page",
       "heroLine3": "viết tay từng dòng.",
-      "heroLede": "Landing page trọn gói 1,29 triệu, không cần cọc. Website 4 trang trọn gói 2,99 triệu, đã gồm đưa lên tên miền. Website đặt lịch hoặc nhận đơn chỉ từ 4,99 triệu. Làm việc 100% online, mã nguồn giao cho bạn.",
-      "heroCta": "Nhận báo giá",
+      "heroCta": "Nhắn cho mình",
       "heroCtaAlt": "Xem dự án đã làm",
       "scrollHint": "Cuộn để xem từng gói",
       "proofTitle": "Bằng chứng, không phải lời hứa.",
@@ -2845,46 +2746,21 @@
       "closingKicker": "Dự án tiếp theo",
       "closingTitle1": "Bạn mang mục tiêu.",
       "closingTitle2": "Mình dựng đường đến đó.",
-      "closingLede": "Mỗi gói một con số trọn gói, kèm bảng giá thêm cho từng tính năng. Mình làm một mình nên mỗi tháng chỉ nhận số dự án có hạn, đặt lịch sớm để giữ chỗ.",
-      "closingCta": "Nhận báo giá",
+      "closingLede": "Trang này chỉ để giới thiệu. Bạn có một ý tưởng thì nhắn mình, mình cùng bạn xem nó hợp với cách nào.",
+      "closingCta": "Nhắn Zalo",
       "closingCtaAlt": "Xem toàn bộ dự án",
       "catalogName": "Gói dịch vụ Hugo Studio",
       "catalogIncludes": "Bao gồm",
       "schemaName": "Thiết kế landing page, website giới thiệu và website động",
-      "pricingKicker": "Bảng giá",
-      "pricingTitle": "Giá rõ ràng theo phạm vi từng gói.",
-      "pricingLede": "Chỉ cần chọn gói theo phạm vi phù hợp: các gói cố định đã gồm phần việc ghi rõ, Flow+ chỉ từ 4,99 triệu. Phần ngoài phạm vi được báo riêng trước khi làm.",
       "studioIntro": "Từ trang giới thiệu đến hệ thống ứng dụng, Hugo Studio tự thiết kế, viết mã và đưa sản phẩm lên mạng. Mỗi dự án đều có bản demo để bạn mở ra dùng thử.",
       "socialLinks": "Liên kết mạng xã hội Hugo Studio",
       "socialTikTok": "TikTok",
       "socialGroupChat": "Nhóm chat",
       "socialInstagram": "Instagram",
       "socialFacebook": "Facebook",
-      "fixedPriceLabel": "Giá trọn gói theo phạm vi",
-      "startingPriceLabel": "Chỉ từ",
-      "addonsKicker": "Hỗ trợ riêng lẻ",
-      "addonsTitle": "Cần thêm gì, giá có sẵn.",
-      "addonsLede": "Gói đính kèm cho những thứ hay cần thêm, và đơn giá lẻ cho phần còn lại. Chốt trước khi ký.",
-      "recommended": "Hợp với quán, doanh nghiệp nhỏ"
-    },
-    "addons": {
-      "lede": "Cần thêm gì thì chọn gói đính kèm, giá có sẵn, chốt trước khi ký.",
-      "note": "Việc không có ở đây thì mình báo giá bằng tin nhắn trước khi làm. Không làm trước rồi mới tính.",
-      "forLabel": "Thêm được vào",
-      "units": [
-        {
-          "title": "Thêm một trang (Story, Flow+, tối đa 6 trang)",
-          "price": "390.000₫ / trang"
-        },
-        {
-          "title": "Thêm một phần vào trang Hugo One (ví dụ bảng giá, lời khen của khách)",
-          "price": "150.000₫ / phần"
-        },
-        {
-          "title": "Sửa thiết kế từ lần thứ ba (hai lần đầu miễn phí)",
-          "price": "200.000₫ / lần"
-        }
-      ]
+      "recommended": "Hợp với quán, doanh nghiệp nhỏ",
+      "mailCta": "Gửi email",
+      "navPackages": "Xem ba gói"
     },
     "warrantyTerms": {
       "title": "Điều kiện bảo hành",
@@ -2907,7 +2783,7 @@
     "warrantyExclusions": {
       "title": "Không thuộc bảo hành",
       "lines": [
-        "Mã nguồn đã bị chỉnh sửa so với bản ZIP. Bảo hành chấm dứt và mình ngừng hỗ trợ website đó; muốn tiếp tục, bạn dùng Hỗ trợ lẻ.",
+        "Mã nguồn đã bị chỉnh sửa so với bản ZIP. Bảo hành chấm dứt với website đó.",
         "Thay đổi từ bên thứ ba: Google, cổng thanh toán, nhà cung cấp hosting, trình duyệt.",
         "Tên miền, hosting hết hạn; tài khoản bị lộ mật khẩu từ phía bạn.",
         "Chữ, ảnh hoặc mã do bạn hay người khác tự thêm.",
@@ -2915,458 +2791,7 @@
         "Trình duyệt đã ngừng cập nhật, như Internet Explorer."
       ]
     },
-    "feedback": {
-      "kicker": "Góp ý và chỉnh sửa",
-      "title": "Nói rõ một lần. Làm đúng một lần.",
-      "lede": "Website đẹp nhờ một hệ thiết kế nhất quán, không nhờ sửa lắt nhắt từng chỗ. Đây là cách mình nhận góp ý.",
-      "rules": [
-        {
-          "title": "Gom góp ý vào một danh sách.",
-          "body": "Mỗi lần chỉnh, bạn gửi một danh sách đầy đủ bằng chữ. Mình làm một lượt theo danh sách đó. Góp ý rời rạc từng tin nhắn sẽ được gom sang lần chỉnh sau."
-        },
-        {
-          "title": "Nói điều cụ thể, không nói cảm giác.",
-          "body": "“Chưa wow”, “chưa ưng lắm” chưa đủ để sửa. Hãy chỉ ra phần nào: chữ, ảnh, màu hay bố cục, và bạn muốn nó thế nào. Chưa rõ thì mình đề xuất hai hướng để bạn chọn."
-        },
-        {
-          "title": "Khoảng cách theo hệ lưới, không theo mắt.",
-          "body": "Căn lề, khoảng cách và cỡ chữ đi theo một hệ tỉ lệ chung cho mọi màn hình. Mình không xê dịch từng chi tiết vài điểm ảnh, vì đẹp trên máy này sẽ lệch trên máy khác."
-        },
-        {
-          "title": "Duyệt rồi là chốt.",
-          "body": "Bản thiết kế đã duyệt là bản mình viết mã. Thay đổi sau khi duyệt tính là một lần chỉnh thêm, 200.000₫ mỗi lần."
-        },
-        {
-          "title": "Một kênh, trong giờ làm việc.",
-          "body": "Trao đổi qua một kênh đã thống nhất. Mình trả lời trong 1 – 2 ngày làm việc, không nhận yêu cầu qua cuộc gọi bất chợt."
-        }
-      ]
-    },
-    "policyNoDeposit": {
-      "title": "Không cần cọc.",
-      "body": "Hugo One làm trước, trả sau. Bạn thanh toán đủ một lần khi nghiệm thu, trước lúc bàn giao."
-    },
-    "faqShared": [
-      {
-        "question": "Duyệt xong rồi, tôi muốn nhích một chi tiết lên chút được không?",
-        "answer": "Nếu đó là lỗi hiển thị, mình sửa miễn phí. Nếu là thay đổi theo cảm nhận sau khi đã duyệt, nó tính là một lần chỉnh thêm (200.000₫) và cần gửi kèm danh sách cụ thể. Nhờ vậy website giữ được một hệ thiết kế nhất quán, thay vì chắp vá từng chỗ."
-      }
-    ],
-    "addonPage": {
-      "back": "Tất cả gói lẻ",
-      "detailCta": "Xem chi tiết",
-      "includesTitle": "Gồm gì",
-      "excludesTitle": "Không gồm gì",
-      "extrasTitle": "Có thể thêm",
-      "priceTitle": "Giá thế nào",
-      "warrantyTitle": "Bảo hành",
-      "exclusionsTitle": "Không thuộc bảo hành",
-      "periodLabel": "Bảo hành",
-      "priceLabel": "Giá",
-      "cta": "Trao đổi về gói này",
-      "note": "Giá chốt bằng tin nhắn trước khi làm. Chưa gồm tiền trả cho nhà cung cấp bên thứ ba.",
-      "groups": {
-        "start": "Để bắt đầu",
-        "after": "Sau bàn giao",
-        "care": "Duy trì hằng tháng"
-      },
-      "timeLabel": "Thời gian",
-      "stepsTitle": "Cách làm",
-      "relatedTitle": "Gói lẻ khác",
-      "copyLabel": "Link gói này",
-      "copy": "Sao chép",
-      "copied": "Đã sao chép link",
-      "seeMore": "Xem thêm",
-      "careTitle": "Gói duy trì, không bắt buộc"
-    },
-    "addonItems": {
-      "link": {
-        "name": "Gói Liên kết",
-        "when": "Đưa web lên tên miền của bạn, bằng chính tài khoản của bạn.",
-        "price": "350.000₫",
-        "priceNote": "Một lần, cho Hugo One. Hugo Story và Flow+ đã gồm sẵn trong lúc làm.",
-        "for": "Hugo One",
-        "items": [
-          "Báo giá tên miền, hosting, email bằng VNĐ trước khi mua",
-          "Bạn tự mua bằng tài khoản của bạn",
-          "Mình kết nối web bằng tài khoản của bạn",
-          "Bạn dành 30 phút để nhận mã xác minh"
-        ],
-        "lede": "Bạn mua, mình nối. Mọi tài khoản đứng tên bạn, mọi bước đăng nhập và xác minh diễn ra trên chính tài khoản của bạn.",
-        "includes": [
-          {
-            "title": "Bảng giá bên thứ ba.",
-            "body": "Giá tên miền, hosting, email theo niêm yết của nhà cung cấp, tính bằng VNĐ, gửi trước khi bạn mua."
-          },
-          {
-            "title": "Cập nhật tên miền vào mã.",
-            "body": "Đường dẫn chuẩn, sơ đồ trang và ảnh xem trước khi chia sẻ dùng đúng tên miền thật của bạn."
-          },
-          {
-            "title": "Kết nối bằng tài khoản của bạn.",
-            "body": "Gắn tên miền, cài chứng chỉ bảo mật, đưa web lên nơi lưu trữ, nối email nhận form."
-          },
-          {
-            "title": "Kiểm tra trước khi giao.",
-            "body": "Mở thử từng trang, gửi thử form, xem trên điện thoại và máy tính."
-          },
-          {
-            "title": "Bàn giao.",
-            "body": "Link website đã chạy, cùng bảng ghi các tài khoản đã dùng. Mật khẩu do bạn tự giữ."
-          }
-        ],
-        "excludes": [
-          {
-            "title": "Tiền mua dịch vụ bên thứ ba.",
-            "body": "Tên miền, hosting, email: bạn trả thẳng cho nhà cung cấp."
-          },
-          {
-            "title": "Tỷ giá và phí chuyển đổi.",
-            "body": "Dịch vụ niêm yết bằng USD được ngân hàng của bạn quy đổi, kèm phí chuyển đổi tuỳ ngân hàng."
-          },
-          {
-            "title": "Thuế của dịch vụ bên thứ ba.",
-            "body": "Tuỳ theo từng dịch vụ và nhà cung cấp, bạn trả cùng hoá đơn của họ."
-          },
-          {
-            "title": "Đứng tên hộ, giữ mật khẩu.",
-            "body": "Mình không đứng tên tài khoản và không giữ mật khẩu của bạn."
-          },
-          {
-            "title": "Gia hạn hằng năm.",
-            "body": "Bạn tự gia hạn theo nhắc của nhà cung cấp."
-          },
-          {
-            "title": "Giấy tờ đăng ký.",
-            "body": "Tên miền .vn cần giấy tờ cá nhân hoặc doanh nghiệp, bạn tự chuẩn bị."
-          }
-        ],
-        "warranty": {
-          "period": "30 ngày",
-          "lines": [
-            "Trong 30 ngày, phần cài đặt mình làm bị lỗi (tên miền không trỏ đúng, email không nhận được thư) thì mình sửa miễn phí."
-          ]
-        },
-        "exclusions": [
-          "Bạn tự đổi cài đặt tên miền, email hay mật khẩu sau buổi làm.",
-          "Tên miền, hosting, email hết hạn vì chưa gia hạn.",
-          "Nhà cung cấp đổi chính sách, khoá hay tạm ngưng tài khoản.",
-          "Thư rơi vào thư rác vì nội dung hoặc bên nhận chặn."
-        ],
-        "time": "1 – 2 ngày, trong đó bạn dành 30 phút cùng mình",
-        "steps": [
-          "Mình gửi bảng giá tên miền, hosting, email của nhà cung cấp, tính bằng VNĐ.",
-          "Bạn tự mua bằng tài khoản của bạn.",
-          "Bạn gửi lại mã nguồn (.ZIP) mình đã bàn giao.",
-          "Mình kết nối web bằng tài khoản của bạn. Bạn dành khoảng 30 phút để nhận mã đăng nhập, xác minh.",
-          "Kiểm tra từng trang, bàn giao link web đã chạy."
-        ],
-        "illo": [
-          "tenban.vn",
-          "Website",
-          "lienhe@tenban.vn"
-        ],
-        "seo": {
-          "title": "Dịch Vụ Kết Nối Tên Miền, Hosting Cho Website | Hugo Studio",
-          "description": "Mua tên miền, hosting, email đứng tên bạn; Hugo Studio kết nối website trong buổi làm cùng 30 phút. 350.000₫ một lần, bảo hành cài đặt 30 ngày.",
-          "keywords": "trỏ tên miền, kết nối tên miền hosting, cài đặt website lên hosting, tạo email tên miền, đưa website lên mạng"
-        }
-      },
-      "support": {
-        "name": "Hỗ trợ lẻ",
-        "when": "Cần đổi nội dung sau bàn giao, hoặc web đã bị người khác sửa và hết bảo hành.",
-        "price": "Từ 300.000₫ / lần",
-        "priceNote": "Không đăng ký tháng. Giá đã gồm công đọc lại mã nguồn trước khi sửa.",
-        "for": "Mọi gói",
-        "items": [
-          "Đổi chữ, thay ảnh, cập nhật thông tin",
-          "Sửa lỗi, thêm một mục nhỏ",
-          "Kiểm tra web đã bị người khác chỉnh sửa",
-          "Báo giá trước, bạn đồng ý rồi mới làm"
-        ],
-        "lede": "Không đăng ký tháng. Cần gì thì nhắn, mình báo giá trước, bạn đồng ý rồi mới làm.",
-        "includes": [
-          {
-            "title": "Đọc lại mã trước khi sửa.",
-            "body": "Mỗi lần sửa, mình mở lại dự án, dựng lại môi trường chạy và đọc lại phần liên quan. Giá đã tính phần việc này, nên không có mức vài chục nghìn."
-          },
-          {
-            "title": "Báo giá trước.",
-            "body": "Bạn gửi yêu cầu bằng chữ, mình trả lời giá và thời gian trong 1 – 2 ngày làm việc."
-          },
-          {
-            "title": "Làm đúng việc được yêu cầu.",
-            "body": "Chỉ đụng tới phần đã thống nhất, không tự ý sửa chỗ khác."
-          },
-          {
-            "title": "Cập nhật bản lưu.",
-            "body": "Làm xong, mình lưu bản ZIP mới để đối chiếu cho lần sau."
-          }
-        ],
-        "excludes": [
-          {
-            "title": "Phần web mình không đụng tới.",
-            "body": "Hỗ trợ lẻ không bảo hành toàn bộ website."
-          },
-          {
-            "title": "Khôi phục dữ liệu đã mất.",
-            "body": "Mình không giữ dữ liệu của bạn, không khôi phục được thứ đã xoá."
-          },
-          {
-            "title": "Thiết kế lại, thêm tính năng lớn.",
-            "body": "Đó là dự án mới, báo giá theo gói."
-          },
-          {
-            "title": "Website không do Hugo Studio làm.",
-            "body": "Mình chỉ hỗ trợ website mình đã bàn giao."
-          },
-          {
-            "title": "Việc tốn quá 3 giờ không nhận dạng hỗ trợ lẻ",
-            "body": "Việc tốn quá 3 giờ không nhận dạng hỗ trợ lẻ: mình báo giá như một dự án."
-          }
-        ],
-        "priceRows": [
-          {
-            "title": "Đổi chữ, thay ảnh, gửi một lần tối đa 10 chỗ",
-            "price": "300.000₫ / lần"
-          },
-          {
-            "title": "Sửa lỗi, thêm một mục nhỏ",
-            "price": "500.000 – 1.000.000₫"
-          },
-          {
-            "title": "Kiểm tra web đã bị người khác chỉnh sửa",
-            "price": "500.000₫, trừ vào phí sửa nếu làm tiếp"
-          }
-        ],
-        "extras": [
-          {
-            "title": "Đưa web về bản chuẩn và mở lại bảo hành trọn đời",
-            "price": "Báo giá sau khi kiểm tra"
-          }
-        ],
-        "warranty": {
-          "period": "7 ngày",
-          "lines": [
-            "Phần vừa sửa bị lỗi trong 7 ngày thì mình sửa lại miễn phí."
-          ]
-        },
-        "exclusions": [
-          "Phần khác của website không nằm trong yêu cầu.",
-          "Web lại bị người khác chỉnh sửa sau khi mình làm xong.",
-          "Lỗi do bên thứ ba: Google, cổng thanh toán, hosting, trình duyệt."
-        ],
-        "time": "1 – 3 ngày làm việc sau khi bạn đồng ý giá",
-        "steps": [
-          "Gửi yêu cầu bằng chữ, kèm ảnh chụp nếu có.",
-          "Mình báo giá và thời gian trong 1 – 2 ngày làm việc.",
-          "Bạn đồng ý, mình làm và lưu bản ZIP mới."
-        ],
-        "illo": [
-          "Đổi giúp mình giờ mở cửa thành 8:00 nhé",
-          "300.000₫ · xong trong 2 ngày",
-          "Đã xong"
-        ],
-        "seo": {
-          "title": "Sửa Website, Cập Nhật Nội Dung Theo Lần | Hugo Studio",
-          "description": "Sửa website theo lần cho web Hugo Studio đã làm: đổi chữ, thay ảnh, sửa lỗi nhỏ, kiểm tra web bị chỉnh sửa. Từ 300.000₫, báo giá trước khi làm.",
-          "keywords": "sửa website, cập nhật nội dung website, sửa lỗi web, hỗ trợ website theo lần, chỉnh sửa website"
-        }
-      },
-      "seo": {
-        "name": "Gói SEO",
-        "when": "Để Google hiểu web của bạn, và khách tìm thấy bạn khi họ tìm đúng thứ bạn bán.",
-        "price": "Từ 990.000₫",
-        "priceNote": "Hugo One 990.000₫ · Hugo Story, Flow+ 1.790.000₫. Làm một lần, cho website đã lên mạng.",
-        "for": "Mọi gói",
-        "items": [
-          "Chọn từ khoá khách thật sự tìm",
-          "Tên, mô tả từng trang viết theo từ khoá",
-          "Khai báo web với Google, gửi sơ đồ trang",
-          "Hồ sơ Google Maps và đo khách đến từ đâu"
-        ],
-        "lede": "Web đẹp mà không ai tìm thấy thì cũng như không. Gói này làm phần nền: Google đọc đúng web của bạn, và bạn biết khách đến từ đâu.",
-        "includes": [
-          {
-            "title": "Chọn từ khoá.",
-            "body": "Tìm 5 – 10 cụm từ khách trong khu vực của bạn hay tìm, xếp mỗi cụm vào đúng trang."
-          },
-          {
-            "title": "Tên và mô tả từng trang.",
-            "body": "Viết lại tiêu đề, mô tả hiện trên Google theo từ khoá đã chọn."
-          },
-          {
-            "title": "Khai báo với Google.",
-            "body": "Xác minh web trong Google Search Console, gửi sơ đồ trang, kiểm tra trang nào chưa được đọc."
-          },
-          {
-            "title": "Dữ liệu có cấu trúc.",
-            "body": "Thêm thông tin doanh nghiệp: tên, địa chỉ, giờ mở cửa, để Google hiển thị đúng."
-          },
-          {
-            "title": "Hồ sơ Google Maps.",
-            "body": "Cùng bạn tạo hoặc sửa hồ sơ doanh nghiệp, gắn link web, giờ mở cửa, ảnh."
-          },
-          {
-            "title": "Đo khách đến từ đâu.",
-            "body": "Cài Google Analytics, kèm video ngắn cách xem số liệu."
-          }
-        ],
-        "excludes": [
-          {
-            "title": "Cam kết thứ hạng.",
-            "body": "Thứ hạng trên Google do Google quyết định, nên mình không cam kết vị trí hay thời gian lên top."
-          },
-          {
-            "title": "Viết bài định kỳ.",
-            "body": "Gói này làm nền một lần, không viết bài hằng tháng."
-          },
-          {
-            "title": "Mua hay trao đổi liên kết.",
-            "body": "Mình không dùng cách lách thuật toán có thể khiến web bị Google phạt."
-          },
-          {
-            "title": "Chạy và tối ưu quảng cáo.",
-            "body": "Không lên chiến dịch, không quản lý ngân sách quảng cáo."
-          },
-          {
-            "title": "Xác minh hồ sơ Google Maps.",
-            "body": "Google gửi mã hoặc yêu cầu video cho chủ doanh nghiệp. Bạn tự hoàn tất bước này."
-          }
-        ],
-        "time": "2 – 3 ngày",
-        "steps": [
-          "Bạn kể khách của bạn là ai và ở đâu.",
-          "Mình chọn từ khoá, sửa tên và mô tả từng trang, thêm dữ liệu có cấu trúc.",
-          "Khai báo với Google, tạo hồ sơ Maps cùng bạn, gửi video đọc số liệu."
-        ],
-        "warranty": {
-          "period": "30 ngày",
-          "lines": [
-            "Trong 30 ngày, Google báo lỗi xác minh, sơ đồ trang hay dữ liệu có cấu trúc do mình cài sai thì mình sửa miễn phí."
-          ]
-        },
-        "exclusions": [
-          "Google chậm hiển thị hoặc không hiển thị web: việc đó do Google quyết định.",
-          "Google từ chối hoặc tạm khoá hồ sơ Maps.",
-          "Bạn tự đổi tên, mô tả hay xoá trang sau khi bàn giao.",
-          "Google đổi cách xếp hạng."
-        ],
-        "illo": [
-          "tiệm bánh gần đây",
-          "Tiệm bánh của bạn",
-          "Mở cửa · 7:00 – 21:00"
-        ],
-        "priceRows": [
-          {
-            "title": "Hugo One: một trang",
-            "price": "990.000₫"
-          },
-          {
-            "title": "Hugo Story, Hugo Flow+: tới 6 trang",
-            "price": "1.790.000₫"
-          }
-        ],
-        "seo": {
-          "title": "Dịch Vụ SEO Onpage Và Google Maps Làm Một Lần | Hugo Studio",
-          "description": "SEO làm một lần: chọn từ khoá, viết tiêu đề và mô tả từng trang, Google Search Console, dữ liệu có cấu trúc, hồ sơ Google Maps. Từ 990.000₫.",
-          "keywords": "dịch vụ seo onpage, seo website một lần, tạo google maps doanh nghiệp, google search console, seo local, seo giá rẻ"
-        }
-      },
-      "maintain": {
-        "name": "Gói Duy trì Flow+",
-        "when": "Web có đơn, có tiền chạy qua thì cần người trông. Mình trông giúp mỗi tháng.",
-        "price": "490.000₫ / tháng",
-        "priceNote": "Trả theo năm 4.900.000₫, bằng 10 tháng. Không bắt buộc, dừng lúc nào cũng được, báo trước 1 tháng.",
-        "for": "Hugo Flow+",
-        "items": [
-          "Sao lưu dữ liệu đơn hằng tuần",
-          "Theo dõi web liên tục, không vào được là mình biết",
-          "Vá bảo mật, theo kịp thay đổi của cổng thanh toán",
-          "Mỗi tháng thử một đơn từ đầu tới cuối"
-        ],
-        "lede": "Bảo hành trọn đời lo lỗi do mình làm ra. Gói duy trì lo phần còn lại: thư viện cần vá, cổng thanh toán đổi cách kết nối, dữ liệu cần sao lưu.",
-        "includes": [
-          {
-            "title": "Sao lưu hằng tuần.",
-            "body": "Dữ liệu đơn và sản phẩm được sao lưu vào nơi lưu trữ đứng tên bạn, giữ 8 bản gần nhất."
-          },
-          {
-            "title": "Theo dõi web còn chạy.",
-            "body": "Web không truy cập được là mình nhận cảnh báo và xử lý trong ngày làm việc."
-          },
-          {
-            "title": "Vá bảo mật.",
-            "body": "Cập nhật các thư viện có lỗ hổng mỗi tháng, kiểm tra lại trước khi đưa lên."
-          },
-          {
-            "title": "Theo kịp bên thứ ba.",
-            "body": "Cổng thanh toán, Google hay nhà cung cấp hosting đổi cách kết nối thì mình sửa theo, không tính thêm."
-          },
-          {
-            "title": "Kiểm tra hằng tháng.",
-            "body": "Thử một đơn từ đầu tới cuối, gửi bạn báo cáo ngắn."
-          }
-        ],
-        "excludes": [
-          {
-            "title": "Tính năng mới.",
-            "body": "Thêm chức năng hay đổi giao diện: báo giá riêng."
-          },
-          {
-            "title": "Phí dịch vụ bên thứ ba.",
-            "body": "Hosting, cơ sở dữ liệu, cổng thanh toán: bạn trả thẳng cho nhà cung cấp."
-          },
-          {
-            "title": "Nhập liệu thay bạn.",
-            "body": "Thêm sản phẩm, xử lý đơn: bạn làm trong trang quản trị."
-          },
-          {
-            "title": "Dữ liệu trước khi đăng ký.",
-            "body": "Chỉ khôi phục từ các bản sao lưu trong thời gian gói còn hiệu lực."
-          }
-        ],
-        "extras": [
-          {
-            "title": "Việc ngoài gói: Hỗ trợ lẻ",
-            "price": "Từ 300.000₫ / lần"
-          }
-        ],
-        "time": "Bắt đầu ngay sau bàn giao",
-        "steps": [
-          "Đăng ký sau khi bàn giao, trả theo tháng hoặc theo năm.",
-          "Mình cài sao lưu và theo dõi trên tài khoản của bạn.",
-          "Mỗi tháng nhận báo cáo ngắn: sao lưu, cập nhật, đơn thử."
-        ],
-        "warranty": {
-          "period": "Trong thời gian đăng ký",
-          "lines": [
-            "Lỗi phát sinh từ phần mình cập nhật được sửa miễn phí trong thời gian gói còn hiệu lực."
-          ]
-        },
-        "exclusions": [
-          "Mã nguồn bị người khác chỉnh sửa: gói dừng như bảo hành chính.",
-          "Hosting, cơ sở dữ liệu hết hạn hay bị khoá vì chưa thanh toán.",
-          "Sự cố từ phía nhà cung cấp mà mình không can thiệp được: mình báo bạn và theo dõi tới khi họ khắc phục.",
-          "Tháng chưa thanh toán phí duy trì."
-        ],
-        "illo": [
-          "Sao lưu tuần này",
-          "Web đang chạy",
-          "Cập nhật bảo mật"
-        ],
-        "seo": {
-          "title": "Gói Bảo Trì Website Hằng Tháng 490.000₫ | Hugo Studio",
-          "description": "Bảo trì website đặt lịch, bán hàng hằng tháng: sao lưu hằng tuần, theo dõi web, vá bảo mật, thử đơn mỗi tháng. 490.000₫/tháng, dừng lúc nào cũng được.",
-          "keywords": "bảo trì website hằng tháng, dịch vụ bảo trì web, sao lưu website, bảo mật website, chăm sóc website"
-        }
-      }
-    },
-    "trademarkNote": "Google, Google Maps, Facebook, TikTok, Zalo, PayOS và các tên khác trên trang là nhãn hiệu của chủ sở hữu tương ứng. Hugo Studio chỉ nêu tên để mô tả dịch vụ tương thích, không phải đối tác hay đại lý của các bên này.",
-    "linkIncludedNote": {
-      "title": "Đã gồm liên kết.",
-      "body": "Mình gửi bảng giá tên miền, hosting, email trước; bạn mua bằng tài khoản của bạn, mình nối ngay trong lúc làm. Bàn giao mã nguồn (.ZIP) và link website đã chạy."
-    }
+    "trademarkNote": "Google, Google Maps, Facebook, TikTok, Zalo, PayOS và các tên khác trên trang là nhãn hiệu của chủ sở hữu tương ứng. Hugo Studio chỉ nêu tên để mô tả dịch vụ tương thích, không phải đối tác hay đại lý của các bên này."
   },
   "projectsPage": {
     "navLabel": "Dự Án",

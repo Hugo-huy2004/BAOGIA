@@ -1,6 +1,6 @@
 // Everything in the village that stands still: ground, houses, the three shops, market, gallery, pond, fire and the tall tree.
 import * as THREE from "three";
-import { ball, box, canvas, DISPLAY, gift, merge, paint, pine, roof, seeded, sign, slab, snowman, star, topHat, tube } from "./models";
+import { ball, box, canvas, DISPLAY, gift, merge, paint, pine, roof, seeded, sign, slab, snowman, star, topHat, tube, bloom } from "./models";
 import { arc, EDGE, out, placeOf, PLACES, ROOM } from "./world";
 
 export const BULBS = ["#ffd27a", "#ff5a4f", "#5fe08f", "#6db8ff", "#ff9ad5"];
@@ -22,7 +22,7 @@ export function buildVillage(scene, { stuff, shine, halo, phone, shops, stalls, 
   const rnd = seeded(77), bulbs = [], solids = [], targets = [], lamps = [], spin = [], smoke = [], posters = {}, frames = [];
   const mesh = (list, material = stuff, x = 0, z = 0, turn = 0) => { const m = new THREE.Mesh(Array.isArray(list) ? merge(list) : list, material); m.position.set(x, 0, z); m.rotation.y = turn; m.castShadow = m.receiveShadow = material === stuff; scene.add(m); return m; };
   const picture = (map, w, h, x, y, z, turn = 0) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map, transparent: true, toneMapped: false })); m.position.set(x, y, z); m.rotation.y = turn; scene.add(m); return m; };
-  const shineAt = (x, y, z, size, color, strength = 0.5, always = false) => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: halo, color, opacity: strength, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); s.position.set(x, y, z); s.scale.setScalar(size); scene.add(s); if (!always) lamps.push([s, strength]); return s; };
+  const shineAt = (x, y, z, size, color, strength = 0.5, always = false) => { const s = new THREE.Sprite(bloom(new THREE.SpriteMaterial({ map: halo, color, opacity: strength, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }))); s.position.set(x, y, z); s.scale.setScalar(size); scene.add(s); if (!always) lamps.push([s, strength]); return s; };
   const string = (a, b, sag, n) => { for (let i = 0; i <= n; i += 1) { const t = i / n; bulbs.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t - Math.sin(t * Math.PI) * sag, a[2] + (b[2] - a[2]) * t, BULBS[i % 5], 0.8]); } };
 
   // Snow all the way to the hills

@@ -1,6 +1,5 @@
 import { useMemo } from "react";
-import { Link } from "react-router-dom";
-import { ArrowRight, CalendarCheck } from "lucide-react";
+import { MessageCircle } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import "../../components/public/hwagfu/hwagfu.css";
 import "./sticker-pages.css";
@@ -13,7 +12,7 @@ import { createMailtoUrl } from "../../../../../packages/shared/emailChannels";
 /**
  * /faq — một câu hỏi, một câu trả lời. 09/11/2026: cùng chất sticker neon với
  * trang Dịch vụ — mỗi câu hỏi là một nhãn dán có icon màu, mở ra mới đọc; khối
- * liên hệ là một thẻ màu với đúng một nút chính (đặt lịch).
+ * liên hệ là một thẻ màu với đúng một nút chính (nhắn tin).
  *
  * Toàn bộ chữ nằm trong i18n (`faqPage.*`, 9 ngôn ngữ) nên trang này chỉ dựng
  * hình; thêm câu hỏi thì thêm một phần tử vào `FAQS` và một khoá dịch cùng chỉ
@@ -21,11 +20,12 @@ import { createMailtoUrl } from "../../../../../packages/shared/emailChannels";
  */
 
 const FAQS = [
-  { icon: "schedule", tone: "#00f5d4" },
-  { icon: "group", tone: "#ff2e93" },
-  { icon: "featured_seasonal_and_gifts", tone: "#c6ff00" },
-  { icon: "payments", tone: "#ffe53b" },
-  { icon: "flight_takeoff", tone: "#2f6bff" },
+  { icon: "cottage", tone: "#00f5d4" },
+  { icon: "web", tone: "#ff2e93" },
+  { icon: "school", tone: "#c6ff00" },
+  { icon: "group", tone: "#ffe53b" },
+  { icon: "info", tone: "#ff9a4a" },
+  { icon: "schedule", tone: "#8fb4ff" },
 ];
 
 export default function FAQPage() {
@@ -81,22 +81,16 @@ export default function FAQPage() {
               <span aria-hidden className="sk-faq__plus">+</span>
             </summary>
             <p>{t(`faqPage.faqs.${idx}.answer`)}</p>
-            {faq.actionLink ? (
-              <Link to={faq.actionLink} className="sk-faq__more">
-                {t(`faqPage.faqs.${idx}.actionText`)} <ArrowRight size={14} />
-              </Link>
-            ) : null}
           </details>
         ))}
       </div>
 
-      {/* Một lối đi chính: đặt lịch. Nhắn tin và email tụt xuống thành nhãn nhỏ. */}
+      {/* Một lối đi chính: nhắn tin. Email tụt xuống thành nhãn nhỏ. */}
       <section className="sk-contact">
         <h2>{t("faqPage.contact.title")}</h2>
         <p>{t("faqPage.contact.desc")}</p>
         <div className="sk-contact__actions">
-          <Link to="/booking" className="sk-btn">{t("navbar.booking", "Đặt lịch")} <CalendarCheck size={18} /></Link>
-          <a href={`${API_BASE}/contact/zalo`} target="_blank" rel="noreferrer" className="sk-btn sk-btn--light">{t("faqPage.contact.chatBtn")}</a>
+          <a href={`${API_BASE}/contact/zalo`} target="_blank" rel="noreferrer" className="sk-btn">{t("faqPage.contact.chatBtn")} <MessageCircle size={18} /></a>
         </div>
         <ul className="sk-mails">
           {mails.map(([channel, icon, label]) => (

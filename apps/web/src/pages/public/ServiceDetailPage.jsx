@@ -1,15 +1,12 @@
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, Navigate, useParams } from "react-router-dom";
-import { ArrowLeft, ArrowRight, CalendarCheck } from "lucide-react";
-import { priceCurrency, servicePackages } from "../../data/servicePackages";
+import { ArrowLeft, ArrowRight, MessageCircle } from "lucide-react";
+import { servicePackages } from "../../data/servicePackages";
 import { COMPARE_ROWS } from "../../data/serviceCompare";
 import { useServiceCopy, useSharedServiceCopy } from "../../hooks/useServiceCopy";
-import { AddonTile, ServiceAddons } from "../../components/public/ServicePricing";
 import { IconList, Section } from "../../components/public/ServiceBlocks";
-import { SERVICE_ADDONS, findAddon } from "../../data/serviceAddons";
-import { SHARED_ICONS } from "../../data/serviceIcons";
-import { formatServicePrice } from "../../utils/servicePrice";
+import { API_BASE } from "../../config/apiBase";
 import PackageName from "../../components/brand/PackageName";
 import Aura from "../../components/public/hwagfu/Aura";
 import { PackageStill, PhoneFrame } from "../../components/public/hwagfu/ServicesStory";
@@ -41,7 +38,7 @@ function Fold({ id, icon, label, hint, children }) {
  *
  * Thứ tự các phần là thứ tự người ta thật sự hỏi khi cân nhắc thuê: gói này
  * là gì, hợp với tôi không, tôi nhận được gì, tôi KHÔNG nhận được gì, hỏng
- * thì sao, luật chơi ra sao, và cuối cùng mới tới tiền.
+ * thì sao. Trang chỉ giới thiệu: không giá, không đặt mua (22/12/2026).
  *
  * Bố cục giữ một nhịp cố định: nhãn nhỏ → tiêu đề → nội dung. Danh sách cần
  * quét mắt thì dựng thành lưới thẻ, phần cần đọc liền mạch thì để hai cột
@@ -50,17 +47,12 @@ function Fold({ id, icon, label, hint, children }) {
 
 // Mốc neo giữ nguyên tiếng Việt (đường dẫn #gioi-thieu đã có người lưu lại),
 // nhãn hiển thị lấy theo ngôn ngữ đang chọn.
-// Gói nhận theo hồ sơ không có mức trần — chỉ in một con số, không in dấu gạch.
-const priceRange = (price) => (price.to ? `${price.from} – ${price.to}` : price.from);
-
 // ponytail: 2026-09-28 gọt trang — bỏ mục Giới thiệu (lặp lại lede) và gộp
 // "Chưa bao gồm" vào dưới "Gói bao gồm"; khách đọc lướt, ít chặng hơn là hơn.
 const NAV = [
   ["included", "includes"],
   ["not-included", "excludes"],
   ["warranty", "warranty"],
-  ["feedback", "feedback"],
-  ["add-ons", "price"],
   ["compare", "compare"],
 ];
 
@@ -75,12 +67,8 @@ const NAV = [
  * không emoji, không icon màu.
  */
 function CompareTable({ copy, currentId }) {
-  const { t, i18n } = useTranslation();
-
-  // Ba trạng thái, ba ký hiệu: đã có · tính thêm · không có.
   const MARKS = {
     true: { icon: "check", label: copy.yes, tone: "text-foreground" },
-    extra: { icon: "add", label: copy.extra, tone: "text-foreground/70" },
     false: { icon: "remove", label: copy.no, tone: "text-muted-foreground/40" },
   };
 
@@ -93,32 +81,16 @@ function CompareTable({ copy, currentId }) {
     );
   };
 
-  const priceInfo = (pkgId) => t(`servicePkg.items.${pkgId}.price`, { returnObjects: true });
-  const priceOf = (pkgId) => formatServicePrice(priceInfo(pkgId), i18n.resolvedLanguage);
-  const priceLabelOf = (pkgId) => {
-    return t(priceInfo(pkgId).factors?.length ? "servicePkg.page.startingPriceLabel" : "servicePkg.page.fixedPriceLabel");
-  };
-
   const cell = (row, pkgId) => {
     const flag = row.marks?.[pkgId];
-    let text = copy.cells?.[row.id]?.[pkgId];
-    // Hàng chi phí không có chữ riêng thì lấy thẳng số từ gói.
-    const price = row.price ? priceInfo(pkgId) : null;
-    if (!text && row.price) text = formatServicePrice(price, i18n.resolvedLanguage);
+    const text = copy.cells?.[row.id]?.[pkgId];
     if (flag === undefined && !text) return mark(false);
     return (
       <span className="flex gap-2">
         {flag === undefined ? null : mark(flag)}
         {text ? (
           <span className="text-[0.82rem] leading-6 text-foreground/80">
-            {row.price ? (
-              <>
-                {priceLabelOf(pkgId) ? (
-                  <span className="mb-1 block text-[0.7rem] font-medium text-muted-foreground">{priceLabelOf(pkgId)}</span>
-                ) : null}
-                {text}
-              </>
-            ) : text}
+            {text}
           </span>
         ) : null}
       </span>
@@ -152,10 +124,6 @@ function CompareTable({ copy, currentId }) {
             <summary className="flex cursor-pointer list-none items-center justify-between gap-3 p-5 [&::-webkit-details-marker]:hidden">
               <span className="min-w-0">
                 <PackageName id={p.id} size="sm" dot={false} />
-                <span className="mt-1 block text-[0.72rem] text-muted-foreground">
-                  {priceLabelOf(p.id) ? <span className="block">{priceLabelOf(p.id)}</span> : null}
-                  <span className="mt-0.5 block text-[0.82rem]">{priceOf(p.id)}</span>
-                </span>
               </span>
               <span aria-hidden className="material-symbols-outlined shrink-0 text-[22px] text-muted-foreground transition-transform group-open:rotate-180">
                 expand_more
@@ -213,7 +181,7 @@ function CompareTable({ copy, currentId }) {
         </table>
       </div>
       <p className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-muted-foreground">
-        {[true, "extra", false].map((flag) => (
+        {[true, false].map((flag) => (
           <span key={String(flag)} className="inline-flex items-center gap-1.5">
             {mark(flag)}
             {MARKS[String(flag)].label}
@@ -226,10 +194,10 @@ function CompareTable({ copy, currentId }) {
 
 export default function ServiceDetailPage() {
   const { slug } = useParams();
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const c = (key, fallback) => t(`servicePkg.detail.${key}`, fallback);
   const pkg = useServiceCopy(slug);
-  const { priceNotice, studentDiscount, compare, stats, warrantyTerms, warrantyExclusions, feedback, addons } = useSharedServiceCopy();
+  const { compare, stats, warrantyTerms, warrantyExclusions } = useSharedServiceCopy();
   const index = servicePackages.findIndex((item) => item.slug === slug);
   useServicesFonts();
 
@@ -248,11 +216,6 @@ export default function ServiceDetailPage() {
     description: pkg.lede,
     provider: { "@type": "Organization", name: "Hugo Studio", url: "https://www.hugowishpax.studio" },
     url: `https://www.hugowishpax.studio/services/${pkg.slug}`,
-    offers: {
-      "@type": "Offer",
-      priceCurrency: priceCurrency(i18n.resolvedLanguage || i18n.language),
-      description: priceRange(pkg.price),
-    },
     ...(pkg.faq?.length
       ? {
           subjectOf: {
@@ -265,7 +228,7 @@ export default function ServiceDetailPage() {
           },
         }
       : {}),
-  } : null), [pkg, i18n.resolvedLanguage, i18n.language]));
+  } : null), [pkg]));
 
   if (!pkg) return <Navigate to="/services" replace />;
 
@@ -279,7 +242,7 @@ export default function ServiceDetailPage() {
   return (
     <div className="sd hwagfu-copy text-foreground" data-pkg={pkg.id}>
       {/* ── Đầu trang: một tấm thẻ neon — sticker tên gói, một câu, điện thoại
-          mẫu, giá dán đè lên máy như nhãn giá. Lời dẫn dài chỉ hiện từ sm. ── */}
+          mẫu. Lời dẫn dài chỉ hiện từ sm. ── */}
       <section className="sd-hero">
         <div className="sd-hero__card">
           <div className="min-w-0">
@@ -293,12 +256,7 @@ export default function ServiceDetailPage() {
               ))}
             </ul>
             <div className="sd-buy">
-              <p className="sd-price">
-                <small>{t(pkg.price.factors?.length ? "servicePkg.page.startingPriceLabel" : "servicePkg.page.fixedPriceLabel")}</small>
-                <b>{formatServicePrice(pkg.price, i18n.resolvedLanguage)}</b>
-                {pkg.noDeposit ? <span>{pkg.policy[1]?.title?.replace(/[.。]$/, "")}</span> : null}
-              </p>
-              <Link to="/booking" className="sd-cta">{c("discussCta")} <CalendarCheck size={18} /></Link>
+              <a href={`${API_BASE}/contact/zalo`} target="_blank" rel="noreferrer" className="sd-cta">{c("discussCta")} <MessageCircle size={18} /></a>
             </div>
           </div>
           <div className="sd-hero__art">
@@ -350,9 +308,9 @@ export default function ServiceDetailPage() {
         </ol>
       </Section>
 
-      {/* ── Luật chơi: chưa bao gồm, bảo hành, góp ý, cách làm việc — gập lại,
+      {/* ── Chưa bao gồm và bảo hành: gập lại,
           mỗi mục một dòng tóm tắt. Ai cần mới mở. ─────────────────────── */}
-      <Section kicker={c("policyKicker")} title={c("policyTitle")} muted>
+      <Section kicker={c("excludesKicker")} title={c("excludesTitle")} muted>
         <div className="sd-folds">
           <Fold id="not-included" icon="do_not_disturb_on" label={c("nav.excludes")} hint={c("excludesTitle")}>
             <ul className="grid gap-x-8 sm:grid-cols-2">
@@ -366,13 +324,6 @@ export default function ServiceDetailPage() {
                 </li>
               ))}
             </ul>
-            <div className="mt-4">
-              {findAddon("link").appliesTo.includes(pkg.id) ? (
-                <AddonTile addon={findAddon("link")} />
-              ) : (
-                <p className="text-sm leading-6 text-muted-foreground"><b className="text-foreground">{t("servicePkg.linkIncludedNote.title")}</b> {t("servicePkg.linkIncludedNote.body")}</p>
-              )}
-            </div>
           </Fold>
 
           <Fold id="warranty" icon="verified_user" label={c("nav.warranty")} hint={c("warrantyTitle")}>
@@ -395,57 +346,8 @@ export default function ServiceDetailPage() {
                 </ul>
               </div>
             </div>
-            {SERVICE_ADDONS.some((a) => a.group === "care" && a.appliesTo.includes(pkg.id)) ? (
-              <div className="mt-6">
-                <h3 className="text-sm font-semibold">{t("servicePkg.addonPage.careTitle")}</h3>
-                <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                  {SERVICE_ADDONS.filter((a) => a.group === "care" && a.appliesTo.includes(pkg.id)).map((a) => <AddonTile key={a.id} addon={a} />)}
-                </div>
-              </div>
-            ) : null}
-          </Fold>
-
-          <Fold id="feedback" icon="rate_review" label={c("nav.feedback")} hint={feedback.title}>
-            <IconList items={feedback.rules} icons={SHARED_ICONS.feedback} />
-          </Fold>
-
-          <Fold id="policy" icon="handshake" label={c("policyKicker")} hint={pkg.policy.map((p) => p.title.replace(/[.。]$/, "")).slice(0, 2).join(" · ")}>
-            <IconList items={pkg.policy} icons={pkg.icons.policy} fallbackIcon="gavel" />
           </Fold>
         </div>
-      </Section>
-
-      {/* ── Gói đính kèm + đơn giá lẻ ──────────────────────── */}
-      <Section id="add-ons" kicker={c("priceKicker")} title={c("priceTitle")} lede={addons.lede}>
-        {pkg.price.note ? <p className="mb-6 max-w-3xl text-sm leading-6 text-muted-foreground">{pkg.price.note}</p> : null}
-        {pkg.price.factors?.length ? (
-          <div className="mb-8 rounded-[1.25rem] border border-border bg-card p-5 sm:p-6">
-            <p className="mt-4 text-sm font-semibold">{c("priceFactors")}</p>
-            <ul className="mt-2 space-y-1.5">
-              {pkg.price.factors.map((factor) => (
-                <li key={factor} className="flex gap-2.5 text-sm leading-6 text-muted-foreground">
-                  <span aria-hidden className="mt-[.65rem] size-1 shrink-0 rounded-full bg-muted-foreground/60" />
-                  {factor}
-                </li>
-              ))}
-            </ul>
-          </div>
-        ) : null}
-        <h3 className="mb-4 text-sm font-semibold tracking-[-.01em]">{c("extraFeesTitle")}</h3>
-        <ServiceAddons currentId={pkg.id} skip={["link", "maintain"]} />
-
-        <div className="mt-8 flex flex-col gap-3 rounded-[1.25rem] border border-border bg-card p-5 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <p className="text-sm font-semibold">{studentDiscount.title}</p>
-            <p className="mt-1 text-sm leading-6 text-muted-foreground">{studentDiscount.body}</p>
-          </div>
-          <Link to={studentDiscount.href} className="link-more inline-flex shrink-0 items-center gap-1.5 text-sm">
-            {c("verifyCta")} <ArrowRight size={14} />
-          </Link>
-        </div>
-        <p className="mt-5 text-xs leading-5 text-muted-foreground">
-          {c("priceNoticeTitle")} ({priceNotice.updated}): {priceNotice.lines.join(" ")}
-        </p>
       </Section>
 
       {/* ── Hỏi đáp ────────────────────────────────────────── */}
@@ -465,7 +367,7 @@ export default function ServiceDetailPage() {
         </Section>
       ) : null}
 
-      {/* ── So sánh bốn gói ────────────────────────────────── */}
+      {/* ── So sánh ba gói ────────────────────────────────── */}
       <Section id="compare" kicker={compare.kicker} title={compare.title} lede={compare.lede} muted>
         <CompareTable copy={compare} currentId={pkg.id} />
       </Section>
@@ -478,18 +380,8 @@ export default function ServiceDetailPage() {
           <h2 className="mt-2 text-[clamp(1.8rem,1.3rem+2vw,3rem)] leading-[1.08] font-semibold tracking-[-.045em]">
             {c("closingTitle")}<span className="headline-quiet block">{c("closingTitleQuiet")}</span>
           </h2>
-          <ul className="mx-auto mt-7 flex max-w-3xl flex-col items-start gap-3 text-left sm:flex-row sm:justify-center sm:gap-7">
-            {c("guarantees", { returnObjects: true }).map((text, i) => (
-              <li key={text} className="flex items-center gap-2.5 text-sm text-muted-foreground">
-                <span aria-hidden className="material-symbols-outlined grid size-9 shrink-0 place-items-center rounded-full bg-muted text-[19px] text-foreground">
-                  {["code", "lock", "verified_user"][i]}
-                </span>
-                {text}
-              </li>
-            ))}
-          </ul>
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <Link to="/booking" className="btn-primary">{c("closingCta")} <CalendarCheck size={17} /></Link>
+            <a href={`${API_BASE}/contact/zalo`} target="_blank" rel="noreferrer" className="btn-primary">{c("closingCta")} <MessageCircle size={17} /></a>
             <Link to={`/services/${next.slug}`} className="btn-secondary">{c("nextPackage")} <PackageName id={next.id} size="sm" dot={false} /> <ArrowRight size={17} /></Link>
           </div>
         </div>

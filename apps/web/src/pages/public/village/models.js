@@ -57,6 +57,8 @@ export function canvas(w, h, draw) {
   const c = document.createElement("canvas"); c.width = w; c.height = h; const g = c.getContext("2d"); draw(g, w, h);
   const map = new THREE.CanvasTexture(c); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 4; map.redraw = (next) => { next(g, w, h); map.needsUpdate = true; }; return map;
 }
+/** A glow is judged a little nearer than it is, so walls and snow close behind never cut it with a straight line. */
+export const bloom = (material) => { material.onBeforeCompile = (s) => { s.vertexShader = s.vertexShader.replace("#include <logdepthbuf_vertex>", "vec4 fore = projectionMatrix * vec4(mvPosition.xy, min(mvPosition.z + 1.6, -0.2), 1.0); gl_Position.z = fore.z / fore.w * gl_Position.w;\n#include <logdepthbuf_vertex>"); }; return material; };
 export const glow = () => canvas(128, 128, (g) => { const r = g.createRadialGradient(64, 64, 0, 64, 64, 64); r.addColorStop(0, "rgb(255 255 255/1)"); r.addColorStop(0.22, "rgb(255 255 255/.45)"); r.addColorStop(1, "rgb(255 255 255/0)"); g.fillStyle = r; g.fillRect(0, 0, 128, 128); });
 export const DISPLAY = '"Bricolage Grotesque", system-ui, sans-serif';
 /** A painted sign board. */
