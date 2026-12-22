@@ -160,12 +160,12 @@ export default function VillagePage() {
       <canvas ref={canvasRef} className="vl-canvas" aria-label={c.meta} role="img" />
       <div className="vl-load" role="status" aria-hidden={ready}><i aria-hidden="true" /><p>{c.loading}</p></div>
 
-      {mode === "intro" && ready && <Smoke className="vl-intro" from={1} still={calm} labelledBy="vl-hello">
-        <h1 id="vl-hello"><Lines text={c.hello} /></h1><p className="vl-text">{c.lede}</p>
-        <fieldset className="vl-faces"><legend>{c.pick}</legend>{FACES.map(([coat, trim], i) => <button key={coat} type="button" aria-pressed={look === i} aria-label={c.looks[i]} title={c.looks[i]} style={{ "--a": coat, "--b": trim }} onClick={() => choose(i)} />)}<span aria-hidden="true">{c.looks[look]}</span></fieldset>
-        <div className="vl-row"><button type="button" className="vl-go" onClick={begin}>{c.start}<ArrowRight size={18} aria-hidden="true" /></button><button type="button" className="vl-quiet" onClick={() => setPlain(true)}>{c.quiet}</button></div>
-        <Keys c={c} phone={phone} /><p className="vl-note">{c.soundNote}</p>
-      </Smoke>}
+      {/* Lời mở đầu chỉ là một tấm thẻ nhỏ ở góc, để ngôi làng tự nói. Phím bấm nằm trong gợi ý từng bước và nút trợ giúp. */}
+      {mode === "intro" && ready && <section className="vl-intro" aria-labelledby="vl-hello">
+        <h1 id="vl-hello">{c.hello.replace("\n", lang === "zh" ? "" : " ")}</h1>
+        <div className="vl-faces" role="group" aria-label={c.pick}>{FACES.map(([coat, trim], i) => <button key={coat} type="button" aria-pressed={look === i} aria-label={c.looks[i]} title={c.looks[i]} style={{ "--a": coat, "--b": trim }} onClick={() => choose(i)} />)}</div>
+        <div className="vl-row"><button type="button" className="vl-go" onClick={begin}>{c.start}<ArrowRight size={17} aria-hidden="true" /></button><button type="button" className="vl-quiet" onClick={() => setPlain(true)}>{c.quiet}</button></div>
+      </section>}
 
       {panel && <Smoke key={`${kind}:${id}`} className={`vl-panel is-${kind}`} tone={tone} still={calm} onClose={() => openPanel(null)} closeLabel={c.close} labelledBy="vl-title">
         {sub && <p className="vl-sub">{sub}</p>}<h2 id="vl-title"><Lines text={title || ""} /></h2>

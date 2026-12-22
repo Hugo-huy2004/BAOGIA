@@ -6,7 +6,7 @@ const torus = (r, t, x, y, z, color, arcs = Math.PI * 2) => paint(new THREE.Toru
 const R = 0.34; // head
 const HATS = {
   beanie: (a, b) => [paint(new THREE.SphereGeometry(R + 0.03, 22, 12, 0, 7, 0, Math.PI * 0.45).translate(0, 0.06, -0.02), a), torus(R + 0.005, 0.07, 0, 0.12, -0.015, b), ball(0.115, 0, 0.49, -0.02, b)],
-  santa: (a, b) => [paint(new THREE.ConeGeometry(R, 0.42, 20).translate(0, 0.36, -0.02), a), paint(new THREE.ConeGeometry(0.17, 0.42, 14).rotateZ(-1.15).translate(0.2, 0.5, -0.04), a), ball(0.1, 0.42, 0.42, -0.04, b), torus(R - 0.005, 0.085, 0, 0.14, -0.015, b)],
+  santa: (a, b) => [paint(new THREE.SphereGeometry(R + 0.035, 20, 8, 0, Math.PI * 2, 0, Math.PI / 2).translate(0, 0.13, -0.015), a), paint(new THREE.ConeGeometry(R, 0.42, 20).translate(0, 0.36, -0.02), a), paint(new THREE.ConeGeometry(0.17, 0.42, 14).rotateZ(-1.15).translate(0.2, 0.5, -0.04), a), ball(0.1, 0.42, 0.42, -0.04, b), torus(R - 0.005, 0.085, 0, 0.14, -0.015, b)],
   muffs: (a, b) => [paint(new THREE.TorusGeometry(R + 0.045, 0.032, 8, 22, Math.PI).translate(0, 0.02, -0.02), b), ball(0.13, -R - 0.03, -0.02, -0.02, a), ball(0.13, R + 0.03, -0.02, -0.02, a)],
   hood: (a, b) => [paint(new THREE.SphereGeometry(R + 0.07, 22, 16).scale(1, 1.05, 0.95).translate(0, 0.02, -0.12), a), paint(new THREE.TorusGeometry(R + 0.03, 0.085, 9, 26).scale(1, 1.06, 1).translate(0, 0.02, 0.09), b)],
   top: (a, b) => [tube(0.24, 0.27, 0.42, 0, 0.42, -0.02, a, 20), tube(0.46, 0.46, 0.045, 0, 0.2, -0.02, a, 24), tube(0.275, 0.28, 0.09, 0, 0.28, -0.02, b, 20)],
@@ -23,10 +23,10 @@ const HAIR = {
 };
 /** The looks a visitor can choose. */
 export const LOOKS = [
-  { id: "red", coat: "#d2303f", trim: "#fff3dd", knit: "#f6b92e", hat: "beanie", hair: "short", hairTone: "#2b1d18", skin: "#f4c9a4" },
-  { id: "green", coat: "#1f8a5f", trim: "#ffe7b5", knit: "#e2434f", hat: "santa", hair: "long", hairTone: "#5a2f1d", skin: "#f7d3b2" },
-  { id: "blue", coat: "#3566d6", trim: "#ffffff", knit: "#ff8fa8", hat: "muffs", hair: "bob", hairTone: "#17131c", skin: "#eab58c" },
-  { id: "plum", coat: "#7a46bb", trim: "#e9dcff", knit: "#2fc4b5", hat: "hood", hair: "short", hairTone: "#3d2a5c", skin: "#c98d63", glasses: true },
+  { id: "red", hatTone: "#d2303f", coat: "#d2303f", trim: "#fff3dd", knit: "#f6b92e", hat: "beanie", hair: "short", hairTone: "#2b1d18", skin: "#f4c9a4" },
+  { id: "green", hatTone: "#1f8a5f", coat: "#1f8a5f", trim: "#ffe7b5", knit: "#e2434f", hat: "santa", hair: "long", hairTone: "#5a2f1d", skin: "#f7d3b2" },
+  { id: "blue", hatTone: "#3566d6", coat: "#3566d6", trim: "#ffffff", knit: "#ff8fa8", hat: "muffs", hair: "bob", hairTone: "#17131c", skin: "#eab58c" },
+  { id: "plum", hatTone: "#7a46bb", coat: "#7a46bb", trim: "#e9dcff", knit: "#2fc4b5", hat: "hood", hair: "short", hairTone: "#3d2a5c", skin: "#c98d63", glasses: true },
 ];
 
 const matter = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.82 });
