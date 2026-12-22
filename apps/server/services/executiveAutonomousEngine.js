@@ -2,59 +2,19 @@ import Bio from '../models/Bio.js';
 import AdminAuditLog from '../models/AdminAuditLog.js';
 import SecurityBlock from '../models/SecurityBlock.js';
 import SupportTicket from '../models/SupportTicket.js';
-import { awardJoy } from '../utils/joyService.js';
 import { generate } from './aiGateway.js';
 import { revokeMemberSession } from '../utils/memberSession.js';
-import { toDenom } from '../../../packages/shared/joyCurrency.js';
 
 /**
  * 👑 Executive Autonomous Engine — Bộ não thực thi quản trị tối cao dùng chung
  * cho cả Admin Dashboard AI Console và Telegram AI Butler Bot.
  */
 
-// Bảng đơn vị custom của Hugo Studio
-const DENOM_UNIT_MAP = {
-  joyka: { code: 'JOYka', name: 'Kavo', key: 'en', factor: 1 },
-  joyve: { code: 'JOYve', name: 'Velu', key: 'es', factor: 5 },
-  joyra: { code: 'JOYra', name: 'Rami', key: 'zh', factor: 10 },
-  joyse: { code: 'JOYse', name: 'Sela', key: 'id', factor: 16 },
-  joymi: { code: 'JOYmi', name: 'Mira', key: 'vi', factor: 25 },
-  joyti: { code: 'JOYti', name: 'Tinu', key: 'th', factor: 50 },
-  joyzo: { code: 'JOYzo', name: 'Zoma', key: 'ja', factor: 150 },
-  joylu: { code: 'JOYlu', name: 'Luno', key: 'ko', factor: 1350 },
-  kavo:  { code: 'JOYka', name: 'Kavo', key: 'en', factor: 1 },
-  velu:  { code: 'JOYve', name: 'Velu', key: 'es', factor: 5 },
-  rami:  { code: 'JOYra', name: 'Rami', key: 'zh', factor: 10 },
-  sela:  { code: 'JOYse', name: 'Sela', key: 'id', factor: 16 },
-  mira:  { code: 'JOYmi', name: 'Mira', key: 'vi', factor: 25 },
-  tinu:  { code: 'JOYti', name: 'Tinu', key: 'th', factor: 50 },
-  zoma:  { code: 'JOYzo', name: 'Zoma', key: 'ja', factor: 150 },
-  luno:  { code: 'JOYlu', name: 'Luno', key: 'ko', factor: 1350 },
-  joy:   { code: 'JOY',   name: 'JOY',  key: 'vi', factor: 1 },
-  xu:    { code: 'JOY',   name: 'JOY',  key: 'vi', factor: 1 },
-  điểm:  { code: 'JOY',   name: 'JOY',  key: 'vi', factor: 1 },
-  diem:  { code: 'JOY',   name: 'JOY',  key: 'vi', factor: 1 },
-  gem:   { code: 'JOY',   name: 'JOY',  key: 'vi', factor: 1 },
-  gold:  { code: 'JOY',   name: 'JOY',  key: 'vi', factor: 1 },
-};
-
-const DENOM_PATTERN = 'joy|xu|điểm|diem|gem|gold|joyka|joyve|joyra|joyse|joymi|joyti|joyzo|joylu|kavo|velu|rami|sela|mira|tinu|zoma|luno';
-
 /**
  * Xuất Thẻ Báo Cáo Thành Viên Chi Tiết chuẩn hóa cho cả Web và Telegram
  */
 export async function buildButlerMemberReport(bioDoc) {
   const bio = typeof bioDoc.toObject === 'function' ? bioDoc.toObject() : bioDoc;
-  const customDenom = bio.joyDenom || 'JOY';
-  const rawJoy = Number(bio.joyBalance || 0);
-
-  let formattedCustom = `${rawJoy.toLocaleString('vi-VN')} JOY`;
-  try {
-    const customAmountObj = toDenom(rawJoy, customDenom);
-    formattedCustom = `${customAmountObj.amount.toLocaleString('vi-VN')} ${customAmountObj.code}`;
-  } catch {}
-
-  const isFrozen = bio.isJoyWalletFrozen ? '❄️ <b>Đóng băng (Frozen)</b>' : '✅ <b>Hoạt động (Active)</b>';
   const isVip = bio.starVip ? '⭐ <b>Thành viên VIP</b>' : '👤 <b>Thành viên Thường</b>';
   const accStatus = bio.status === 'suspended' ? '🔴 <b>Tạm đình chỉ (Suspended)</b>' : '🟢 <b>Hoạt động (Active)</b>';
   const activeSessions = bio.securitySessions?.length || 0;
@@ -67,10 +27,6 @@ export async function buildButlerMemberReport(bioDoc) {
 📧 <b>Email:</b> <code>${bio.email}</code>
 🔗 <b>Trang Bio:</b> <code>/bio/${bio.slug || 'demo'}</code>
 
-💰 <b>Số dư JOY gốc:</b> <b>${rawJoy.toLocaleString('vi-VN')} JOY</b>
-🪙 <b>Đơn vị hiển thị:</b> <b>${formattedCustom}</b>
-
-🛡️ <b>Trạng thái ví:</b> ${isFrozen}
 ⭐ <b>Hạng tài khoản:</b> ${isVip}
 🚪 <b>Trạng thái hoạt động:</b> ${accStatus}
 📱 <b>Phiên kết nối:</b> ${activeSessions} thiết bị tin cậy
@@ -79,10 +35,6 @@ export async function buildButlerMemberReport(bioDoc) {
 
   const inlineButtons = {
     inline_keyboard: [
-      [
-        { text: '🎁 +1,000 JOY', callback_data: `cb_award_1000:${bio.email}` },
-        { text: bio.isJoyWalletFrozen ? '✅ Mở Khóa Ví' : '❄️ Khóa Ví', callback_data: bio.isJoyWalletFrozen ? `cb_unfreeze:${bio.email}` : `cb_freeze:${bio.email}` },
-      ],
       [
         { text: '🔄 Cập nhật thẻ', callback_data: `cb_lookup:${bio.email}` },
       ]
@@ -109,7 +61,6 @@ export async function executeAutonomousCommand(promptText, options = {}) {
   if (['báo cáo', 'bao cao', 'sức khỏe', 'suc khoe', 'an ninh', 'chẩn đoán', 'chan doan', 'health', 'diagnose'].includes(lowerText)) {
     const totalUsers = await Bio.countDocuments();
     const lockedUsers = await Bio.countDocuments({ status: 'suspended' });
-    const frozenWallets = await Bio.countDocuments({ isJoyWalletFrozen: true });
     const vipUsers = await Bio.countDocuments({ starVip: true });
     const activeBlocks = await SecurityBlock.countDocuments({
       $or: [{ permanent: true }, { expiresAt: { $gt: new Date() } }]
@@ -120,7 +71,6 @@ export async function executeAutonomousCommand(promptText, options = {}) {
 
 👥 <b>Tổng thành viên:</b> <b>${totalUsers}</b> (VIP: ${vipUsers})
 🔴 <b>Tài khoản bị khóa:</b> <b>${lockedUsers}</b>
-❄️ <b>Ví JOY bị đóng băng:</b> <b>${frozenWallets}</b>
 🛡️ <b>Chặn an ninh active:</b> <b>${activeBlocks}</b> IP/Email
 ⚡ <b>Trạng thái hệ thống:</b> 🟢 <b>Hoàn toàn bình thường</b>
     `.trim();
@@ -152,13 +102,7 @@ export async function executeAutonomousCommand(promptText, options = {}) {
     let sortObj = { createdAt: -1 };
     let filterLabel = filterQuery;
 
-    if (/ví đóng băng|ví khóa|vi dong bang|vi khoa|frozen/i.test(lowerQuery)) {
-      queryObj = { isJoyWalletFrozen: true };
-      filterLabel = 'Ví JOY bị đóng băng (isJoyWalletFrozen = true)';
-    } else if (/ví mở|vi mo|unfrozen/i.test(lowerQuery)) {
-      queryObj = { isJoyWalletFrozen: false };
-      filterLabel = 'Ví JOY đang mở (isJoyWalletFrozen = false)';
-    } else if (/bị khóa|bị đình chỉ|bi khoa|bi dinh chi|suspended/i.test(lowerQuery)) {
+    if (/bị khóa|bị đình chỉ|bi khoa|bi dinh chi|suspended/i.test(lowerQuery)) {
       queryObj = { status: 'suspended' };
       filterLabel = 'Tài khoản bị tạm đình chỉ (status = suspended)';
     } else if (/hoạt động|active/i.test(lowerQuery)) {
@@ -167,9 +111,6 @@ export async function executeAutonomousCommand(promptText, options = {}) {
     } else if (/vip|star vip|danh dự/i.test(lowerQuery)) {
       queryObj = { starVip: true };
       filterLabel = 'Thành viên VIP / Danh dự (starVip = true)';
-    } else if (/nhiều joy|top joy|đại gia/i.test(lowerQuery)) {
-      sortObj = { joyBalance: -1 };
-      filterLabel = 'Top thành viên nhiều JOY nhất';
     } else if (/mới|mới nhất|newest/i.test(lowerQuery)) {
       sortObj = { createdAt: -1 };
       filterLabel = 'Thành viên mới đăng ký gần đây';
@@ -182,7 +123,6 @@ export async function executeAutonomousCommand(promptText, options = {}) {
           { displayName: rgx },
           { slug: rgx },
           { phone: rgx },
-          { joyDenom: rgx },
         ]
       };
       filterLabel = `Từ khóa: "${filterQuery}"`;
@@ -198,8 +138,7 @@ export async function executeAutonomousCommand(promptText, options = {}) {
     const inlineRow = [];
 
     matchedBios.forEach((u, i) => {
-      const isFrozenIcon = u.isJoyWalletFrozen ? '❄️' : '✅';
-      filterReport += `${i + 1}. <b>${u.displayName || 'Chưa đặt tên'}</b> (${isFrozenIcon})\n   • Email: <code>${u.email}</code> | Slug: <code>/bio/${u.slug || 'demo'}</code>\n   • Ví: <b>${(u.joyBalance || 0).toLocaleString('vi-VN')} JOY</b> (${u.joyDenom || 'JOY'})\n\n`;
+      filterReport += `${i + 1}. <b>${u.displayName || 'Chưa đặt tên'}</b>\n   • Email: <code>${u.email}</code> | Slug: <code>/bio/${u.slug || 'demo'}</code>\n\n`;
 
       if (i < 4) {
         inlineRow.push({ text: `👤 ${u.displayName || u.email.split('@')[0]}`, callback_data: `cb_lookup:${u.email}` });
@@ -207,73 +146,6 @@ export async function executeAutonomousCommand(promptText, options = {}) {
     });
 
     return { success: true, reply: filterReport.trim(), markup: { inline_keyboard: [inlineRow] }, action: 'filter_members', data: matchedBios };
-  }
-
-  // ─── 4. LỆNH: CỘNG / TRỪ JOY (HIỂU ĐƠN VỊ CÁ NHÂN HÓA MIRA, LUNO, KAVO...) ───
-  const joyEmailFirstRegex = new RegExp(`(gửi|cộng|tặng|thưởng|trừ|chuyển)\\s+(?:đến|cho|vào|của)?\\s*([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,})\\s+([+-]?\\d+(?:[.,]\\d+)?)\\s*(${DENOM_PATTERN})?`, 'i');
-  const joyAmountFirstRegex = new RegExp(`(gửi|cộng|tặng|thưởng|trừ|chuyển)\\s+([+-]?\\d+(?:[.,]\\d+)?)\\s*(${DENOM_PATTERN})?\\s+(?:đến|cho|vào|của)?\\s*([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,})`, 'i');
-
-  let joyMatch = text.match(joyEmailFirstRegex);
-  let actionWord = '', targetEmail = '', inputAmountNum = 0, unitStr = '';
-
-  if (joyMatch) {
-    actionWord = joyMatch[1].toLowerCase();
-    targetEmail = joyMatch[2].trim().toLowerCase();
-    inputAmountNum = parseFloat(joyMatch[3].replace(',', '.'));
-    unitStr = (joyMatch[4] || '').toLowerCase();
-  } else {
-    joyMatch = text.match(joyAmountFirstRegex);
-    if (joyMatch) {
-      actionWord = joyMatch[1].toLowerCase();
-      inputAmountNum = parseFloat(joyMatch[2].replace(',', '.'));
-      unitStr = (joyMatch[3] || '').toLowerCase();
-      targetEmail = joyMatch[4].trim().toLowerCase();
-    }
-  }
-
-  if (targetEmail && !isNaN(inputAmountNum) && inputAmountNum !== 0) {
-    const bio = await Bio.findOne({ email: targetEmail });
-    if (!bio) {
-      return { success: false, reply: `❌ <b>Không tìm thấy thành viên:</b> <code>${targetEmail}</code>` };
-    }
-
-    const matchedUnit = DENOM_UNIT_MAP[unitStr];
-    const unitFactor = matchedUnit ? matchedUnit.factor : 1;
-    const unitName = matchedUnit ? matchedUnit.name : (bio.joyDenom || 'JOY');
-
-    let rawJoyCalculated = Math.round(Math.abs(inputAmountNum) * unitFactor);
-    if (actionWord === 'trừ') rawJoyCalculated = -rawJoyCalculated;
-
-    const updatedBio = await awardJoy(
-      targetEmail,
-      rawJoyCalculated,
-      'admin_adjustment',
-      `Admin điều hành qua Autonomous AI Engine: "${text}"`,
-      { bioDoc: bio }
-    );
-
-    const sign = rawJoyCalculated > 0 ? '+' : '';
-    const formattedRawJoy = `${sign}${rawJoyCalculated.toLocaleString('vi-VN')}`;
-    const formattedInputUnit = `${sign}${Math.abs(inputAmountNum).toLocaleString('vi-VN')} ${unitName}`;
-
-    await AdminAuditLog.create({
-      adminId: 'AUTONOMOUS_AI_ENGINE',
-      adminUsername,
-      action: 'ai_joy_transfer',
-      targetEmail: bio.email,
-      details: { command: text, inputAmountNum, unitStr, rawJoyCalculated, newBalance: updatedBio.joyBalance, source },
-    });
-
-    const replyHtml = `
-✅ <b>ĐÃ THỰC THI THÀNH CÔNG!</b>
-
-👤 <b>Thành viên:</b> <code>${bio.email}</code> (${bio.displayName || 'Chưa đặt tên'})
-🪙 <b>Đơn vị nhận lệnh:</b> <b>${formattedInputUnit}</b>
-💰 <b>Biến động JOY gốc:</b> <b>${formattedRawJoy} JOY</b>
-📈 <b>Số dư mới:</b> <b>${updatedBio.joyBalance.toLocaleString('vi-VN')} JOY</b> (${bio.joyDenom || 'JOY'})
-    `.trim();
-
-    return { success: true, reply: replyHtml, action: 'adjust_joy', data: updatedBio };
   }
 
   // ─── 5. LỆNH: KHÓA / MỞ KHÓA TÀI KHOẢN ────────────────────────────────────
@@ -318,49 +190,6 @@ export async function executeAutonomousCommand(promptText, options = {}) {
     });
 
     return { success: true, reply: `🟢 <b>ĐÃ MỞ KHÓA TÀI KHOẢN THÀNH VIÊN:</b> <code>${bio.email}</code> (${bio.displayName})`, action: 'unlock_user', data: bio };
-  }
-
-  // ─── 6. LỆNH: KHÓA / MỞ KHÓA VÍ JOY ───────────────────────────────────────
-  const freezeWalletRegex = /(khóa ví|khoa vi|freeze wallet)\s+([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/i;
-  const freezeMatch = text.match(freezeWalletRegex);
-  if (freezeMatch) {
-    const targetEmail = freezeMatch[2].trim().toLowerCase();
-    const bio = await Bio.findOne({ email: targetEmail });
-    if (!bio) return { success: false, reply: `❌ <b>Không tìm thấy thành viên:</b> <code>${targetEmail}</code>` };
-
-    bio.isJoyWalletFrozen = true;
-    await bio.save();
-
-    await AdminAuditLog.create({
-      adminId: 'AUTONOMOUS_AI_ENGINE',
-      adminUsername,
-      action: 'ai_freeze_wallet',
-      targetEmail: bio.email,
-      details: { command: text, source }
-    });
-
-    return { success: true, reply: `❄️ <b>ĐÃ ĐÓNG BĂNG VÍ JOY CỦA:</b> <code>${bio.email}</code>`, action: 'freeze_wallet', data: bio };
-  }
-
-  const unfreezeWalletRegex = /(mở ví|mo vi|mở khóa ví|mo khoa vi|unfreeze wallet)\s+([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/i;
-  const unfreezeMatch = text.match(unfreezeWalletRegex);
-  if (unfreezeMatch) {
-    const targetEmail = unfreezeMatch[2].trim().toLowerCase();
-    const bio = await Bio.findOne({ email: targetEmail });
-    if (!bio) return { success: false, reply: `❌ <b>Không tìm thấy thành viên:</b> <code>${targetEmail}</code>` };
-
-    bio.isJoyWalletFrozen = false;
-    await bio.save();
-
-    await AdminAuditLog.create({
-      adminId: 'AUTONOMOUS_AI_ENGINE',
-      adminUsername,
-      action: 'ai_unfreeze_wallet',
-      targetEmail: bio.email,
-      details: { command: text, source }
-    });
-
-    return { success: true, reply: `✅ <b>ĐÃ MỞ KHÓA VÍ JOY CỦA:</b> <code>${bio.email}</code>`, action: 'unfreeze_wallet', data: bio };
   }
 
   // ─── 8. LỆNH: ĐỔI TÊN THÀNH VIÊN ──────────────────────────────────────────

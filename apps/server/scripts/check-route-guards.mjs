@@ -52,7 +52,6 @@ const PUBLIC_ROUTES = {
   "partnerRoutes.js GET /:id/access": "kiểm quyền truy cập trình sửa Bio đối tác",
   "contactRoutes.js GET /zalo": "liên kết Zalo công khai",
   "dataRoutes.js GET /": "cấu hình trang công khai (đã bật cache CDN)",
-  "packageRoutes.js GET /": "danh mục gói dịch vụ — bảng giá công khai",
   "todayRoutes.js GET /feed": "bảng tin công khai",
   "payosRoutes.js GET /bank-apps": "danh sách app ngân hàng, dữ liệu tĩnh",
   "payosRoutes.js GET /info/:customLinkId": "trang thanh toán mở bằng liên kết bí mật",
@@ -65,7 +64,6 @@ const PUBLIC_ROUTES = {
   "radioRoutes.js POST /click": "đếm lượt bấm gửi về Radio Browser",
 
   // ── Gửi form từ khách chưa đăng nhập ─────────────────────────────────────
-  "bookingRoutes.js POST /": "khách chưa có tài khoản vẫn phải đặt lịch được",
   "supportRoutes.js POST /tickets": "gửi yêu cầu hỗ trợ khi chưa đăng nhập được",
   "supportRoutes.js POST /donation-requests": "khách cần gửi yêu cầu rà soát/hoàn tiền; xác thực email, giới hạn nội dung, lưu hash IP với chỉ mục duy nhất để mỗi IP gửi một lần",
   "opsRoutes.js POST /client-event": "telemetry từ trình duyệt, gồm cả khách vãng lai",

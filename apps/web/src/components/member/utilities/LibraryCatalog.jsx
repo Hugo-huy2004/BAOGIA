@@ -6,7 +6,6 @@ import { appInstallationPolicy } from "../../../../../../packages/shared/appInst
 import { Search, X } from "lucide-react";
 import UtilityAppIcon from "./UtilityAppIcon";
 import BackButton from "../shared/BackButton";
-import JoyCoinBadge from "../../shared/JoyCoinBadge";
 import { getAppStorageMb, getAppVersion } from "../../../../../../packages/shared/appRegistry";
 
 export default function LibraryCatalog({
@@ -80,10 +79,6 @@ export default function LibraryCatalog({
             </span>
           </div>
         </div>
-
-        <span className="rounded-full bg-muted px-3 py-1.5">
-          <JoyCoinBadge size="sm" />
-        </span>
       </div>
 
       <div className="apps-library-search relative flex items-center">

@@ -18,7 +18,7 @@ const AVAILABLE_THEMES = [
   },
   {
     id: "workspace",
-    title: "WorkSpace Joy",
+    title: "WorkSpace",
     vietnameseTitle: "WorkSpace",
     desc: "Nền icon mặt cười 2D pastel tươi vui, tích cực, kết nối cộng đồng sáng tạo.",
     icon: "sentiment_satisfied",

@@ -11,7 +11,7 @@ const schema = new mongoose.Schema({
   hours: { type: mongoose.Schema.Types.Mixed, default: {} },
   // 30 ngày (YYYY-MM-DD, giờ VN) gần nhất có mở app, cũ trước.
   days: { type: [String], default: [] },
-  // Số lần dùng theo khu API ("vocab", "today", "joy"…).
+  // Số lần dùng theo khu API ("vocab", "today"…).
   apps: { type: mongoose.Schema.Types.Mixed, default: {} },
   push: {
     sent: { type: Number, default: 0 },

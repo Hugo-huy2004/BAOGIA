@@ -7,8 +7,6 @@ import ErrorBoundary from "../../components/ErrorBoundary";
 import memberService from "../../services/classes/MemberService";
 import { useNotifications } from "../../hooks/useNotifications";
 import { useTourStore } from "../../stores/tourStore";
-import { useJoyStore } from "../../stores/joyStore";
-import { selectJoyAccount, setJoyDenom } from "../../lib/joyDisplay";
 import { usePresenceHeartbeat } from "../../hooks/usePresenceHeartbeat";
 import { useLocationGuard } from "../../hooks/useLocationGuard";
 import LocationAnomalyDialog from "../../components/member/LocationAnomalyDialog";
@@ -18,31 +16,31 @@ import WeatherAlertWatcher from "../../components/weather/WeatherAlertWatcher";
 import WeatherLayer from "../../components/weather/WeatherLayer";
 import { useLiquidGlass } from "../../lib/liquidGlass/useLiquidGlass";
 import { isWeatherBgEnabled } from "../../utils/weatherPrefs";
-import { isAuraThemeFree, resolveActivePortalTheme } from "../../data/auraThemes";
+import { resolveActivePortalTheme } from "../../data/auraThemes";
 import { useIsMobile } from "../../hooks/useIsMobile";
 import { useQueryClient } from "@tanstack/react-query";
 import { memberBootstrapKey, useMemberBootstrap } from "../../hooks/useMemberBootstrap";
 import AuraBackground from "../../components/member/portal/AuraBackground";
-import VersionAnnouncement from "../../components/member/portal/VersionAnnouncement";
 import { HugoNoticeToast } from "../../components/shared/HugoNotice";
 const TourSystem = React.lazy(() => import("../../components/TourSystem"));
 const DesktopAppleLayout = React.lazy(() => import("../../components/desktop/DesktopAppleLayout"));
 const OnboardingProfileModal = React.lazy(() => import("../../components/member/OnboardingProfileModal"));
-import PaymentRequestModal from "../../components/member/PaymentRequestModal";
 import { getCachedBio, setCachedBio, clearCachedBio } from "../../utils/bioCache";
+import { hasAppModule } from "../../components/member/os/appIndex";
 import { FULLSCREEN_APP_IDS } from "../../../../../packages/shared/appRegistry";
 import { setPortalTheme as syncPortalTheme } from "../../services/api/modules/portalThemeApi";
 import {
   clearPendingPortalThemeSync,
   getPendingPortalThemeSync,
   getPortalThemePreference,
-  setPendingPortalThemeSync,
-  setPortalThemePreference,
 } from "../../utils/portalThemePreference";
 import { DashboardSkeleton } from "../../components/ui/SkeletonLayouts";
 import HugeIcon from "../../components/ui/HugeIcon";
 import "../../styles/memberPortalShell.css";
 import "../../styles/memberPortal27.css";
+// App đã gộp vào app khác: địa chỉ cũ dẫn tới chỗ mới.
+const MERGED_APPS = { profile: "/member/bio/proof", radio: "/member/aura/radio" };
+
 // Maps a raw Bio document onto the editable formData shape — pulled out so
 // both the lazy-cache hydrate (instant paint) and the real fetch (revalidate)
 // build the exact same shape.
@@ -174,9 +172,7 @@ const MemberSettingsTab  = React.lazy(() => import("../../components/member/Memb
 const MemberTodayTab     = React.lazy(() => import("../../components/member/MemberTodayTab"));
 const TodayArticleReader = React.lazy(() => import("../../components/member/TodayArticleReader"));
 const TodayArticleSummary = React.lazy(() => import("../../components/member/today/TodayArticleSummary"));
-const ParticleConnectModal = React.lazy(() => import("../../components/member/shared/ParticleConnectModal"));
 const BirthdaySurprise   = React.lazy(() => import("../../components/member/BirthdaySurprise"));
-const BirthdayWheel      = React.lazy(() => import("../../components/member/BirthdayWheel"));
 const PWAPermissionOnboarding = React.lazy(() => import("../../components/permissions/PWAPermissionOnboarding"));
 
 function MemberPortalPage() {
@@ -196,18 +192,13 @@ function MemberPortalPage() {
   const [saving, setSaving]   = useState(false);
   const [showBirthdaySurprise, setShowBirthdaySurprise] = useState(false);
   const [birthdayMode, setBirthdayMode] = useState("day");
-  const [showBirthdayWheel, setShowBirthdayWheel] = useState(false);
   const [showOnboarding, setShowOnboarding] = useState(false);
   const handleSkipOnboarding = useCallback(() => {
     if (onboardingSkipKey) sessionStorage.setItem(onboardingSkipKey, "true");
     setShowOnboarding(false);
   }, [onboardingSkipKey]);
-  const [particleOpen, setParticleOpen] = useState(false);
-  // Ví JOY mở modal này ở ba chế độ khác nhau (gửi / mã của tôi / quét).
-  // Chỉ nhận chuỗi: nhiều nút truyền thẳng event handler vào đây.
-  const [particleMode, setParticleMode] = useState("search");
   const [weatherBackgroundOn, setWeatherBackgroundOn] = useState(() => isWeatherBgEnabled());
-  // Bị server chặn vì chưa chọn đơn vị JOY → mở ngay hộp thoại hồ sơ. Không có
+  // Bị server chặn vì hồ sơ còn thiếu → mở ngay hộp thoại hồ sơ. Không có
   // đường nào khác đi tiếp: modal này chỉ cho "để sau" khi không còn mục bắt buộc
   // nào thiếu, nên đây đúng là chặn bắt buộc chứ không phải nhắc nhở.
   // Chặn vòng lặp: nếu server chặn mà form lại thấy "không thiếu gì" (hai bên
@@ -224,11 +215,6 @@ function MemberPortalPage() {
     return () => window.removeEventListener("hugo:profile-incomplete", onBlocked);
   }, []);
 
-  const openParticleModal = useCallback((mode) => {
-    setParticleMode(typeof mode === "string" ? mode : "search");
-    setParticleOpen(true);
-  }, []);
-
   useEffect(() => {
     const syncWeatherBackground = (event) => {
       setWeatherBackgroundOn(event.detail?.enabled ?? isWeatherBgEnabled());
@@ -236,9 +222,6 @@ function MemberPortalPage() {
     window.addEventListener("hugo:weather-bg-changed", syncWeatherBackground);
     return () => window.removeEventListener("hugo:weather-bg-changed", syncWeatherBackground);
   }, []);
-  const fetchJoyBalance = useJoyStore(s => s.fetchBalance);
-  const hydrateWallet = useJoyStore(s => s.hydrateWallet);
-  const joyBalance = useJoyStore(s => s.balance);
   usePresenceHeartbeat(memberSession?.email);
   const isMobileView = useIsMobile();
   // Full-screen sheets temporarily remove the primary navigation.
@@ -252,7 +235,13 @@ function MemberPortalPage() {
   const triggerConfirm = (message, onConfirm) => setConfirmModal({ isOpen: true, message, onConfirm });
 
   // ── Tab state derived from URL ──────────────────────────────────────────────
-  const { tab, subTab, psychTab, deepTab } = useParams();
+  // /member/<app>/<màn>/<chi tiết> mở thẳng ứng dụng; phần còn lại của trang vẫn
+  // nhìn theo khung cũ: tab "utilities", subTab là mã app.
+  const params = useParams();
+  const opensApp = hasAppModule(params.tab) || MERGED_APPS[params.tab];
+  const { tab, subTab, psychTab, deepTab } = opensApp
+    ? { tab: "utilities", subTab: params.tab, psychTab: params.subTab, deepTab: params.psychTab }
+    : params.tab === "settings" ? { tab: "account", subTab: "setting" } : params;
   const rawNavigate = useNavigate();
   const navigate = useViewTransitionNavigate(rawNavigate);
   const isEmbedded = useMemo(
@@ -268,7 +257,6 @@ function MemberPortalPage() {
   } = useMemberBootstrap(memberSession?.email, !isGuestMode);
   const patchMemberBio = React.useCallback((patch) => {
     if (!patch) return;
-    if (patch.joyDenom) setJoyDenom(patch.joyDenom, memberSession?.email);
     setBio((previous) => previous ? { ...previous, ...patch } : patch);
     queryClient.setQueryData(
       memberBootstrapKey(memberSession?.email),
@@ -277,12 +265,6 @@ function MemberPortalPage() {
         : current,
     );
   }, [memberSession?.email, queryClient]);
-
-  // Cache đơn vị theo đúng tài khoản. Hai người dùng chung một thiết bị không
-  // được nhìn thấy đơn vị của nhau trong lúc chờ hồ sơ máy chủ tải về.
-  React.useEffect(() => {
-    selectJoyAccount(memberSession?.email);
-  }, [memberSession?.email]);
 
   const activeTab = tab || (isGuestMode ? "apps" : "today");
   const portalArea = useMemo(() => {
@@ -301,14 +283,14 @@ function MemberPortalPage() {
 
   // ── Utilities navigation — synced to the URL so a page refresh keeps the
   // member on the exact same utility/sub-tab instead of bouncing them back to
-  // the utilities dashboard (e.g. /member/utilities/qrhugo/guide). ──────
+  // the utilities dashboard (e.g. /member/qrhugo/guide). ──────
   const retiredUtility = activeTab === "map" || (
     activeTab === "utilities" && ["deco", "hugoskin", "map", "handle", "helpdesk"].includes(subTab)
   );
   const utilitySelection = activeTab === "utilities" && !retiredUtility ? (subTab || null) : null;
 
   const handleSelectUtility = (utilityId) => {
-    navigate(utilityId ? `/member/utilities/${utilityId}` : "/member/utilities");
+    navigate(utilityId ? `/member/${utilityId}` : "/member/apps");
   };
 
   // ── ĐỊA CHỈ RIÊNG CHO TỪNG MÀN, DÙNG CHUNG CHO MỌI APP ────────────────────
@@ -321,19 +303,13 @@ function MemberPortalPage() {
   // hệt nhau — chỉ khác tên app — nên app thứ năm lại thêm một cặp nữa.
   //
   // Một cặp app-agnostic thay cho tất cả: đoạn 3 và 4 của
-  // /member/utilities/<appId>/<route>/<sub> chính là "màn nào đang mở trong app
+  // /member/<appId>/<route>/<sub> chính là "màn nào đang mở trong app
   // đang mở". `subTab` ở đây LÀ appId, nên không cần biết app tên gì.
   //
-  // Đoạn 4 (`deepTab`) chưa đưa vào cặp này: chỉ study dùng tới, thêm lúc chuyển
-  // study chứ không dựng sẵn một prop không ai gọi.
-  //
-  // ponytail: bốn cặp cũ vẫn chạy, chưa gỡ — chuyển dần từng app sang cặp này
-  // rồi mới xoá, vì đổi một lúc bốn app mà không mở được trình duyệt là cách
-  // chắc chắn làm hỏng cái đang chạy được.
   const appRoute = activeTab === "utilities" && subTab ? (psychTab || null) : null;
   const handleAppRouteChange = useCallback((route, options = {}) => {
     if (!(activeTab === "utilities" && subTab)) return;
-    const base = `/member/utilities/${subTab}`;
+    const base = `/member/${subTab}`;
     // "home" và giá trị rỗng đều về địa chỉ gốc của app — để URL của màn chính
     // không bao giờ có đuôi "/home" thừa.
     const path = route && route !== "home" ? `${base}/${encodeURIComponent(route)}` : base;
@@ -344,12 +320,9 @@ function MemberPortalPage() {
 
   useEffect(() => {
     if (retiredUtility) navigate("/member/apps", { replace: true });
-    if (tab === "wallet") navigate("/member/utilities/joy_wallet", { replace: true });
-    // App "Hồ Sơ" đã gộp thành tab trong Danh Thiếp — giữ link/icon cũ chạy được.
-    if (activeTab === "utilities" && subTab === "profile") navigate("/member/utilities/bio/proof", { replace: true });
-    // Âm Thanh (radio) đã gộp thành tab "Đài" trong Chuyên Chú.
-    if (activeTab === "utilities" && subTab === "radio") navigate("/member/utilities/aura/radio", { replace: true });
-  }, [retiredUtility, tab, activeTab, subTab, navigate]);
+    if (tab === "wallet") navigate("/member/account", { replace: true });
+    if (MERGED_APPS[params.tab]) navigate(MERGED_APPS[params.tab], { replace: true });
+  }, [retiredUtility, tab, params.tab, navigate]);
 
   const { notifications, unreadCount: loadedUnreadCount, toast, setToast,
     showToast, markRead, markAllRead, dismiss, refresh: refreshNotifications,
@@ -384,14 +357,6 @@ function MemberPortalPage() {
   const avatarInputRef  = useRef(null);
   const bioTextareaRef  = useRef(null);
   const previewIframeRef = useRef(null);
-
-  const [activePaymentNotification, setActivePaymentNotification] = useState(null);
-  useEffect(() => {
-    const unreadPayment = notifications.find(n => !n.read && n.category === 'payment');
-    if (unreadPayment && (!activePaymentNotification || activePaymentNotification._id !== unreadPayment._id)) {
-      setActivePaymentNotification(unreadPayment);
-    }
-  }, [notifications, activePaymentNotification]);
 
   const [locationAnomaly, setLocationAnomaly] = useState(null);
   const [identityChallenge, setIdentityChallenge] = useIdentityCheck({ email: memberSession?.email });
@@ -472,21 +437,6 @@ function MemberPortalPage() {
             b.activeAuraTheme = localPortalTheme;
           }
           
-          // Theme rental expiration validation
-          const savedPortalTheme = resolveActivePortalTheme(b);
-          if (!isAuraThemeFree(savedPortalTheme)) {
-            const themeRecord = b.rentedThemes?.find(t => t.themeId === savedPortalTheme);
-            if (!themeRecord || new Date(themeRecord.expiresAt).getTime() <= Date.now()) {
-              b.activePortalTheme = 'default';
-              b.activeAuraTheme = 'default';
-              setPortalThemePreference(themeSubject, 'default');
-              if (portalThemeApiSupported) {
-                pendingPortalTheme = 'default';
-                setPendingPortalThemeSync(themeSubject, 'default');
-              }
-            }
-          }
-
           // A failed cosmetic update remains local and is retried once during
           // the next authenticated bootstrap. The request helper never rejects,
           // so an unavailable API cannot create another console error loop.
@@ -497,15 +447,6 @@ function MemberPortalPage() {
           }
           
           setBio(b);
-          // Đơn vị hiển thị JOY của tài khoản — đặt MỘT chỗ này rồi cả app đọc
-          // theo (apps/web/src/lib/joyDisplay.js), không truyền prop qua từng màn.
-          setJoyDenom(b.joyDenom, memberSession.email);
-          // Defer balance/referral-code fetch until onboarding (phone capture) is done —
-          // GET /api/joy/balance eagerly calls ensureReferralCode, and we want phone
-          // saved first so the generated code is phone-derived, not random.
-          // Ví vẫn nạp bình thường; modal chỉ hỏi phần hồ sơ còn thiếu và tự
-          // đóng nếu server báo không thiếu gì.
-          hydrateWallet(memberSession.email, bootstrapData.wallet);
           // Chặn cứng: còn thiếu thông tin bắt buộc thì modal luôn bật, bỏ qua
           // cờ "đã để sau" của phiên — phải hoàn tất mới dùng được app. Dùng
           // `profileMissing` (server tính sống) thay vì cờ onboardingCompleted
@@ -515,8 +456,8 @@ function MemberPortalPage() {
             : !b.onboardingCompleted;
           if (hasProfileGaps) setShowOnboarding(true);
           // Sinh nhật: đúng ngày thì chúc mừng sinh nhật, còn lại trong tháng
-          // sinh thì chúc mừng tháng sinh nhật ở lượt đầu tiên của tháng. Đóng
-          // lời chúc là mở vòng quay quà (server tự từ chối nếu hết lượt).
+          // sinh thì chúc mừng tháng sinh nhật ở lượt đầu tiên của tháng. Quà là số
+          // ngày dùng tài khoản, máy chủ tự cộng (utils/birthdayAutomation.js).
           if (b.birthMonth) {
             const now = new Date();
             const monthKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
@@ -768,7 +709,6 @@ function MemberPortalPage() {
       showToast={showToast}
       handleLogout={handleLogout}
       bio={bio}
-      joyBalance={joyBalance}
       formData={formData}
       setFormData={setFormData}
       handleFieldChange={handleFieldChange}
@@ -782,11 +722,9 @@ function MemberPortalPage() {
       handleRemoveAvatar={handleRemoveAvatar}
       handleSave={handleSave}
       isGuestMode={isGuestMode}
-      initialHasPin={bootstrapData?.wallet?.hasPin}
       handleCopyLink={handleCopyLink}
       handleDeleteBio={handleDeleteBio}
       onBioUpdate={patchMemberBio}
-      onOpenParticleModal={openParticleModal}
       onSelectTab={(tabId) => navigate(`/member/${tabId}`)}
       onSelectUtility={handleSelectUtility}
       accountSubTab={accountSubTab}
@@ -796,14 +734,6 @@ function MemberPortalPage() {
   // /member/verify cũ (xác minh HSSV đã bỏ 04/11/2026) → về Tài khoản.
   useEffect(() => {
     if (activeTab === "verify") navigate("/member/account", { replace: true });
-  }, [activeTab, navigate]);
-
-  // Preserve old bookmarks while keeping Settings inside the four-area
-  // information architecture: Today – Apps – Activity – Account.
-  useEffect(() => {
-    if (activeTab === "settings") {
-      navigate("/member/account", { replace: true });
-    }
   }, [activeTab, navigate]);
 
   const onTabClick = (tab) => {
@@ -825,7 +755,7 @@ function MemberPortalPage() {
     // Danh sách nằm ở packages/shared/appRegistry.js — MemberUtilitiesTab đọc cùng một
     // bản. Trước đây mỗi file giữ một mảng hardcode và chúng đã lệch nhau.
     (FULLSCREEN_APP_IDS.includes(subTab) && (isMobileView || (typeof window !== "undefined" && window.matchMedia("(display-mode: standalone)").matches))) ||
-    ((subTab === "joy_wallet" || subTab === "bio") && isMobileView)
+    (subTab === "bio" && isMobileView)
   ));
 
   // Một ứng dụng đang mở thì nó chiếm trọn màn hình: điều hướng diễn ra BÊN
@@ -843,30 +773,10 @@ function MemberPortalPage() {
   // → khảo sát. Trước đây ba hộp sau không chờ nhau, người mới vào có thể bị
   // chồng 3–4 tấm trước khi kịp thấy app nào.
   const startupBusy = showOnboarding || Boolean(identityChallenge) || Boolean(locationAnomaly);
-  const birthdayOpen = showBirthdaySurprise || showBirthdayWheel;
   const showMobileNavigation = isMobileView
     && bio?.status !== "pending"
     && !isAppOpen
     && !fullSheetOpen;
-
-  // Modal gửi/nhận/quét JOY. Phải là MỘT biến dựng ở cả hai nhánh render: nhánh
-  // app toàn màn hình `return` sớm bên dưới, nên khi modal chỉ nằm ở cuối hàm thì
-  // bấm "Gửi JOY" trong ví (ví là app toàn màn hình) bật state mà không có gì
-  // hiện ra — nút trông như hỏng. Cùng lỗi với mọi app fullscreen khác gọi
-  // onOpenParticleModal (Chợ, HugoSO…).
-  const particleModal = particleOpen ? (
-    <React.Suspense fallback={null}>
-      <ParticleConnectModal
-        open
-        bio={bio}
-        initialMode={particleMode}
-        onClose={() => setParticleOpen(false)}
-        onSuccess={() => {
-          if (bio?.email) fetchJoyBalance(bio.email);
-        }}
-      />
-    </React.Suspense>
-  ) : null;
 
   if (isFullscreenUtility) {
     // Same viewport contract as the portal, including installed iOS safe-area.
@@ -885,7 +795,6 @@ function MemberPortalPage() {
           <ErrorBoundary>
             <React.Suspense fallback={<StatusScreen kind="loading" inline />}>
               <MemberUtilitiesTab
-                onOpenParticleModal={openParticleModal}
                 bio={bio}
                 publicLink={publicLink}
                 showToast={showToast}
@@ -904,7 +813,6 @@ function MemberPortalPage() {
         </div>
         
         <CropModal cropModal={cropModal} setCropModal={setCropModal} handleDragStart={handleDragStart} handleDragMove={handleDragMove} handleDragEnd={handleDragEnd} handleCropSave={handleCropSave} t={t} />
-        {particleModal}
         {showOnboarding && !isGuestMode && memberSession?.email && (
           <OnboardingProfileModal
             email={memberSession.email}
@@ -912,11 +820,7 @@ function MemberPortalPage() {
             onSkip={handleSkipOnboarding}
             onDone={(result) => {
               setShowOnboarding(false);
-              const nextDenom = result?.profile?.joyDenom || result?.joyDenom;
-              if (nextDenom) setJoyDenom(nextDenom, memberSession?.email);
-              if (result?.referralCode) setBio(prev => prev ? { ...prev, referralCode: result.referralCode, onboardingCompleted: true } : prev);
               if (result?.profile) setBio(prev => prev ? { ...prev, ...result.profile } : prev);
-              fetchJoyBalance(memberSession.email);
             }}
           />
         )}
@@ -982,7 +886,6 @@ function MemberPortalPage() {
                     ) : (
                       <>
                         {/* Quảng cáo bản 2.0 — tự im sau 10/08/2026 */}
-                        <VersionAnnouncement />
                         <MemberTodayTab
                           bio={bio}
                           onNavigate={navigate}
@@ -993,7 +896,7 @@ function MemberPortalPage() {
                   )}
                   {(activeTab === "utilities" || activeTab === "apps") && (
                     <div>
-                      <MemberUtilitiesTab onOpenParticleModal={openParticleModal} bio={bio} publicLink={publicLink} showToast={showToast} setFormData={setFormData} handleSave={handleSave} renderAccountForm={renderAccountForm} selectedUtility={utilitySelection} onSelectUtility={handleSelectUtility} onBioUpdate={patchMemberBio} studyRoute={activeTab === "utilities" && (subTab === "ide" || subTab === "study") ? psychTab : null} studySub={activeTab === "utilities" && (subTab === "ide" || subTab === "study") ? deepTab : null} appRoute={appRoute} onAppRouteChange={handleAppRouteChange} />
+                      <MemberUtilitiesTab bio={bio} publicLink={publicLink} showToast={showToast} setFormData={setFormData} handleSave={handleSave} renderAccountForm={renderAccountForm} selectedUtility={utilitySelection} onSelectUtility={handleSelectUtility} onBioUpdate={patchMemberBio} studyRoute={activeTab === "utilities" && (subTab === "ide" || subTab === "study") ? psychTab : null} studySub={activeTab === "utilities" && (subTab === "ide" || subTab === "study") ? deepTab : null} appRoute={appRoute} onAppRouteChange={handleAppRouteChange} />
                     </div>
                   )}
                   {(activeTab === "history" || activeTab === "activity") && (
@@ -1064,7 +967,7 @@ function MemberPortalPage() {
                   )}
                   {(activeTab === "utilities" || activeTab === "apps") && (
                     <div style={{ padding: "0 12px"  }}>
-                        <MemberUtilitiesTab onOpenParticleModal={openParticleModal} bio={bio} publicLink={publicLink} showToast={showToast} setFormData={setFormData} handleSave={handleSave} renderAccountForm={renderAccountForm} selectedUtility={utilitySelection} onSelectUtility={handleSelectUtility} onBioUpdate={patchMemberBio} studyRoute={activeTab === "utilities" && (subTab === "ide" || subTab === "study") ? psychTab : null} studySub={activeTab === "utilities" && (subTab === "ide" || subTab === "study") ? deepTab : null} appRoute={appRoute} onAppRouteChange={handleAppRouteChange} />
+                      <MemberUtilitiesTab bio={bio} publicLink={publicLink} showToast={showToast} setFormData={setFormData} handleSave={handleSave} renderAccountForm={renderAccountForm} selectedUtility={utilitySelection} onSelectUtility={handleSelectUtility} onBioUpdate={patchMemberBio} studyRoute={activeTab === "utilities" && (subTab === "ide" || subTab === "study") ? psychTab : null} studySub={activeTab === "utilities" && (subTab === "ide" || subTab === "study") ? deepTab : null} appRoute={appRoute} onAppRouteChange={handleAppRouteChange} />
                     </div>
                   )}
                   {(activeTab === "history" || activeTab === "activity") && (
@@ -1086,7 +989,7 @@ function MemberPortalPage() {
         {/* Ngay trên tab bar, giống Podcasts: thanh này chỉ hiện khi có đài
             đang phát, và hiện ở mọi tab vì audio sống trong radioStore. */}
         {showMobileNavigation && (
-          <RadioMiniPlayer onOpen={() => navigate("/member/utilities/radio")} />
+          <RadioMiniPlayer onOpen={() => navigate("/member/aura/radio")} />
         )}
 
         {showMobileNavigation && (
@@ -1105,28 +1008,12 @@ function MemberPortalPage() {
           <React.Suspense fallback={null}>
             <PWAPermissionOnboarding
               email={memberSession.email}
-              enabled={!loading && !startupBusy && !birthdayOpen}
+              enabled={!loading && !startupBusy && !showBirthdaySurprise}
             />
           </React.Suspense>
         ) : null}
 
         <CropModal cropModal={cropModal} setCropModal={setCropModal} handleDragStart={handleDragStart} handleDragMove={handleDragMove} handleDragEnd={handleDragEnd} handleCropSave={handleCropSave} t={t} />
-
-        <PaymentRequestModal
-          isOpen={!!activePaymentNotification} 
-          notification={activePaymentNotification} 
-          onClose={() => {
-            if (activePaymentNotification) markRead(activePaymentNotification._id);
-            setActivePaymentNotification(null);
-          }}
-          onAction={() => {
-            if (activePaymentNotification?.actionUrl) {
-              window.location.href = activePaymentNotification.actionUrl;
-            }
-            if (activePaymentNotification) markRead(activePaymentNotification._id);
-            setActivePaymentNotification(null);
-          }}
-        />
 
         {confirmModal.isOpen && (
           <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fadeIn">
@@ -1155,15 +1042,7 @@ function MemberPortalPage() {
             <BirthdaySurprise
               displayName={formData.displayName}
               mode={birthdayMode}
-              onClose={() => { setShowBirthdaySurprise(false); setShowBirthdayWheel(true); }}
-            />
-          </React.Suspense>
-        )}
-        {showBirthdayWheel && !startupBusy && !isGuestMode && memberSession?.email && (
-          <React.Suspense fallback={null}>
-            <BirthdayWheel
-              onClose={() => setShowBirthdayWheel(false)}
-              onAwarded={() => fetchJoyBalance(memberSession.email)}
+              onClose={() => setShowBirthdaySurprise(false)}
             />
           </React.Suspense>
         )}
@@ -1175,12 +1054,8 @@ function MemberPortalPage() {
               onSkip={handleSkipOnboarding}
               onDone={(result) => {
                 setShowOnboarding(false);
-                const nextDenom = result?.profile?.joyDenom || result?.joyDenom;
-                if (nextDenom) setJoyDenom(nextDenom, memberSession?.email);
 
-                if (result?.referralCode) setBio(prev => prev ? { ...prev, referralCode: result.referralCode, onboardingCompleted: true } : prev);
                 if (result?.profile) setBio(prev => prev ? { ...prev, ...result.profile } : prev);
-                fetchJoyBalance(memberSession.email);
               }}
             />
           </React.Suspense>
@@ -1215,7 +1090,6 @@ function MemberPortalPage() {
       />
     )}
 
-    {particleModal}
 
     {/* Khảo sát định kỳ. Đứng sau hai hộp thoại bắt buộc ở trên và chỉ hiện khi
         chúng đã xong: xác minh danh tính và cảnh báo vị trí là việc phải làm,

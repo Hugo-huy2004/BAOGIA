@@ -144,7 +144,7 @@
   /* Trang kể chuyện bằng cuộn (Giới thiệu, Dịch vụ) cuộn bằng CỬA SỔ như
      portfolio: GSAP ghim bằng position:fixed mượt hơn hẳn so với dịch transform
      trong khung #root (bị giật vì cuộn chạy trên luồng khác). Bật bằng
-     <DocScroll/> (components/public/landing/Story.jsx). */
+     <DocScroll/> (components/DocScroll.jsx). */
   html.doc-scroll, html.doc-scroll body { height: auto; overflow-y: visible; overflow-x: clip; }
   html.doc-scroll #root { height: auto; overflow: visible; }
 
@@ -1037,21 +1037,6 @@ html.standalone-pwa .animate-scan,
 html.standalone-pwa .animate-pulse-slow,
 html.standalone-pwa .animate-bounce-gentle {
   animation: none !important;
-}
-
-/* Login entrance: opacity + transform only. Both run on the compositor, so
-   nothing here forces the main thread to redo work. The version this
-   replaced animated `filter: blur(20px)`, which rasters a fresh blur on
-   every frame of the transition. */
-@keyframes pwa-login-rise {
-  from { opacity: 0; transform: translate3d(0, 12px, 0); }
-  to   { opacity: 1; transform: none; }
-}
-.pwa-login-rise {
-  animation: pwa-login-rise 0.34s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-@media (prefers-reduced-motion: reduce) {
-  .pwa-login-rise { animation: none; }
 }
 
 /* =========================================================

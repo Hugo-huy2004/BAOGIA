@@ -1,8 +1,8 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { memberDisplayName } from "../../lib/memberDisplayName";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { Camera, Check, HugeIcon, Wallet } from "../ui/HugeIcon";
+import { Camera, Check, HugeIcon } from "../ui/HugeIcon";
 import { sensory } from "../../lib/sensory";
 import ToggleSwitch from "../common/ToggleSwitch";
 import { pushService } from "../../services/pushService";
@@ -10,10 +10,6 @@ import { hapticSelect } from "../../utils/haptics";
 import { getAuraTheme, resolveActivePortalTheme } from "../../data/auraThemes";
 import { SELECTABLE_LANGUAGES, languageCode, languageLabel } from "../../i18n/languages";
 import { changeAppLanguage } from "../../i18n/config";
-import { useJoyStore } from "../../stores/joyStore";
-import { useJoy } from "../../lib/joyDisplay";
-import { fetchJoyPerks, fetchChallengeStatus } from "../../services/api/modules/joyApi";
-import { isVoucherActive } from "./joy/voucherStatus";
 import EcoToggle from "../../Save_E/EcoToggle";
 
 const BiometricLoginCard = React.lazy(() => import("./BiometricLoginCard"));
@@ -46,7 +42,6 @@ const LEGACY_DOC_MAPPING = {
   "rights-access": "terms",
   "full-text": "terms",
   "database-policy": "privacy",
-  "joy-rules": "terms",
   "privileges": "terms",
 };
 
@@ -127,14 +122,6 @@ export default function MemberSettingsTab({
   const [pushBusy, setPushBusy] = useState(false);
   const [biometricSupported, setBiometricSupported] = useState(false);
 
-  const joy = useJoy();
-  const joyBalance = useJoyStore((state) => state.balance);
-
-  const [perks, setPerks] = useState(null);
-  const [perksLoaded, setPerksLoaded] = useState(false);
-  const [challenges, setChallenges] = useState([]);
-  const [challengesLoaded, setChallengesLoaded] = useState(false);
-
   const currentLang = languageCode(i18n.resolvedLanguage || i18n.language);
   const email = memberSession?.email || bio?.email || "—";
   const displayName =
@@ -150,27 +137,6 @@ export default function MemberSettingsTab({
     setBiometricSupported(typeof window !== "undefined" && typeof window.PublicKeyCredential === "function");
   }, []);
 
-  // Chỉ tải lại khi đổi tài khoản. Phụ thuộc cả object `bio` thì mỗi lần hồ sơ
-  // được làm mới (bản cache → bản máy chủ, cập nhật realtime) lại gọi thêm hai
-  // API này. `bio` chỉ cần cho đường dự phòng của backend cũ, đọc qua ref.
-  const bioRef = useRef(bio);
-  bioRef.current = bio;
-  useEffect(() => {
-    if (!email || email === "—") return;
-    fetchJoyPerks(bioRef.current)
-      .then((data) => {
-        setPerks(data);
-        setPerksLoaded(true);
-      })
-      .catch(() => {});
-    fetchChallengeStatus(email)
-      .then((data) => {
-        setChallenges(data);
-        setChallengesLoaded(true);
-      })
-      .catch(() => {});
-  }, [email]);
-
   useEffect(() => {
     if (!accountSubTab || accountSubTab === "setting") return;
     const resolvedDocId = LEGACY_DOC_MAPPING[accountSubTab] || accountSubTab;
@@ -183,12 +149,6 @@ export default function MemberSettingsTab({
     window.dispatchEvent(new CustomEvent("hugo:fullsheet", { detail: { open: Boolean(activeSheet) } }));
     return () => window.dispatchEvent(new CustomEvent("hugo:fullsheet", { detail: { open: false } }));
   }, [activeSheet]);
-
-  const activeVoucherCount = perksLoaded
-    ? (perks?.vouchers || []).filter((v) => isVoucherActive(v)).length
-    : (Array.isArray(bio?.serviceVouchers) ? bio.serviceVouchers.filter((v) => isVoucherActive(v)).length : 0);
-
-  const completedMissionsCount = challenges.filter((c) => c.completed).length;
 
   const openSheet = (id) => {
     hapticSelect();
@@ -299,35 +259,6 @@ export default function MemberSettingsTab({
             </button>
           </div>
 
-          {/* Khối Ví JOY — Dải kính siêu gọn (Sleek Apple Wallet Capsule) */}
-          <div className="w-full md:w-auto md:shrink-0">
-            <button
-              type="button"
-              onClick={() => openUtility("joy_wallet")}
-              className="group flex w-full items-center justify-between gap-3 rounded-2xl border border-white/70 bg-white/45 px-3 py-2 text-left shadow-2xs backdrop-blur-xl transition-all hover:bg-white/70 active:scale-[0.99] dark:border-white/10 dark:bg-white/[0.05] dark:hover:bg-white/[0.09] md:min-w-[270px] sm:px-3.5 sm:py-2.5"
-            >
-              <div className="flex min-w-0 items-center gap-2.5">
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-blue-600 text-white shadow-xs shadow-blue-500/20">
-                  <Wallet className="size-4" strokeWidth={2} />
-                </span>
-                <div className="min-w-0">
-                  <div className="flex items-center gap-1.5">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">Ví JOY</span>
-                    <span className="text-[14px] sm:text-[15px] font-black tabular-nums tracking-tight text-foreground">
-                      {joy.number(joyBalance || 0)} {joy.code}
-                    </span>
-                  </div>
-                  <div className="truncate text-[11px] sm:text-[11.5px] text-muted-foreground">
-                    {activeVoucherCount} {"voucher"} · {challengesLoaded ? `${completedMissionsCount}/${challenges.length} ${"nhiệm vụ"}` : "đang đồng bộ"}
-                  </div>
-                </div>
-              </div>
-
-              <div className="flex shrink-0 items-center gap-1 text-[11.5px] font-semibold text-muted-foreground/80">
-                <HugeIcon name="chevron_right" size={16} className="text-muted-foreground/60 transition-transform group-hover:translate-x-0.5" />
-              </div>
-            </button>
-          </div>
         </div>
       </header>
 
@@ -337,18 +268,12 @@ export default function MemberSettingsTab({
           <Section title={"Hồ sơ"}>
             <Row icon="person" title={"Thông tin cá nhân"} subtitle={"Tên, liên hệ, học vấn"} onClick={() => openSheet("personal")} />
             <Row icon="link" title={"Trang Hugo Bio"} subtitle={publicLink ? "Xem và tuỳ biến trang của bạn" : "Tạo trang Bio cá nhân"} onClick={() => openUtility("bio")} />
-            <Row icon="activity" title={"Nhật ký hoạt động"} subtitle={"Bảo mật, quà tặng, lịch sử"} onClick={() => navigate("/member/activity")} />
-          </Section>
-
-          <Section title={"Phần thưởng"}>
-            <Row icon="clipboard_list" title={"Nhiệm vụ JOY"} value={challengesLoaded ? `${completedMissionsCount}/${challenges.length}` : undefined} onClick={() => openUtility("joy_wallet")} />
-            <Row icon="gift" title={"Voucher của tôi"} value={String(activeVoucherCount)} onClick={() => openUtility("joy_wallet")} />
-            <Row icon="award" title={"Đặc quyền thành viên"} subtitle={"Thành viên chính thức"} onClick={() => openUtility("joy_wallet")} />
+            <Row icon="activity" title={"Nhật ký hoạt động"} subtitle={"Bảo mật và lịch sử"} onClick={() => navigate("/member/activity")} />
           </Section>
 
           <Section title={"Khác"}>
-            <Row icon="settings" title={"Cài đặt"} subtitle={"Giao diện, ngôn ngữ, thông báo, bảo mật"} onClick={() => navigate("/member/account/setting")} />
-            <Row icon="file_check" title={"Điều khoản & chính sách"} onClick={() => navigate("/member/account/terms-manifest")} />
+            <Row icon="settings" title={"Cài đặt"} subtitle={"Giao diện, ngôn ngữ, thông báo, bảo mật"} onClick={() => navigate("/member/settings")} />
+            <Row icon="file_check" title={"Điều khoản & chính sách"} onClick={() => navigate("/member/account/terms")} />
           </Section>
 
           <Section>
@@ -386,12 +311,12 @@ export default function MemberSettingsTab({
           <div className="min-w-0 md:row-span-2"><EcoToggle /></div>
 
           <Section title={"Bảo mật"}>
-            <Row icon="shield_check" title={"Sinh trắc học & PIN"} value={biometricSupported ? "Đã bật" : "Chưa bật"} onClick={() => openSheet("security")} />
+            <Row icon="shield_check" title={"Khoá sinh trắc học"} value={biometricSupported ? "Đã bật" : "Chưa bật"} onClick={() => openSheet("security")} />
             <Row icon="lock" title={"Quyền truy cập thiết bị"} subtitle={"Camera, micro, thông báo"} onClick={() => { hapticSelect(); window.dispatchEvent(new Event("hugo:show-permission-primer")); }} />
           </Section>
 
           <Section title={"Thông báo"}>
-            <Row icon="bell" title={"Thông báo ứng dụng"} subtitle={"Bảo mật và biến động số dư"} trailing={<ToggleSwitch checked={pushEnabled} onChange={handleTogglePush} disabled={pushBusy} label={"Thông báo ứng dụng"} />} />
+            <Row icon="bell" title={"Thông báo ứng dụng"} subtitle={"Bảo mật và tin về tài khoản"} trailing={<ToggleSwitch checked={pushEnabled} onChange={handleTogglePush} disabled={pushBusy} label={"Thông báo ứng dụng"} />} />
           </Section>
 
           <Section title={"Văn bản & quy ước"}>

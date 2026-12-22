@@ -13,7 +13,7 @@ const EMPTY_SNAPSHOT = {
 
 
 /**
- * Thông báo ứng dụng là BẮT BUỘC (chở tin bảo mật + biến động JOY): thiếu là tấm
+ * Thông báo ứng dụng là BẮT BUỘC (chở tin bảo mật): thiếu là tấm
  * này hiện mỗi lần mở portal, không có nút đóng. Bật lần đầu → server gửi push +
  * thư chào mừng (welcomeService). Email ưu đãi đã bỏ hẳn (30/10/2026) nên không
  * còn mời nhận email. Vị trí vẫn hỏi một lần như cũ.

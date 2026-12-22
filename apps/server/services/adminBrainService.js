@@ -3,7 +3,6 @@ import { aiBridge } from './aiDistributedBridge.js';
 import SecurityEvent from '../models/SecurityEvent.js';
 import SecurityBlock from '../models/SecurityBlock.js';
 import SupportTicket from '../models/SupportTicket.js';
-import JoyLedger from '../models/JoyLedger.js';
 import Bio from '../models/Bio.js';
 import { escapeHtml, sendAdminLetter } from './emailService.js';
 
@@ -12,9 +11,9 @@ import { escapeHtml, sendAdminLetter } from './emailService.js';
  */
 
 const SYSTEM_PROMPT = `
-Bạn là "BỘ NÃO MÁY TÍNH ADMIN" (Executive Autonomous Admin Brain) - Trợ lý quản trị tối cao của hệ thống Hugo Studio / Price Doc / JOY Ecosystem.
+Bạn là "BỘ NÃO MÁY TÍNH ADMIN" (Executive Autonomous Admin Brain) - Trợ lý quản trị tối cao của hệ thống Hugo Studio.
 Nhiệm vụ của bạn:
-1. Phân tích dữ liệu hệ thống, cảnh báo an ninh, biến động điểm JOY và các hành vi bất thường.
+1. Phân tích dữ liệu hệ thống, cảnh báo an ninh và các hành vi bất thường.
 2. Tự động soạn phản hồi chuẩn xác, lịch sự, đúng trọng tâm cho các yêu cầu/ticket hỗ trợ của người dùng.
 3. Soạn email chuyên nghiệp đại diện cho Quản trị viên/Chủ sở hữu hệ thống gửi đến người dùng.
 4. Đưa ra các quyết định điều hành có cấu trúc (Executive Decision Proposals) kèm nút thực thi 1-Click.
@@ -46,21 +45,6 @@ export async function diagnoseSystemHealth() {
       createdAt: { $gte: new Date(Date.now() - 24 * 60 * 60 * 1000) }
     });
 
-    const todayJoyStats = await JoyLedger.aggregate([
-      {
-        $match: {
-          createdAt: { $gte: new Date(Date.now() - 24 * 60 * 60 * 1000) }
-        }
-      },
-      {
-        $group: {
-          _id: '$source',
-          totalAmount: { $sum: '$amount' },
-          count: { $sum: 1 }
-        }
-      }
-    ]);
-
     const contextData = {
       totalUsers,
       lockedUsers,
@@ -68,8 +52,7 @@ export async function diagnoseSystemHealth() {
       activeSecurityBlocks: activeBlocks,
       pendingSupportTickets: pendingTickets,
       recentIncidentsCount: recentIncidents.length,
-      adminAuditActions24h: auditLogs24h,
-      todayJoyStats
+      adminAuditActions24h: auditLogs24h
     };
 
     // 1. Thử lấy phân tích trí tuệ điều hành chuyên sâu từ Python AI Server (0ms nếu cached)
@@ -213,70 +196,9 @@ Không đính kèm markdown codeblock.
   }
 }
 
-/**
- * Quét tự động phát hiện rủi ro an ninh & biến động JOY bất thường (AI Auto-Moderator)
- */
-export async function runAutoModerationScan() {
-  try {
-    const bios = await Bio.find({}).lean();
-    const riskItems = [];
-    const oneDayAgo = new Date(Date.now() - 24 * 60 * 60 * 1000);
-
-    for (const bio of bios) {
-      const joyLedger24h = await JoyLedger.find({
-        email: bio.email,
-        createdAt: { $gte: oneDayAgo }
-      }).lean();
-
-      const total24hJoyGain = joyLedger24h
-        .filter(t => t.amount > 0)
-        .reduce((sum, t) => sum + t.amount, 0);
-
-      // Rule 1: Anomaly JOY spike (> 50,000 JOY in 24h)
-      if (total24hJoyGain >= 50000) {
-        riskItems.push({
-          userId: bio._id,
-          email: bio.email,
-          displayName: bio.displayName,
-          riskLevel: 'CRITICAL',
-          riskType: 'JOY_SPIKE',
-          reason: `Số dư JOY tăng bất thường +${total24hJoyGain.toLocaleString()} JOY trong 24h qua.`,
-          joyBalance: bio.joyBalance || 0,
-          isFrozen: bio.isJoyWalletFrozen || false,
-          countryCode: bio.preferredLanguage || bio.countryCode || 'VI'
-        });
-      }
-      // Rule 2: Wallet currently frozen
-      else if (bio.isJoyWalletFrozen) {
-        riskItems.push({
-          userId: bio._id,
-          email: bio.email,
-          displayName: bio.displayName,
-          riskLevel: 'MEDIUM',
-          riskType: 'WALLET_FROZEN',
-          reason: `Tài khoản đang trong trạng thái đóng băng Ví JOY khẩn cấp.`,
-          joyBalance: bio.joyBalance || 0,
-          isFrozen: true,
-          countryCode: bio.preferredLanguage || bio.countryCode || 'VI'
-        });
-      }
-    }
-
-    return {
-      scannedCount: bios.length,
-      riskCount: riskItems.length,
-      riskItems
-    };
-  } catch (error) {
-    console.error('Error running AI Auto-Moderation scan:', error);
-    throw error;
-  }
-}
-
 export default {
   diagnoseSystemHealth,
   processAdminPrompt,
   autoDraftTicketReply,
-  generateAndSendUserEmail,
-  runAutoModerationScan
+  generateAndSendUserEmail
 };

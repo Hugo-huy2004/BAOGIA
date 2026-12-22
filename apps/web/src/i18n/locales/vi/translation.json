@@ -28,52 +28,21 @@
     "weatherOn": "Đang hoà cùng theme",
     "weatherOff": "Đã tắt lớp thời tiết",
     "filterLabel": "Lọc thư viện theme",
-    "badgeFree": "MIỄN PHÍ",
     "badgeStudio": "BỘ SƯU TẬP HUGO",
     "badgeAura": "CAO CẤP",
     "badgeRainbow": "CẦU VỒNG",
     "applying": "Đang áp dụng…",
     "themeUsed": "Sử dụng",
     "themeApply": "Áp dụng",
-    "themeRentCost": "{{price, joy}}",
     "presetWarning": "Vui lòng tạm dừng bộ đếm trước khi đổi mốc thời gian.",
     "toastFocusCompleted": "Chúc mừng. Quý thành viên đã hoàn thành {{minutes}} phút tập trung sâu.",
-    "toastJoyReceived": "Nhận thành công +{{amount, joy}} vào tài khoản.",
-    "toastJoyFailed": "Không thể nhận thưởng JOY.",
     "toastBreakCompleted": "Đã hết giờ nghỉ ngơi. Bắt đầu phiên làm việc mới nào.",
-    "toastRentSuccess": "Thuê thành công giao diện {{name}}.",
-    "toastRentFailed": "Giao dịch thất bại.",
     "toastSelectSuccess": "Đã áp dụng giao diện {{name}}.",
-    "toastNetworkError": "Đã xảy ra lỗi kết nối.",
     "toastSavedLocally": "Đã áp dụng giao diện trên thiết bị. Hệ thống sẽ đồng bộ khi kết nối ổn định.",
-    "remainingHoursMinutes": "Còn {{hours}}h {{minutes}}m",
-    "remainingMinutes": "Còn {{minutes}}m",
-    "receipt": {
-      "paymentSuccessful": "Thanh toán thành công",
-      "rentalSuccessful": "Theme đã được thêm vào tài khoản của Quý thành viên",
-      "title": "Biên nhận thuê theme cá nhân",
-      "date": "NGÀY",
-      "time": "GIỜ",
-      "transaction": "MÃ GIAO DỊCH",
-      "oneDay": "1 ngày",
-      "thirtyDays": "30 ngày",
-      "systemTheme": "Màu sắc và vật liệu trên toàn Member Portal",
-      "originalPattern": "Hoạ tiết chuyển động riêng của theme",
-      "duration": "Thời hạn: {{duration}}",
-      "creativeFee": "Phí sáng tạo (9%)",
-      "creativeFeeDescription": "Duy trì nền tảng và phát triển tính năng",
-      "total": "TỔNG CỘNG",
-      "paid": "ĐÃ THANH TOÁN",
-      "processing": "Đang xử lý giao dịch…",
-      "cancel": "Hủy",
-      "pay": "Thanh toán"
-    }
+    "minutes": "{{count}} phút"
   },
   "navbar": {
-    "services": "Dịch vụ",
     "faq": "Hỏi đáp",
-    "account": "Tài khoản",
-    "hello": "Xin Chào",
     "mainMenu": "Menu Chính",
     "login": "Đăng Nhập",
     "chooseLanguage": "Chọn ngôn ngữ",
@@ -81,19 +50,19 @@
     "closeMenu": "Đóng menu"
   },
   "footer": {
-    "tagline": "Một góc số dành cho người học, cá nhân và những thương điếm nhỏ cần hiện diện chỉn chu trên internet.",
+    "tagline": "Một ngôi làng nhỏ: website, vài tiện ích miễn phí và một tài khoản dùng chung.",
     "introduction": "Giới Thiệu",
     "privacyPolicy": "Chính sách bảo mật",
     "supportServer": "Ủng hộ máy chủ",
     "terms": "Điều khoản sử dụng"
   },
   "donationUI": {
-    "title": "Mời Cà Phê & Bảo Trợ Hugo",
+    "title": "Ủng hộ Hugo Studio",
     "subTitle": "Global Patron & Open-Source Studio",
     "open": "Mời cà phê & ủng hộ studio",
     "hide": "Ẩn nút ủng hộ",
     "close": "Đóng bảng ủng hộ",
-    "intro": "Hugo Wishpax Studio hoạt động như một phòng nghiên cứu công nghệ độc lập. Sự đồng hành tự nguyện của Quý vị giúp studio duy trì các công cụ mã nguồn mở hữu ích cho cộng đồng.",
+    "intro": "Hugo Studio là dự án cá nhân, phi lợi nhuận. Một ly cà phê giúp trả tiền máy chủ và tên miền.",
     "quickTreats": "Chọn nhanh tặng phẩm gửi Hugo",
     "channelsTitle": "Cổng bảo trợ toàn cầu",
     "treats": {
@@ -110,204 +79,18 @@
     "githubDesc": "Bảo trợ chính thức cho lập trình viên mã nguồn mở",
     "paypalTitle": "PayPal Checkout",
     "paypalDesc": "Thanh toán an toàn quốc tế qua thẻ hoặc tài khoản PayPal",
-    "secureNotice": "Kết nối trực tiếp 256-bit SSL · Không lưu trữ thẻ · 100% bảo mật",
-    "disclaimer": "Mọi khoản tài trợ hoàn toàn tự nguyện nhằm duy trì hạ tầng kỹ thuật và lan tỏa tri thức. Không áp dụng mua bán hàng hoá thương mại điện tử tại Việt Nam."
-  },
-  "intro": {
-    "slide9": {
-      "title": "Liên Kết Kết Nối Với Hugo"
-    },
-    "discoveries": {
-      "hint": "✦ Rê chuột qua các hành tinh để khám phá từng tiện ích"
-    },
-    "transition": {
-      "title": "Từ lời nói đến hành động"
-    },
-    "cine": {
-      "heroTitle1": "Mình là Hugo.",
-      "heroTitle2": "Mình thiết kế và xây sản phẩm số.",
-      "heroDesc": "Sinh viên năm cuối Kỹ thuật Phần mềm tại Greenwich Việt Nam. Đây là portfolio các dự án mình đã xây dựng.",
-      "education": {
-        "highSchool": {
-          "label": "Trung học phổ thông"
-        },
-        "university": {
-          "label": "Đại học"
-        }
-      },
-      "work": {
-        "title": "Những dự án trực thuộc quản lý của Hugo Studio.",
-        "desc": "Hiện tại, hệ thống của mình đã được tách ra thành nhiều ứng dụng độc lập. Mỗi ứng dụng được xem như một dự án nhỏ giải quyết một bài toán riêng, và được Hugo Studio quản lý dữ liệu tập trung."
-      },
-      "meta": {
-        "title": "Hugo Wishpax — Portfolio Lập Trình Và Thiết Kế Sản Phẩm",
-        "description": "Portfolio cá nhân của Hugo Wishpax, sinh viên năm cuối Kỹ thuật Phần mềm tại Greenwich Việt Nam, gồm hành trình học tập, kỹ năng và các sản phẩm đã xây dựng.",
-        "keywords": "Hugo Wishpax, portfolio lập trình viên, sinh viên kỹ thuật phần mềm, Greenwich Việt Nam, dự án React"
-      }
-    },
-    "apple": {
-      "meta": {
-        "title": "Hugo Wishpax — Sinh viên Kỹ thuật Phần mềm & Người dựng sản phẩm",
-        "description": "Chào, mình là Hugo. Sinh viên năm cuối Kỹ thuật Phần mềm tại Greenwich Việt Nam, tự tay dựng và vận hành một hệ thống 22 ứng dụng đang chạy thật."
-      },
-      "highlights": {
-        "title": "Các điểm nổi bật."
-      },
-      "craft": {
-        "title": "Chạy được trước. Đẹp sau."
-      },
-      "skills": {
-        "title": "Đủ sâu để tự sửa khi hỏng.",
-        "frontend": {
-          "title": "Giao diện."
-        },
-        "backend": {
-          "title": "Máy chủ."
-        },
-        "data": {
-          "title": "Dữ liệu."
-        },
-        "ship": {
-          "title": "Đưa lên mạng."
-        }
-      },
-      "education": {
-        "title": "Học ở trường. Làm ở nhà.",
-        "highSchool": {
-          "label": "Trung học phổ thông"
-        },
-        "university": {
-          "label": "Đại học"
-        }
-      },
-      "offhours": {
-        "title": "Mình cũng biết rời bàn phím."
-      },
-      "wall": {
-        "title": "Vuốt xem thứ mình đã dựng.",
-        "portal": {
-          "title": "Hugo Portal.",
-          "role": "Mình dựng khung app dùng chung, điều hướng và lớp dữ liệu chạy được khi mất mạng."
-        },
-        "bio": {
-          "title": "Hugo Bio .edu.",
-          "role": "Mình làm trình soạn thảo, bố cục responsive và luồng xác thực email .edu."
-        },
-        "joy": {
-          "title": "JOY.",
-          "role": "Mình xây sổ số dư, lịch sử giao dịch và mã QR được máy chủ ký để chặn dữ liệu giả."
-        },
-        "arcade": {
-          "title": "Hugo Arcade.",
-          "role": "Mình làm vòng lặp game theo thời gian thật, điều khiển cảm ứng và máy đánh cờ."
-        }
-      },
-      "values": {
-        "title": "Cách tiếp cận của mình."
-      },
-      "commitments": {
-        "title": "Bạn giao mục tiêu. Mình giữ ba điều.",
-        "p1": {
-          "title": "Hiểu trước khi làm."
-        },
-        "p2": {
-          "title": "Đẹp phải dùng được."
-        },
-        "p3": {
-          "title": "Bàn giao để bạn làm chủ."
-        }
-      },
-      "contact": {
-        "title": "Kể mình nghe."
-      },
-      "supporters": {
-        "title": "Những người bạn đồng hành cùng Hugo Studio"
-      },
-      "works": {
-        "minhoi": {
-          "title": "Mình Ơi Media"
-        },
-        "hwj": {
-          "title": "HWJ"
-        },
-        "more": {
-          "title": "Xem tất cả dự án"
-        }
-      }
-    },
-    "film": {
-      "label": "Hugo Studio · Cách mình làm"
-    },
-    "story": {
-      "hero": {
-        "title": "Biến câu hỏi khó thành",
-        "lede": "Mình là {{name}}, sinh viên năm cuối Công nghệ Thông tin. Mình thiết kế, lập trình và vận hành sản phẩm web — từ giao diện đầu tiên đến hệ thống đang chạy thật."
-      },
-      "work": {
-        "label": "Dự án",
-        "viewAll": "Xem tất cả dự án"
-      },
-      "services": {
-        "label": "Dịch vụ",
-        "chapter1": {
-          "title": "Một website. Mọi điều bạn muốn kể.",
-          "description": "Giới thiệu, dịch vụ, dự án và liên hệ – mỗi trang một vai, tất cả chung một nhịp."
-        },
-        "chapter2": {
-          "title": "Một trang. Đủ sức làm nên chuyện.",
-          "description": "Thông điệp, hình ảnh và nút hành động rơi đúng chỗ. Lượt xem thành khách hàng."
-        },
-        "chapter3": {
-          "title": "Từ 0 đến 100. Rồi đi xa hơn.",
-          "description": "Trang nhẹ. Cấu trúc rõ. Google đọc được, khách tìm được."
-        }
-      },
-      "profile": {
-        "summary": "Mình thích làm những sản phẩm người ta mở ra dùng mỗi ngày. Giao diện, API, cơ sở dữ liệu – ba lớp, một người làm. Và thứ gì đã lên mạng thì mình nhận luôn phần vận hành.",
-        "school1": {
-          "description": "Trưởng thành từ ngôi trường có lịch sử từ năm 1879, tiền thân là Collège de Mytho. Truyền thống hiếu học hơn một thế kỷ tại Mỹ Tho là nền tảng để mình rèn tính kỷ luật, tư duy giải quyết vấn đề và tinh thần hợp tác."
-        },
-        "school2": {
-          "description": "Công nghệ Thông tin · University of Greenwich (UK) - Hồ Chí Minh Campus · dự kiến tốt nghiệp 08/2027."
-        },
-        "techNote": "Cái nào ở đây cũng đã chạy trong một dự án thật.",
-        "promise1": {
-          "title": "Tư vấn miễn phí."
-        },
-        "promise2": {
-          "title": "Xem bản thử rồi mới quyết."
-        },
-        "promise3": {
-          "title": "Sửa lỗi trọn đời."
-        }
-      },
-      "contact": {
-        "namePlaceholder": "Nguyễn Văn A"
-      }
-    }
-  },
-  "servicesPage": {
-    "meta": {
-      "title": "Dịch Vụ Thiết Kế Website Và Landing Page | Hugo Studio",
-      "description": "Ba cách làm website của Hugo Studio: Hugo One một trang, Hugo Story nhiều trang, Hugo Flow+ có đặt lịch và trang quản trị. Viết mã tay, mã nguồn giao cho bạn.",
-      "keywords": "thiết kế website, thiết kế landing page, website doanh nghiệp nhỏ, website quán cà phê, website đặt lịch, Hugo Studio, Hugo Wishpax"
-    }
+    "secureNotice": "Thanh toán diễn ra trên trang của từng dịch vụ. Hugo Studio không nhận thông tin thẻ.",
+    "disclaimer": "Ủng hộ là tự nguyện, không đổi lấy hàng hoá, dịch vụ hay quyền lợi."
   },
   "faqPage": {
-    "header": {
-      "badge": "Hỏi đáp",
-      "title1": "Giải đáp",
-      "title2": "những thắc mắc",
-      "desc": "Câu trả lời ngắn cho những điều hay được hỏi. Chưa thấy điều cần tìm, Quý khách cứ nhắn mình."
-    },
     "faqs": [
       {
         "question": "Hugo Studio là gì?",
-        "answer": "Hugo Studio là dự án cá nhân, phi lợi nhuận của Hugo Wishpax tại Sài Gòn. Ở đây có dịch vụ thiết kế website viết mã tay và ba tiện ích mở miễn phí: Education, QR Hugo và Kairo."
+        "answer": "Hugo Studio là dự án cá nhân, phi lợi nhuận của Hugo Wishpax tại Sài Gòn: một nơi làm website và mở ba tiện ích miễn phí là Education, QR Hugo và Kairo."
       },
       {
         "question": "Hugo Studio làm những loại website nào?",
-        "answer": "Có ba cách làm. Hugo One là một trang cho một mục tiêu. Hugo Story là website bốn trang cho cá nhân, quán và doanh nghiệp nhỏ. Hugo Flow+ thêm đặt lịch hoặc nhận đơn cùng trang quản trị riêng."
+        "answer": "Có ba kiểu. Hugo One là một trang. Hugo Story có bốn trang. Hugo Flow+ có thêm một chức năng, như lịch hẹn, và trang quản lý riêng."
       },
       {
         "question": "Education, QR Hugo và Kairo dùng để làm gì?",
@@ -325,255 +108,32 @@
         "question": "Khi nào mình nhận được trả lời?",
         "answer": "Quý khách nhắn lúc nào cũng được. Mình làm việc trực tiếp, thường trả lời trong 1 – 2 ngày làm việc. Dịp nghỉ lễ dài, mình báo trên trang chủ."
       }
-    ],
-    "contact": {
-      "title": "Vẫn còn thắc mắc?",
-      "desc": "Nhắn trực tiếp cho mình, mình trả lời khi có thể.",
-      "chatBtn": "Nhắn Zalo"
-    },
-    "meta": {
-      "title": "Câu Hỏi Thường Gặp Về Hugo Studio",
-      "description": "Hugo Studio là gì, ai làm, có những dịch vụ và tiện ích miễn phí nào, dùng chung một tài khoản ra sao. Trả lời ngắn, rõ, có chỗ nhắn tin khi cần.",
-      "keywords": "Hugo Studio là gì, Hugo Wishpax, dịch vụ thiết kế website, Education, QR Hugo, Kairo"
-    }
-  },
-  "bookingPage": {
-    "meta": {
-      "title": "Trao Đổi Dự Án Website | Hugo Studio",
-      "description": "Chia sẻ nhu cầu bằng biểu mẫu gợi ý ngắn gọn. Hugo sẽ phản hồi để cùng xác định phạm vi, thời gian và chi phí phù hợp trước khi bắt đầu."
-    },
-    "toast": {
-      "captcha": "Vui lòng hoàn tất bước xác minh chống spam.",
-      "success": "Đã gửi yêu cầu. Mình sẽ phản hồi trong vòng 24 giờ làm việc.",
-      "error": "Chưa thể gửi yêu cầu. Vui lòng kiểm tra kết nối và thử lại.",
-      "chooseProject": "Quý khách hãy chọn một loại nhu cầu trước.",
-      "chooseAge": "Quý khách hãy chọn nhóm tuổi của mình trước.",
-      "underAge": "Hugo Studio chỉ nhận yêu cầu từ người đủ 14 tuổi trở lên."
-    },
-    "header": {
-      "title": "Kể mình nghe Quý khách đang cần gì."
-    },
-    "expectations": {
-      "brief": {
-        "title": "Không cần viết brief dài"
-      },
-      "scope": {
-        "title": "Chốt phạm vi trước khi báo giá"
-      },
-      "reply": {
-        "title": "Phản hồi trong 24 giờ làm việc"
-      }
-    },
-    "progress": {
-      "label": "Bước {{step}} / {{total}}",
-      "complete": "Hoàn tất"
-    },
-    "steps": {
-      "age": {
-        "title": "Quý khách bao nhiêu tuổi?",
-        "hint": "Hugo Studio chỉ nhận yêu cầu từ người đủ 14 tuổi trở lên."
-      },
-      "project": {
-        "title": "Quý khách đang cần hỗ trợ gì?",
-        "hint": "Chọn một nhu cầu gần nhất, Quý khách vẫn đổi được sau."
-      },
-      "warranty": {
-        "title": "Chính sách bảo hành",
-        "hint": "Xác định mức độ hỗ trợ sau khi dự án hoàn thành."
-      },
-      "budget": {
-        "title": "Quý khách dự tính đầu tư bao nhiêu?",
-        "hint": "Con số này không ràng buộc gì. Nó chỉ giúp mình xếp thứ tự – làm thứ đáng làm trước, phần còn lại để sau."
-      },
-      "timeline": {
-        "title": "Quý khách cần xong khi nào?",
-        "hint": "Biết mốc thời gian giúp mình sắp lịch thật hơn."
-      },
-      "details": {
-        "title": "Mục tiêu của dự án",
-        "hint": "Vài câu là đủ; không cần viết brief hoàn chỉnh."
-      },
-      "contact": {
-        "title": "Mình liên hệ lại bằng cách nào?",
-        "hint": "Chỉ dùng để phản hồi yêu cầu, không công khai."
-      },
-      "review": {
-        "title": "Kiểm tra và gửi yêu cầu",
-        "hint": "Xem lại một lượt trước khi gửi cho Hugo."
-      }
-    },
-    "projectTypes": {
-      "newWebsite": {
-        "title": "Làm website mới",
-        "desc": "Cho cá nhân, thương hiệu, quán hoặc thương điếm."
-      },
-      "portfolio": {
-        "title": "Portfolio / Bio",
-        "desc": "Giới thiệu bản thân, dự án, CV hoặc hồ sơ nghề nghiệp."
-      },
-      "improve": {
-        "title": "Nâng cấp website hiện có",
-        "desc": "Sửa giao diện, mobile, tốc độ hoặc tính năng."
-      },
-      "student": {
-        "title": "Dự án dành cho HSSV",
-        "desc": "Portfolio, coursework hoặc hỗ trợ gỡ lỗi có hướng dẫn."
-      },
-      "unsure": {
-        "title": "Mình chưa rõ loại nào",
-        "desc": "Chỉ cần kể mục tiêu; Hugo sẽ giúp Quý khách xác định hướng phù hợp."
-      }
-    },
-    "warranties": {
-      "noSupport": {
-        "title": "Bàn giao tự quản (Không BH)"
-      },
-      "standard": {
-        "title": "Cơ bản (3 Tháng)"
-      },
-      "extended": {
-        "title": "Mở rộng (1 Năm)"
-      },
-      "comprehensive": {
-        "title": "Trọn gói (Vận hành)"
-      }
-    },
-    "sections": {
-      "warranty": "Chính sách Hỗ trợ / Bảo hành"
-    },
-    "form": {
-      "nameLabel": "Tên Quý khách",
-      "namePlaceholder": "Ví dụ: Minh Anh",
-      "emailLabel": "Email nhận phản hồi",
-      "phoneLabel": "Số điện thoại / Zalo",
-      "phonePlaceholder": "Ví dụ: 09xx xxx xxx",
-      "messagePlaceholder": "Ví dụ: Mình đang bán đồ thủ công và cần một website để khách xem sản phẩm...",
-      "disclaimer": "Thông tin này chỉ được dùng để phản hồi yêu cầu và trao đổi dự án. Số điện thoại của Quý khách không được hiển thị công khai."
-    },
-    "actions": {
-      "continue": "Tiếp tục",
-      "back": "Quay lại",
-      "submit": "Gửi yêu cầu trao đổi",
-      "sending": "Đang gửi..."
-    },
-    "summary": {
-      "title": "Tóm tắt yêu cầu",
-      "project": "Nhu cầu",
-      "warranty": "Bảo hành",
-      "notes": "Ghi chú",
-      "age": "Nhóm tuổi"
-    },
-    "success": {
-      "title": "Mình đã nhận được yêu cầu.",
-      "desc": "Hugo sẽ đọc nội dung và phản hồi qua email hoặc Zalo trong vòng 24 giờ làm việc. Quý khách chưa cần chuẩn bị thêm tài liệu ở bước này.",
-      "another": "Gửi một yêu cầu khác"
-    },
-    "prefill": {
-      "general": "Mình là HSSV và muốn tìm hiểu dịch vụ phù hợp với dự án học tập của mình.",
-      "bug": "Mình là HSSV và cần hỗ trợ tìm, giải thích và sửa lỗi trong coursework.",
-      "bento": "Mình muốn trao đổi về một Bento CV / Portfolio dành cho HSSV.",
-      "courseworkHtml": "Mình muốn trao đổi về Web App Coursework dùng HTML, CSS và JavaScript.",
-      "courseworkPhp": "Mình muốn trao đổi về Web App Coursework dùng PHP và MySQL.",
-      "courseworkReact": "Mình muốn trao đổi về Web App Coursework dùng React và Node.js."
-    },
-    "age": {
-      "hint": "Thông tin này quyết định cách Hugo Studio xử lý và bảo vệ dữ liệu của Quý khách. Không cần giấy tờ, chỉ cần chọn đúng.",
-      "teenContactNote": "Vì Quý khách dưới 18 tuổi, Hugo Studio chỉ dùng những thông tin này để phản hồi và không chia sẻ với bất kỳ người dùng nào khác. Nên dùng số liên hệ mà cha mẹ hoặc người giám hộ biết."
-    },
-    "ageBands": {
-      "adult": {
-        "title": "Từ 18 tuổi trở lên",
-        "desc": "Trao đổi và ký kết trực tiếp, không cần người giám hộ."
-      },
-      "teen": {
-        "title": "Từ 14 đến dưới 18 tuổi",
-        "desc": "Được nhận hỗ trợ nhưng có giám sát và giới hạn về dữ liệu cá nhân."
-      },
-      "under14": {
-        "title": "Dưới 14 tuổi",
-        "desc": "Chưa đủ điều kiện sử dụng dịch vụ của Hugo Studio."
-      }
-    }
-  },
-  "templatesPage": {
-    "typography": {
-      "title": "Lựa chọn font chữ"
-    },
-    "souls": {
-      "title": "Linh Hồn Vũ Trụ"
-    },
-    "archive": {
-      "title": "Kho Lưu Trữ Dự Án"
-    }
+    ]
   },
   "loginPage": {
+    "title": "Đăng nhập",
+    "lede": "Một tài khoản cho cả Hugo Studio, miễn phí.",
+    "google": "Tiếp tục với Google",
+    "finger": "Vân tay / Face ID",
+    "loading": "Đang tải nút Google",
+    "failed": "Chưa tải được nút Google.",
+    "retry": "Tải lại",
+    "back": "Về làng",
+    "agree": "Tiếp tục nghĩa là đồng ý với",
     "toast": {
-      "noGoogle": "Không thể nhận thông tin Google",
-      "useGoogleBtn": "Vui lòng nhấn nút Đăng nhập bằng Google bên dưới",
-      "adminNetworkError": "Không thể kết nối máy chủ, vui lòng kiểm tra mạng và thử lại",
-      "locationAnomaly": "Hệ thống phát hiện thiết bị đăng nhập từ vị trí cách xa thường lệ trên 50km, Quý khách vui lòng đăng nhập lại để xác thực an toàn."
-    },
-    "biometric": {
-      "btn": "Đăng nhập bằng vân tay/Face ID ({{email}})",
-      "verifying": "Đang xác thực...",
-      "notEnabled": "Thiết bị này chưa bật đăng nhập vân tay cho email này.",
-      "failed": "Không thể đăng nhập bằng vân tay/Face ID. Hãy dùng Google.",
-      "or": "hoặc"
-    },
-    "header": {
-      "titleMember": "Kích Hoạt Student Bio",
-      "descMember": "Tạo trang Bio Link theo dấu ấn cá nhân hoàn toàn miễn phí"
-    },
-    "customerForm": {
-      "title": "Truy cập Quản trị dự án"
-    },
-    "memberForm": {
-      "title": "Xác thực Google Workspace",
-      "missingClientId": "Thiếu VITE_GOOGLE_CLIENT_ID trong file cấu hình.",
-      "gisReady": "Kích hoạt tự động 1 Bio Link / 12 tháng bằng email giáo dục.",
-      "gisLoading": "Đang tải thành phần Google...",
-      "reqTitle": "Yêu cầu Email Giáo Dục (.edu)",
-      "reqDesc": "Hệ thống tự động kiểm tra và chỉ chấp nhận tài khoản sử dụng email giáo dục của trường học."
-    }
-  },
-  "customerPortal": {
-    "profile": {
-      "title": "Thông tin cá nhân"
-    },
-    "service": {
-      "title": "Tổng quan dự án",
-      "summary": "Tổng Kết Dự Án"
-    },
-    "contract": {
-      "zip": "Mã nguồn bàn giao"
-    }
-  },
-  "adminProjects": {
-    "page": {
-      "title": "Quản Lý Dự Án"
-    }
-  },
-  "adminProjectDetail": {
-    "modal": {
-      "title": "Cập Nhật Trạng Thái"
+      "noGoogle": "Đăng nhập Google chưa thành công. Vui lòng thử lại.",
+      "network": "Chưa kết nối được máy chủ. Vui lòng kiểm tra mạng rồi thử lại.",
+      "oldApp": "Bản ứng dụng này đã cũ. Vui lòng cài bản mới.",
+      "fingerOff": "Máy này chưa bật vân tay cho tài khoản đó.",
+      "fingerFailed": "Chưa dùng được vân tay hoặc Face ID. Vui lòng dùng Google.",
+      "supportLogin": "Vui lòng đăng nhập để gửi yêu cầu hỗ trợ.",
+      "locationAnomaly": "Thiết bị đăng nhập ở nơi cách xa thường lệ. Vui lòng đăng nhập lại để xác nhận."
     }
   },
   "adminTabs": {
-    "users": {
-      "title": "Tất Cả Thành Viên",
-      "role": "Vai trò:"
-    },
     "settings": {
-      "seo": "Cấu hình SEO Tổng Hệ Thống",
       "adUpload": "Tải ảnh (JPEG/PNG)"
-    },
-    "bookings": {
-      "title": "Quản Lý Lịch Hẹn",
-      "empty": "Chưa có lịch hẹn nào"
     }
-  },
-  "adminSupport": {
-    "title": "Hỗ Trợ 1:1"
   },
   "memberPortal": {
     "navigation": {
@@ -585,7 +145,6 @@
       "todayGreeting": "Chào {{name}}",
       "memberFallback": "Quý thành viên",
       "todayDescription": "Mọi điều quan trọng trong ngày, gọn trong một nơi.",
-      "joyBalance": "Số dư JOY",
       "newActivity": "Hoạt động mới",
       "quickActions": "Truy cập nhanh",
       "recentActivity": "Hoạt động gần đây",
@@ -601,19 +160,13 @@
           "title": "Ứng dụng",
           "description": "Mở công cụ của Quý thành viên"
         },
-        "wallet": {
-          "title": "Ngân Khố",
-          "description": "Số dư và giao dịch"
-        },
         "profile": {
           "title": "Hồ sơ",
           "description": "Thông tin và giao diện"
         }
-      },
-      "wallet": "Ngân Khố"
+      }
     },
     "today": {
-      "description": "Tin tức, nghiên cứu và cơ hội giúp bạn học tốt hơn và kết nối có trách nhiệm.",
       "loading": "Đang tải tin mới",
       "tryAgain": "Thử lại",
       "backToFeed": "Bản tin",
@@ -628,17 +181,16 @@
       "markAllRead": "Đọc hết",
       "markingAllRead": "Đang cập nhật",
       "markAllReadError": "Chưa thể đánh dấu đã đọc. Vui lòng thử lại.",
-      "balance": "Số dư {{value, joy}}",
       "dismiss": "Xoá thông báo: {{title}}",
       "emptyTitle": "Chưa có hoạt động nào",
-      "emptyDescription": "Giao dịch JOY, đơn mua, cập nhật tài khoản và thông báo quan trọng sẽ xuất hiện tại đây.",
-      "openWallet": "Mở ngân khố JOY",
+      "emptyDescription": "Cập nhật tài khoản, bảo mật và các thông báo quan trọng sẽ xuất hiện tại đây.",
       "days": {
         "today": "Hôm nay",
         "yesterday": "Hôm qua",
         "thisWeek": "Trong tuần",
         "earlier": "Cũ hơn"
-      }
+      },
+      "openAccount": "Mở tài khoản"
     },
     "bioPreview": {
       "title": "Trang Bio",
@@ -695,14 +247,6 @@
       "systemLanguage": "Ngôn ngữ hệ thống"
     },
     "settings": {
-      "title": "Cài đặt",
-      "account": {
-        "summary": "Thông tin tài khoản, thanh toán và cài đặt",
-        "bioTitle": "Hồ sơ Hugo Bio",
-        "bioDescription": "Tùy chỉnh giao diện, danh thiếp và liên kết xã hội",
-        "publicBio": "Trang Bio công khai",
-        "publicBioDescription": "Mở trang Bio công khai"
-      },
       "pushEnabledToast": "Đã bật thông báo đẩy.",
       "pushDisabledToast": "Đã tắt thông báo đẩy.",
       "pushErrorToast": "Không thể thay đổi trạng thái thông báo lúc này.",
@@ -738,59 +282,6 @@
     "accountHub": {
       "done": "Xong",
       "opening": "Đang mở…",
-      "perksLoadError": "Không tải được ưu đãi.",
-      "title": "Tài khoản",
-      "missionCopy": {
-        "claimedJoy": "Đã nhận {{amount, joy}}.",
-        "claimedAll": "Đã nhận {{total, joy}} từ {{count}} nhiệm vụ.",
-        "claiming": "Đang nhận…",
-        "claimAll": "Nhận tất cả · {{amount, joy}}",
-        "heading": "Nhiệm vụ hôm nay ({{completed}}/{{total}})",
-        "loading": "Đang tải nhiệm vụ…",
-        "empty": "Chưa có nhiệm vụ mới hôm nay.",
-        "rewardClaimed": "Đã nhận thưởng",
-        "rewardReady": "Thưởng +{{amount, joy}}",
-        "claim": "Nhận",
-        "goTo": "Mở {{app}}",
-        "goOverview": "Điểm danh ở tab Tổng quan"
-      },
-      "redeemCopy": {
-        "giftError": "Mã không dùng được.",
-        "giftSuccess": "Đã cộng {{amount, joy}} vào ngân khố."
-      },
-      "historyCopy": {
-        "loadError": "Không tải được lịch sử.",
-        "today": "Hôm nay",
-        "yesterday": "Hôm qua",
-        "last30Days": "30 ngày qua",
-        "received": "Nhận",
-        "spent": "Đã dùng",
-        "net": "Chênh lệch",
-        "topSources": "Nguồn JOY lớn nhất",
-        "loading": "Đang tải lịch sử…",
-        "empty": "Chưa có giao dịch nào.",
-        "noMatch": "Không có giao dịch phù hợp với bộ lọc.",
-        "balanceAfter": "còn {{balance}}",
-        "filters": {
-          "all": "Tất cả",
-          "in": "Nhận",
-          "out": "Dùng"
-        },
-        "groups": {
-          "activity": "Hoạt động có ích",
-          "investment": "Đầu tư ảo",
-          "checkin": "Điểm danh",
-          "friends": "Bạn bè",
-          "entertainment": "Giải trí",
-          "learning": "Học tập",
-          "shopping": "Mua sắm",
-          "promotions": "Khuyến mãi",
-          "other": "Khác"
-        }
-      },
-      "notificationCopy": {
-        "title": "Thông báo"
-      },
       "radioCopy": {
         "open": "Mở radio — đang phát {{station}}",
         "connecting": "Đang kết nối…",
@@ -799,41 +290,10 @@
         "pause": "Tạm dừng",
         "play": "Phát",
         "stop": "Dừng phát"
-      },
-      "perksCopy": {
-        "noExpiry": "Không hết hạn",
-        "codeCopied": "Đã sao chép mã.",
-        "discount": "Giảm {{percent}}%",
-        "perk": "Ưu đãi",
-        "usedOn": "Đã dùng ngày {{date}}",
-        "expiresOn": "Hạn dùng: {{date}}",
-        "loading": "Đang tải ưu đãi…",
-        "retry": "Thử lại",
-        "luckySpin": "Vòng quay may mắn",
-        "spunThisYear": "Đã quay trong năm nay · nhận {{amount, joy}}",
-        "opensInBirthMonth": "Mở vào {{month}} — tháng sinh nhật của Quý thành viên.",
-        "addBirthday": "Hoàn tất ngày sinh để mở lượt quay sinh nhật.",
-        "spinNow": "Quay ngay",
-        "pastVouchers": "Đã dùng và hết hạn ({{count}})"
-      },
-      "documents": {
-        "rightsTitle": "Quyền và truy cập",
-        "privilegesTitle": "Đặc quyền thành viên",
-        "conditionsTitle": "Quyền và nghĩa vụ thành viên"
       }
     },
-    "package": {
-      "title": "Gói Dịch Vụ Của Quý thành viên",
-      "features": "QUYỀN LỢI & TÍNH NĂNG",
-      "noDetails": "Gói này không đi kèm danh sách quyền lợi chi tiết."
-    },
-    "design": {
-      "title": "PHONG CÁCH GIAO DIỆN (STYLE TEMPLATE)"
-    },
     "links": {
-      "title": "LIÊN KẾT MẠNG XÃ HỘI",
       "empty": "Chưa có liên kết xã hội nào.",
-      "label": "Nhãn liên kết",
       "url": "Địa chỉ URL",
       "addLink": "Thêm liên kết"
     },
@@ -846,11 +306,9 @@
       "placeholderSkills": "Ví dụ: Photoshop, React, Figma..."
     },
     "physical": {
-      "title": "HÌNH THỂ & ĐỊA ĐIỂM",
       "placeholderLocation": "Ví dụ: Quận 1, TP. HCM..."
     },
     "other": {
-      "title": "THÔNG TIN KHÁC",
       "hobbies": "Sở thích",
       "placeholderHobbies": "Cách bằng dấu phẩy: Lập Trình, Vẽ Tranh...",
       "placeholderDesc": "Viết một vài dòng giới thiệu bản thân...",
@@ -869,7 +327,7 @@
       "cancel": "HỦY BỎ",
       "confirm": "XÁC NHẬN",
       "deletePartner": "Xác nhận xóa hoàn toàn thiết kế Bio đối tác hiện tại?",
-      "deletePersonal": "Xoá vĩnh viễn tài khoản cùng toàn bộ dữ liệu (Bio, JOY, lịch sử)? Không thể hoàn tác."
+      "deletePersonal": "Xoá vĩnh viễn tài khoản cùng toàn bộ dữ liệu? Không thể hoàn tác."
     },
     "guest": {
       "headline": "THIẾT KẾ BIO PHONG CÁCH BENTO",
@@ -899,55 +357,7 @@
       "deletePersonalError": "Không thể xoá tài khoản.",
       "copySuccess": "Đã sao chép liên kết công khai."
     },
-    "utilitiesPage": {
-      "title": "HỆ SINH THÁI TIỆN ÍCH SỐ",
-      "nfc": {
-        "title": "Tạo Mã QR Thông Minh"
-      },
-      "vcard": {
-        "title": "Danh bạ Thông minh (vCard)"
-      },
-      "signature": {
-        "title": "Chữ ký Email Thương hiệu"
-      },
-      "techbadges": {
-        "title": "Trình tạo Nhãn Công nghệ"
-      },
-      "githubstats": {
-        "title": "Thẻ Thống kê GitHub"
-      }
-    },
-    "packages": {
-      "signature": {
-        "name": "Hồ Sơ Mang Dấu Ấn Riêng",
-        "benefit1": "Thời Hạn 12 Tháng: Sử dụng bio link hoàn toàn miễn phí trong vòng 1 năm kể từ thời điểm kích hoạt.",
-        "benefit2": "Thiết Kế Theo Câu Chuyện: Thể hiện cá tính nghề nghiệp qua bố cục hồ sơ được cá nhân hóa.",
-        "benefit3": "Bố Cục Tối Ưu UX/UI: Giúp các đối tác và khách hàng dễ dàng tương tác và nắm bắt thông tin.",
-        "benefit4": "Tốc Độ Siêu Tốc: Trang bio tải tức thì nhờ kiến trúc tối giản và công nghệ tối ưu hóa tài nguyên hình ảnh."
-      },
-      "ultimate": {
-        "name": "Ultimate Web App",
-        "benefit1": "Thời Hạn 12 Tháng: Sử dụng bio link hoàn toàn miễn phí trong vòng 1 năm kể từ thời điểm kích hoạt.",
-        "benefit2": "Trải Nghiệm Web App Đỉnh Cao: Biến Bio Link thành một ứng dụng web thực thụ mượt mà.",
-        "benefit3": "Bố Cục Tối Ưu UX/UI: Giúp các đối tác và khách hàng dễ dàng tương tác và nắm bắt thông tin.",
-        "benefit4": "Tốc Độ Siêu Tốc: Trang bio tải tức thì nhờ kiến trúc tối giản và công nghệ tối ưu hóa tài nguyên hình ảnh."
-      },
-      "student": {
-        "name": "Student Bio",
-        "benefit1": "Thời Hạn 12 Tháng: Sử dụng bio link hoàn toàn miễn phí trong vòng 1 năm kể từ thời điểm kích hoạt.",
-        "benefit2": "3 Giao Diện Cá Nhân Hóa: Lựa chọn Classic thanh lịch, Brutalism cá tính hoặc Flat Design đa sắc màu.",
-        "benefit3": "Tốc Độ Siêu Tốc: Trang bio tải tức thì nhờ kiến trúc tối giản và công nghệ tối ưu hóa tài nguyên hình ảnh.",
-        "benefit4": "Kết Nối Thuận Tiện: Chia sẻ tối đa 5 liên kết mạng xã hội để khách hàng dễ tìm và liên hệ với Quý thành viên."
-      },
-      "free": {
-        "name": "Free Bio",
-        "benefit1": "Thời Hạn 12 Tháng: Sử dụng bio link hoàn toàn miễn phí trong vòng 1 năm kể từ thời điểm kích hoạt.",
-        "benefit2": "Classic Profile Layout: Bố cục Bio Link truyền thống, đơn giản, sạch sẽ và dễ đọc.",
-        "benefit3": "Không Quảng Cáo Rác: Giao diện sạch sẽ, thân thiện và dễ theo dõi."
-      }
-    },
     "onboarding": {
-      "title": "Chào mừng Quý thành viên. 🎉",
       "completeRequired": "Vui lòng điền đủ các mục bắt buộc.",
       "invalidFields": "Một số thông tin chưa hợp lệ. Vui lòng kiểm tra lại.",
       "genericError": "Chưa thể lưu thông tin. Vui lòng thử lại.",
@@ -974,15 +384,11 @@
         },
         "phone": {
           "label": "Số điện thoại hoặc Zalo",
-          "hint": "Dùng để liên hệ khi cần và tạo mã giới thiệu của Quý thành viên."
+          "hint": "Dùng để liên hệ khi cần."
         },
         "language": {
           "label": "Ngôn ngữ chính",
           "hint": "Giao diện sẽ tự chuyển sang ngôn ngữ này."
-        },
-        "joyDenom": {
-          "label": "Đơn vị JOY",
-          "hint": "Chọn một lần rồi cố định. Đổi ngôn ngữ giao diện sau này KHÔNG đổi đơn vị này, để phí đổi đơn vị khi gửi JOY không bị lách."
         }
       },
       "next": "Tiếp tục",
@@ -990,37 +396,18 @@
       "errors": {
         "PHONE_TAKEN": "Số điện thoại này đã được dùng cho một tài khoản Hugo Studio khác. Vui lòng nhập số khác.",
         "PHONE_INVALID": "Số điện thoại không hợp lệ."
-      }
+      },
+      "back": "Quay lại"
     },
     "birthdaySurprise": {
       "monthTitle": "Tháng sinh nhật.",
       "dayTitle": "Chúc mừng sinh nhật.",
       "monthGreeting": "Chào tháng sinh nhật của {{name}}.",
       "dayGreeting": "Chúc mừng sinh nhật, {{name}}.",
-      "monthMessage": "Hugo Studio kính chúc Quý thành viên một tháng thật rực rỡ. Một tặng phẩm đang chờ ở lượt quay tiếp theo.",
+      "monthMessage": "Hugo Studio kính chúc Quý thành viên một tháng thật rực rỡ. Đúng ngày sinh nhật, tài khoản được cộng thêm ngày sử dụng.",
       "dayMessage": "Hugo Studio chúc Quý thành viên tuổi mới nhiều niềm vui, sức khỏe và những cột mốc đáng nhớ.",
       "openGift": "Mở quà tháng sinh nhật",
       "acceptWish": "Nhận lời chúc"
-    },
-    "birthdayWheel": {
-      "spinError": "Chưa thể quay. Vui lòng thử lại sau.",
-      "kicker": "Quà tháng sinh nhật",
-      "congratulations": "Chúc mừng.",
-      "title": "Một lượt quay dành cho Quý thành viên",
-      "addedToWallet": "JOY đã được cộng vào ngân khố của Quý thành viên.",
-      "description": "Mỗi năm một lượt và mỗi ô có cơ hội như nhau.",
-      "wheelAria": "Vòng quay gồm {{count}} ô phần thưởng",
-      "youReceived": "Quý thành viên nhận được",
-      "accountDays": "+{{count}} ngày duy trì tài khoản",
-      "voucherExpiry": "Dùng đến {{date}} · đưa mã này khi trao đổi dự án",
-      "spinning": "Đang quay…",
-      "done": "Xong",
-      "spinNow": "Quay ngay",
-      "later": "Để sau"
-    },
-    "ageProtection": {
-      "title": "Chỉ dành cho người từ đủ 14 tuổi",
-      "description": "Người dưới 14 tuổi có thể xem nội dung công khai nhưng không đủ điều kiện tạo hoặc sử dụng tài khoản thành viên Hugo Studio."
     },
     "locationAnomaly": {
       "title": "Phát hiện vị trí đăng nhập bất thường",
@@ -1032,10 +419,10 @@
     "permissions": {
       "eyebrow": "Thiết lập một lần",
       "title": "Đừng bỏ lỡ điều quan trọng",
-      "description": "Hugo Studio báo tin biến động JOY và bảo mật qua thông báo ứng dụng (bắt buộc). Email ưu đãi và vị trí là tùy chọn.",
+      "description": "Hugo Studio báo tin bảo mật và tài khoản qua thông báo ứng dụng (bắt buộc). Vị trí là tùy chọn.",
       "pushTitle": "Thông báo quan trọng",
-      "pushDescription": "Nhận cập nhật xác minh, JOY, bảo mật và hoạt động tài khoản ngay cả khi đã đóng ứng dụng.",
-      "requiredHint": "Thông báo ứng dụng là kênh bắt buộc để nhận tin bảo mật và biến động JOY. Kính mời Quý thành viên bật để tiếp tục.",
+      "pushDescription": "Nhận cập nhật bảo mật và hoạt động tài khoản ngay cả khi đã đóng ứng dụng.",
+      "requiredHint": "Thông báo ứng dụng là kênh bắt buộc để nhận tin bảo mật. Kính mời Quý thành viên bật để tiếp tục.",
       "locationTitle": "Trải nghiệm theo khu vực",
       "locationDescription": "Dùng cho tin tức địa phương và cảnh báo đăng nhập bất thường.",
       "privacyTitle": "Quyền riêng tư được tôn trọng",
@@ -1049,242 +436,6 @@
       "browserSettingsHint": "Quyền đã bị chặn; hãy bật lại trong cài đặt trình duyệt hoặc thiết bị.",
       "pushError": "Chưa thể hoàn tất đăng ký Push. Hãy kiểm tra kết nối rồi thử lại.",
       "locationError": "Hugo chưa thể truy cập vị trí. Hãy kiểm tra quyền của trình duyệt."
-    },
-    "joy": {
-      "particle": {
-        "title": "Hugo Studio - Kết nối thông minh",
-        "qrTitle": "Mã QR JOY",
-        "internalCode": "Mã nội bộ để gửi JOY",
-        "share": "Chia sẻ",
-        "profile": "Trang cá nhân",
-        "sendTo": "Gửi",
-        "confirm": "Xác nhận",
-        "sending": "Đang xử lý...",
-        "success": "Thành công.",
-        "tabSearch": "Tìm kiếm",
-        "tabMyQr": "Mã của tôi",
-        "tabScanQr": "Quét QR",
-        "searchPlaceholder": "Tên, SĐT, mã giới thiệu...",
-        "searchResults": "Kết quả tìm kiếm",
-        "noUserFound": "Không tìm thấy người dùng",
-        "recent": "Gần đây",
-        "searchHint": "Tìm theo tên, số điện thoại hoặc mã giới thiệu",
-        "openingCamera": "Đang mở camera...",
-        "verifying": "Đang xác minh mã...",
-        "recipientLabel": "Người nhận",
-        "changeBtn": "Đổi",
-        "amountTitle": "Số JOY",
-        "amountPlaceholder": "Tối thiểu {{amount, joy}}",
-        "fee": "Phí sáng tạo",
-        "total": "Tổng",
-        "noteTitle": "Lời nhắn (không bắt buộc)",
-        "notePlaceholder": "Nhập lời nhắn...",
-        "chipThanks": "Cảm ơn.",
-        "chipGift": "Quà tặng cho Quý thành viên",
-        "next": "Tiếp tục",
-        "totalDeduction": "Tổng trừ",
-        "warning": "Giao dịch JOY không thể hoàn lại — vui lòng kiểm tra kỹ trước khi xác nhận",
-        "back": "Quay lại",
-        "sendNow": "Gửi ngay",
-        "scanCloudCode": "Quét Mã Particle Cloud",
-        "cameraUnsupported": "Thiết bị không hỗ trợ camera",
-        "cameraError": "Lỗi camera",
-        "invalidQr": "Mã JOY không hợp lệ hoặc đã hết hạn. Hãy quét mã mới hơn.",
-        "cameraHintInline": "Hướng camera vào Mã Particle Cloud của người khác để kết nối.",
-        "cameraHint": "Hướng camera vào Mã Particle Cloud",
-        "tabNfc": "Chạm NFC",
-        "nfcWriteBtn": "Ghi NFC",
-        "nfcWrite": "Đang ghi NFC...",
-        "nfcWriteSuccess": "Đã ghi NFC thành công.",
-        "nfcWriteHint": "Chạm thẻ NFC vật lý vào mặt sau điện thoại để ghi mã",
-        "nfcScanTitle": "Đang tìm thẻ NFC...",
-        "nfcScanHint": "Đặt thẻ NFC vào mặt sau điện thoại",
-        "nfcStartScan": "Bắt đầu quét NFC",
-        "nfcTapHint": "Chạm thẻ NFC của người nhận để bắt đầu chuyển JOY",
-        "nfcReadError": "Không đọc được thẻ NFC",
-        "cancel": "Hủy",
-        "modeSendLabel": "Chuyển JOY",
-        "modeSendTitle": "Chuyển JOY",
-        "modeSendDesc": "Tìm đúng người nhận, kiểm tra thông tin rồi chuyển an toàn.",
-        "modeReceiveLabel": "Nhận",
-        "modeReceiveTitle": "Nhận JOY",
-        "modeReceiveDesc": "Đưa mã động này cho người gửi hoặc chia sẻ trực tiếp.",
-        "modeScanLabel": "Quét",
-        "modeScanTitle": "Quét mã vạch",
-        "modeScanDesc": "Camera tự nhận diện và xác minh người nhận trước khi chuyển.",
-        "openSeal": "Mở JOY Seal",
-        "shareInvite": "Gửi JOY cho tôi.\nMã: {{code}}",
-        "shareInviteNamed": "Gửi JOY cho {{name}} bằng mã JOY này:\n{{code}}",
-        "me": "tôi",
-        "intentEmpty": "Nhập tên, số điện thoại hoặc mã giới thiệu",
-        "intentCode": "Đang tìm theo mã hoặc tài khoản",
-        "intentPhone": "Đang tìm theo số điện thoại",
-        "intentName": "Đang tìm theo tên hiển thị",
-        "sharePanelOpened": "Đã mở bảng chia sẻ",
-        "codeCopied": "Đã sao chép mã",
-        "shareFailed": "Không thể chia sẻ. Hãy thử sao chép lại.",
-        "pinMismatch": "Mã PIN xác nhận không trùng khớp. Hãy thiết lập lại.",
-        "pinSetupFailed": "Không thể thiết lập mã PIN.",
-        "pinTitle": "Mã PIN Giao Dịch",
-        "pinSetupTitle": "Thiết lập mã PIN",
-        "connectMode": "Chế độ JOY Connect",
-        "noUserFoundHint": "Kiểm tra lại số điện thoại hoặc thử nhập mã giới thiệu chính xác.",
-        "tapToSelect": "Chạm để chọn",
-        "pickFirstRecipient": "Chọn người nhận đầu tiên",
-        "dynamicCode": "MÃ ĐỘNG",
-        "openFullscreen": "Mở mã JOY toàn màn hình",
-        "fullscreenHint": "Chạm vào mã để mở toàn màn hình · tự làm mới an toàn",
-        "shareCode": "Chia sẻ mã",
-        "receiveCodeCopied": "Đã sao chép mã nhận JOY",
-        "copyFailed": "Không thể sao chép mã",
-        "copy": "Sao chép",
-        "autoVerifyTitle": "Quét mã vạch thẻ thành viên",
-        "autoVerifyDesc": "Chỉ đọc mã vạch CODE128 trên thẻ; ứng dụng không lưu hình ảnh.",
-        "holdStill": "Giữ nguyên màn hình trong giây lát.",
-        "cameraUnsupportedHint": "Thiết bị này không hỗ trợ camera. Hãy tìm người nhận thủ công.",
-        "cameraErrorHint": "Không mở được camera. Hãy cấp quyền camera rồi thử lại.",
-        "findManually": "Tìm thủ công",
-        "useNfcBtn": "Dùng NFC",
-        "insufficientBalance": "Số dư chưa đủ cho tổng giao dịch",
-        "balanceAfter": "Số dư sau giao dịch",
-        "pinSetupHeading": "Thiết lập mã PIN giao dịch",
-        "pinConfirmHeading": "Xác nhận mã PIN giao dịch",
-        "pinSetupBody": "Để bảo mật số dư của Quý thành viên, vui lòng nhập mã PIN giao dịch mới gồm 6 chữ số.",
-        "pinConfirmBody": "Nhập lại mã PIN gồm 6 chữ số vừa tạo để hoàn tất.",
-        "transferring": "Đang chuyển JOY...",
-        "dontClose": "Vui lòng không đóng cửa sổ này",
-        "transferSuccess": "Chuyển JOY thành công.",
-        "receiptId": "Mã GD",
-        "receiptFee": "Phí sáng tạo",
-        "receiptNote": "Nội dung",
-        "cameraHintWide": "Đưa mã vào bất kỳ đâu trong khung — không cần canh giữa.",
-        "conversionFee": "Phí đổi {{from}} → {{to}} ({{percent}}%)",
-        "close": "Đóng",
-        "pinHint": "Nhập mã PIN 6 chữ số để chuyển {{amount, joy}} cho {{name}}",
-        "caps": "Tối đa {{daily}} JOY/ngày · {{monthly}} JOY/tháng",
-        "cardCodeLabel": "Mã trên thẻ thành viên",
-        "cardCodeFind": "Tìm người nhận",
-        "cardCodeScan": "Quét mã vạch",
-        "cardCodeNoScanner": "Trình duyệt này chưa quét được mã vạch — vui lòng nhập mã",
-        "cardCodeNotFound": "Không tìm thấy thành viên với mã này.",
-        "useFaceId": "Dùng Face ID / vân tay"
-      },
-      "redeem": {
-        "title": "Đổi mã quà tặng JOY"
-      },
-      "applyReferral": {
-        "title": "Nhập mã giới thiệu",
-        "hint": "Nếu có người giới thiệu Quý thành viên, nhập mã của họ ở đây để cả hai cùng nhận JOY. Mỗi tài khoản chỉ áp dụng được 1 lần."
-      },
-      "send": {
-        "title": "Gửi JOY"
-      },
-      "missions": {
-        "title": "Nhiệm vụ hôm nay"
-      }
-    },
-    "checkin": {
-      "title": "Điểm Danh Nhận JOY"
-    },
-    "versionAd": {
-      "eyebrow": "Phiên bản 2.0 · Vừa ra mắt",
-      "title": "Hugo Studio vừa lớn lên một bậc",
-      "body": "Không chỉ thêm tính năng — 2.0 viết lại phần móng: cách Quý thành viên đăng nhập, cách dữ liệu được giữ, và cách mọi ứng dụng nói chuyện với nhau.",
-      "features": {
-        "security": "Bảo mật viết lại",
-        "store": "Kho ứng dụng riêng",
-        "arcade": "8 game nhận diện riêng",
-        "cards": "Bộ thẻ 5 hạng"
-      },
-      "reward": "Đọc hết bản nâng cấp — nhận {{amount, joy}}",
-      "cta": "Xem có gì mới",
-      "later": "Để sau",
-      "optOut": "Không hiện lại nữa"
-    },
-    "infoVersion": {
-      "title": "Info & Version",
-      "features": {
-        "bio": {
-          "title": "Trang Bio cá nhân"
-        },
-        "ide": {
-          "title": "Study with Hugo"
-        },
-        "radio": {
-          "title": "HugoRadio"
-        },
-        "arcade": {
-          "title": "HugoArcade"
-        },
-        "aura": {
-          "title": "HugoAura"
-        },
-        "cinema": {
-          "title": "Chill Premium"
-        }
-      },
-      "guide": {
-        "step1": {
-          "title": "Hoàn thiện hồ sơ Bio"
-        },
-        "step2": {
-          "title": "Khám phá Tiện Ích"
-        },
-        "step3": {
-          "title": "Tích JOY mỗi ngày"
-        },
-        "step4": {
-          "title": "Chia sẻ trang Bio"
-        }
-      },
-      "highlights": {
-        "denom": {
-          "title": "Động Cơ 9 Đơn Vị JOY Cá Nhân Hóa"
-        },
-        "invest": {
-          "title": "Sàn Ảo Hugo Pro 2.0 & AI Advisor"
-        },
-        "telegram": {
-          "title": "Telegram Remote Control & AI Butler NLU"
-        },
-        "security": {
-          "title": "Hạ Tầng Security Sentinel & HMAC"
-        },
-        "arcade": {
-          "title": "HugoArcade 10/10 & Particle Confetti"
-        },
-        "search": {
-          "title": "Bộ Lọc Tra Cứu Thành Viên Đa Năng"
-        },
-        "store": {
-          "title": "Một thương điếm ứng dụng thực sự"
-        },
-        "ai": {
-          "title": "Một cổng AI"
-        },
-        "offline": {
-          "title": "Hoạt động ngoại tuyến"
-        },
-        "wallet": {
-          "title": "Ngân Khố thời gian thực"
-        }
-      },
-      "semver": {
-        "major": {
-          "title": "Thay đổi 01 — diện mạo mới"
-        },
-        "minor": {
-          "title": "Số thứ hai — thêm tính năng"
-        },
-        "patch": {
-          "title": "Số thứ ba — sửa lỗi"
-        }
-      }
-    },
-    "team": {
-      "rules": {
-        "title": "Quy chế làm việc"
-      }
     },
     "partnerBio": {
       "dangXacThucQuyen": "Đang xác thực quyền đối tác...",
@@ -1323,39 +474,6 @@
       "tyLePhongTo": "TỶ LỆ PHÓNG TO",
       "huy": "Hủy",
       "luuVungCat": "Lưu Vùng Cắt"
-    },
-    "walletApp": {
-      "title": "Ngân Khố",
-      "tabOverview": "Tổng quan",
-      "tabMissions": "Nhiệm vụ",
-      "tabHistory": "Lịch sử",
-      "seeAll": "Xem tất cả",
-      "more": "Khác",
-      "tree": {
-        "seed": "Hạt mầm",
-        "sprout": "Nảy mầm",
-        "sapling": "Cây con",
-        "young": "Cây trẻ",
-        "mature": "Cây lớn",
-        "ancient": "Cổ thụ",
-        "progress": "{{claimed}}/{{total}} nhiệm vụ đã nhận",
-        "keepGoing": "Còn {{count}} nhiệm vụ nữa là cây thành cổ thụ — thưởng thêm {{amount, joy}}",
-        "claimBonus": "Nhận thưởng {{amount, joy}}",
-        "bonusTaken": "Đã nhận {{amount, joy}} thưởng cây hôm nay"
-      },
-      "recent": "Giao dịch gần đây",
-      "filter": "Lọc giao dịch",
-      "filterAll": "Tất cả",
-      "filterIn": "Nhận vào",
-      "filterOut": "Chi dùng",
-      "noTx": "Ngân Khố chưa có giao dịch nào. Nhận JOY từ nhiệm vụ hoặc điểm danh để bắt đầu.",
-      "noTxInFilter": "Không có giao dịch nào trong mục này.",
-      "loadingPanel": "Đang tải nội dung…",
-      "syncing": "Đồng bộ…",
-      "online": "Trực tuyến"
-    },
-    "joyTree": {
-      "complete": "Cây đã trưởng thành"
     },
     "threads": {
       "title": "Hôm nay",
@@ -1442,8 +560,7 @@
       "failed": "Chưa xác nhận được. Vui lòng thử lại.",
       "privacy": "Hugo Studio không nhận hay lưu khuôn mặt, vân tay của Quý thành viên — mọi thứ được kiểm ngay trên thiết bị.",
       "cancel": "Để sau",
-      "reasonPeriodic": "Định kỳ, Hugo Studio nhờ Quý thành viên mở khoá một lần để chắc rằng chỉ chính chủ đang dùng tài khoản.",
-      "reasonMoney": "Giao dịch này cần chính chủ xác nhận bằng Face ID, vân tay hoặc Google."
+      "reasonPeriodic": "Định kỳ, Hugo Studio nhờ Quý thành viên mở khoá một lần để chắc rằng chỉ chính chủ đang dùng tài khoản."
     },
     "security": {
       "passkeyAdded": "Đã bật Face ID / vân tay cho máy này.",
@@ -1458,17 +575,11 @@
         "passkey": "Face ID / vân tay"
       },
       "rowDesc": {
-        "passkey": "Mở khoá và xác nhận giao dịch ngay trên máy",
-        "money2fa": "PIN + Face ID hoặc Google khi chuyển JOY lớn"
+        "passkey": "Đăng nhập và mở khoá ngay trên máy"
       },
       "rowAction": {
         "passkey": "Nhấn để bật trên máy này"
-      },
-      "holdsTitle": "Giao dịch đang giữ an toàn",
-      "holdReady": "Đã qua thời gian chờ — xác nhận để chuyển",
-      "holdWait": "Có thể xác nhận từ {{time}}",
-      "holdConfirm": "Xác nhận",
-      "holdReleased": "Đã chuyển JOY."
+      }
     }
   },
   "memberTabs": {
@@ -1481,26 +592,6 @@
       "project": "Dự án",
       "service": "Dịch vụ",
       "empty": "Chưa có thành tích nào — nhấn \"Thêm mới\" để bắt đầu."
-    },
-    "services": {
-      "toastEmpty": "Vui lòng nhập đủ tên, mô tả và giá dịch vụ.",
-      "toastAddedTemp": "Đã thêm dịch vụ tạm thời (nhấp Lưu Thông Tin để cập nhật).",
-      "toastAddedTempInfo": "Đã thêm dịch vụ tạm thời. Hãy nhấp Cập Nhật để lưu vào cơ sở dữ liệu.",
-      "toastDeleted": "Đã xóa dịch vụ.",
-      "title": "DỊCH VỤ BÁO GIÁ (SERVICES)",
-      "desc": "Khai báo các dịch vụ Quý thành viên đang cung cấp kèm báo giá. Dữ liệu này sẽ được lưu đè trực tiếp (Embedded) vào hồ sơ để tránh gây phình to database (tối ưu hiệu năng).",
-      "addNew": "THÊM DỊCH VỤ MỚI",
-      "nameLabel": "Tên dịch vụ *",
-      "namePlaceholder": "Vd: Thiết kế Website",
-      "priceLabel": "Mức giá *",
-      "pricePlaceholder": "Vd: Liên hệ / 500.000đ",
-      "descLabel": "Mô tả ngắn gọn *",
-      "descPlaceholder": "Giới thiệu nhanh về dịch vụ này...",
-      "iconLabel": "BIỂU TƯỢNG (ICON)",
-      "addButton": "THÊM DỊCH VỤ",
-      "listTitle": "DANH SÁCH DỊCH VỤ",
-      "emptyList": "Chưa có dịch vụ nào.",
-      "deleteBtn": "Xóa dịch vụ"
     },
     "projects": {
       "toastEmpty": "Vui lòng nhập tên và mô tả dự án.",
@@ -1522,95 +613,23 @@
       "viewBtn": "Xem dự án",
       "deleteBtn": "Xóa dự án"
     },
-    "partner": {
-      "title": "Dịch Vụ Đối Tác Liên Kết",
-      "desc": "Sử dụng dịch vụ của đối tác trực tiếp từ bảng điều khiển của Quý thành viên",
-      "emptyTitle": "Không Có Dịch Vụ Đối Tác Kích Hoạt",
-      "emptyDesc": "Hiện tại chúng tôi chưa thiết lập hoặc liên kết dịch vụ đối tác nào. Vui lòng quay lại sau.",
-      "searchPlaceholder": "Tìm kiếm đối tác liên kết..."
-    },
-    "manage": {
-      "giftTitle": "MÃ QUÀ TẶNG / VOUCHER",
-      "giftDesc": "Nhập mã quà tặng hoặc voucher để nhận thêm thời hạn sử dụng hoặc các quyền lợi đặc biệt.",
-      "applyCode": "Sử dụng mã",
-      "placeholderGift": "Nhập mã quà tặng...",
-      "ownedPackagesTitle": "CÁC GÓI DỊCH VỤ SỞ HỮU",
-      "ownedPackagesDesc": "Xem thời hạn kích hoạt và nhấp vào từng thẻ để kiểm tra quyền lợi chi tiết.",
-      "removeBioTitle": "GỠ BỎ DỊCH VỤ BIO",
-      "removeBioDesc": "Thao tác này sẽ gỡ bỏ hoàn toàn dữ liệu Bio của Quý thành viên và không thể phục hồi.",
-      "removeBtn": "Xóa Dữ Liệu",
-      "benefitsTitle": "Quyền lợi gói dịch vụ",
-      "redeemBtn": "Nhận Gói",
-      "publicLinkTitle": "ĐƯỜNG DẪN BIO PHÁT HÀNH",
-      "publicLinkDesc": "Được phân phối chính thức qua máy chủ của Hugo Studio.",
-      "viewLiveBtn": "Xem Trang Live",
-      "copied": "Đã Sao Chép",
-      "copyLink": "Sao Chép Link",
-      "notActivatedDesc": "Quý thành viên chưa kích hoạt thiết kế Bio. Hãy hoàn thành thiết lập ở tab Cá Nhân để kích hoạt.",
-      "lifetime": "Lifetime (Vĩnh viễn)"
-    },
-    "history": {
-      "labels": {
-        "welcome": "Chào mừng",
-        "bio_link": "Liên kết Bio",
-        "system": "Hệ thống",
-        "package_received": "Nhận gói",
-        "package_removed": "Gỡ gói",
-        "profile_updated": "Cập nhật",
-        "link_added": "Thêm link",
-        "link_removed": "Xóa link",
-        "birthday": "Sinh Nhật",
-        "gift": "Quà Tặng"
-      },
-      "time": {
-        "just_now": "Vừa xong",
-        "minutes_ago": "phút trước",
-        "hours_ago": "giờ trước",
-        "days_ago": "ngày trước"
-      },
-      "days": {
-        "today": "Hôm nay",
-        "yesterday": "Hôm qua",
-        "this_week": "Tuần này",
-        "earlier": "Trước đó"
-      },
-      "filter": {
-        "all": "Tất cả",
-        "joy": "Ngân Khố",
-        "system": "Hệ thống",
-        "account": "Tài khoản",
-        "package": "Gói cước",
-        "gift": "Quà tặng"
-      },
-      "refreshed": "Đã làm mới danh sách thông báo",
-      "inbox_title": "Thông báo",
-      "inbox_description": "Những cập nhật quan trọng từ tài khoản và ứng dụng của Quý thành viên.",
-      "read_all": "Đọc tất cả",
-      "mark_all_read": "Đánh dấu tất cả đã đọc",
-      "refresh": "Làm mới thông báo",
-      "mark_read": "Đánh dấu đã đọc",
-      "collapse": "Thu gọn",
-      "expand": "Xem thêm",
-      "dismiss": "Xóa thông báo",
-      "transaction_short": "GD",
-      "balance_short": "Dư",
-      "title": "Thông báo từ Hugo Studio",
-      "collection": "Bộ sưu tập đang diễn ra",
-      "curated_description": "Một lưu trữ sống về những thay đổi, khoảnh khắc và tín hiệu quan trọng trong hành trình của Quý thành viên.",
-      "archive": "Hiện vật",
-      "unread_pieces": "{{count}} mục chưa xem",
-      "events_recorded": "thông báo mới nhận",
-      "no_events": "Chưa có thông báo nào",
-      "newest_first": "Mới nhất trước",
-      "empty_title": "Chưa có thông báo nào",
-      "empty_desc": "Các thông báo quan trọng và ưu đãi sinh nhật dành riêng cho Quý thành viên sẽ hiển thị tại đây.",
-      "footer_note": "Thông báo chỉ lưu tối đa 50 sự kiện gần nhất để tối ưu hiệu suất.",
-      "birthday_voucher_title": "Mã Quà Tặng Sinh Nhật",
-      "claimed": "Đã nhận",
-      "copy": "Sao chép",
-      "copied": "Đã chép",
-      "copy_success_msg": "Đã sao chép mã quà tặng. Hãy dán mã tại tab \"Gói dịch vụ\" để nhận quà.",
-      "notification_count": "{{count}} thông báo"
+    "services": {
+      "toastEmpty": "Vui lòng nhập đủ tên, mô tả và giá dịch vụ.",
+      "toastAddedTemp": "Đã thêm dịch vụ tạm thời (nhấp Lưu Thông Tin để cập nhật).",
+      "toastAddedTempInfo": "Đã thêm dịch vụ tạm thời. Hãy nhấp Cập Nhật để lưu vào cơ sở dữ liệu.",
+      "toastDeleted": "Đã xóa dịch vụ.",
+      "addNew": "THÊM DỊCH VỤ MỚI",
+      "nameLabel": "Tên dịch vụ *",
+      "namePlaceholder": "Vd: Thiết kế Website",
+      "priceLabel": "Mức giá *",
+      "pricePlaceholder": "Vd: Liên hệ / 500.000đ",
+      "descLabel": "Mô tả ngắn gọn *",
+      "descPlaceholder": "Giới thiệu nhanh về dịch vụ này...",
+      "iconLabel": "BIỂU TƯỢNG (ICON)",
+      "addButton": "THÊM DỊCH VỤ",
+      "listTitle": "DANH SÁCH DỊCH VỤ",
+      "emptyList": "Chưa có dịch vụ nào.",
+      "deleteBtn": "Xóa dịch vụ"
     }
   },
   "admin": {
@@ -1654,12 +673,6 @@
       "txt_137": "Đã sao chép. 📋",
       "txt_139": "Vui lòng nhập mật khẩu quản trị.",
       "txt_142": "Lỗi kết nối đến máy chủ.",
-      "txt_147": "Đã đánh dấu liên hệ. 📞",
-      "txt_148": "Đã bỏ đánh dấu liên hệ.",
-      "txt_150": "Lỗi kết nối.",
-      "txt_151": "Quý quản trị có chắc chắn muốn xóa vĩnh viễn yêu cầu đặt lịch này không?",
-      "txt_152": "Đã xóa yêu cầu đặt lịch. 🗑️",
-      "txt_154": "Lỗi kết nối.",
       "txt_155": "Đã giải quyết yêu cầu hỗ trợ. ✅",
       "txt_157": "Lỗi kết nối máy chủ.",
       "txt_226": "Xác nhận hành động",
@@ -1732,16 +745,6 @@
       "openApp": "Mở ứng dụng",
       "installApp": "Cài đặt ứng dụng",
       "createShortcut": "Tạo shortcut màn hình chính",
-      "featured": {
-        "ide": {
-          "title": "Không gian học tập AI",
-          "description": "Trình soạn thảo đa ngôn ngữ để học trực quan, kiểm thử thuật toán và luyện lập trình thực chiến."
-        },
-        "arcade": {
-          "title": "HugoArcade",
-          "description": "Chơi 2048, cờ vua và game vũ trụ, tích lũy JOY và chinh phục bảng xếp hạng."
-        }
-      },
       "widget": {
         "onlineCompiler": "Trình biên dịch online",
         "runCode": "Chạy code",
@@ -1767,105 +770,9 @@
         "title": "Trang Bio",
         "description": "Hồ sơ cá nhân và Bio link"
       },
-      "library": {
-        "title": "Hugo Library",
-        "description": "Thư viện ứng dụng trong hệ sinh thái"
-      },
-      "study": {
-        "title": "Study with Hugo",
-        "description": "Lộ trình Phát triển Web, Năng suất số và AI",
-        "fullDescription": "Một hệ thống học tập có hướng dẫn, thực hành, đánh giá và kết quả đầu ra rõ ràng cho mọi lộ trình của Hugo Studio."
-      },
-      "ide": {
-        "title": "Study with Hugo",
-        "description": "Bộ Phát triển Web Chuyên nghiệp"
-      },
-      "hugoso": {
-        "title": "Study with Hugo",
-        "description": "Bộ Năng suất số và AI",
-        "fullDescription": "Hugo Study Office Skills — học Calendar, Docs, Sheets và Gemini theo từng bước, có video minh họa, bài thực hành và đánh giá kỹ năng trong mỗi bài."
-      },
-      "team": {
-        "title": "Hugo Team",
-        "description": "Tuyển dụng và dự án sinh viên"
-      },
-      "supporter": {
-        "title": "Supporter AI",
-        "description": "Trợ lý AI hỗ trợ trực tuyến 24/7"
-      },
-      "radio": {
-        "title": "HugoRadio",
-        "description": "Tin tức và nhạc tập trung"
-      },
-      "arcade": {
-        "title": "HugoArcade",
-        "description": "Trò chơi giải trí nhận JOY"
-      },
-      "cinema": {
-        "title": "Chill Premium",
-        "description": "Rạp phim công cộng: kinh điển, hoạt hình, khoa học viễn tưởng và tài liệu",
-        "fullDescription": "Trình chiếu các bộ phim ngắn 3D, phim khoa học viễn tưởng và điện ảnh kinh điển do Admin quản lý."
-      },
       "aura": {
         "title": "HugoAura",
         "description": "Tập trung Pomodoro và âm thanh thư giãn"
-      },
-      "info": {
-        "title": "Thông tin và phiên bản",
-        "description": "Thông tin hệ thống và nhật ký cập nhật"
-      },
-      "joy_wallet": {
-        "title": "Ngân Khố",
-        "description": "Số dư và chuyển khoản nhanh"
-      },
-      "store": {
-        "title": "Hugo Store",
-        "description": "thương điếm ứng dụng, token và dịch vụ"
-      },
-      "arcade_chess": {
-        "title": "Cờ vua AI",
-        "description": "Thách đấu AI trình độ cao"
-      },
-      "arcade_2048": {
-        "title": "2048 Fusion",
-        "description": "Trò chơi ghép số mở rộng"
-      },
-      "arcade_caro": {
-        "title": "Caro Master",
-        "description": "Cờ Caro đối kháng nhiều cấp"
-      },
-      "arcade_snake": {
-        "title": "Rắn 3D Pro",
-        "description": "Trò chơi rắn cổ điển"
-      },
-      "arcade_survivor": {
-        "title": "Space Survivor",
-        "description": "Sinh tồn giữa không gian"
-      },
-      "profile": {
-        "title": "Hồ sơ",
-        "description": "Hồ sơ năng lực có kiểm chứng, gắn vào trang Bio"
-      }
-    },
-    "dashboard": {
-      "title": "Tiện Ích Thành Viên",
-      "nfc": {
-        "title": "HugoNFC"
-      },
-      "vcard": {
-        "title": "HugoVCard"
-      },
-      "signature": {
-        "title": "HugoSMail"
-      },
-      "secretLink": {
-        "title": "HugoOcculta"
-      },
-      "fileTools": {
-        "title": "HugoTractare"
-      },
-      "ide": {
-        "title": "Study with Hugo"
       }
     },
     "radio": {
@@ -1913,69 +820,8 @@
         "sleepDone": "Hẹn giờ tắt: đã dừng HugoRadio. Chúc Quý thành viên ngủ ngon."
       },
       "legal": {
-        "title": "Nguồn phát và bản quyền",
         "body": "HugoRadio chỉ là trình phát: nó mở đúng luồng trực tiếp mà mỗi đài tự công bố công khai. Không tải về, không lưu đệm, không ghi âm. Bản quyền chương trình thuộc về đài phát sóng.",
         "source": "Danh mục đài lấy từ cơ sở dữ liệu mở Radio Browser."
-      },
-      "token": {
-        "title": "Token nghe"
-      },
-      "store": {
-        "title": "Mua token nghe"
-      }
-    },
-    "store": {
-      "expiring": {
-        "title": "Đang dùng dở",
-        "hint": "Hết hạn thì khoá lại, không tự trừ JOY"
-      },
-      "packs": {
-        "radio_time": {
-          "title": "Thêm thời lượng nghe"
-        },
-        "system_validity": {
-          "title": "Gia hạn hệ thống"
-        },
-        "general": {
-          "title": "Vật phẩm khác"
-        }
-      },
-      "gift": {
-        "title": "Tặng {{app}}",
-        "message": "Lời nhắn"
-      },
-      "cart": {
-        "checkout": "Thanh toán"
-      }
-    },
-    "vcard": {
-      "title": "Danh Bạ vCard Thông Minh",
-      "fields": {
-        "title": "CHỨC DANH / VAI TRÒ"
-      },
-      "placeholders": {
-        "title": "Vd: Creative Developer..."
-      }
-    },
-    "signature": {
-      "title": "Chữ Ký Email Thương Hiệu"
-    },
-    "secretLink": {
-      "title": "Khóa Link Bảo Mật",
-      "fields": {
-        "title": "Tên Nhãn (Hiển thị cho Quý thành viên)"
-      },
-      "placeholders": {
-        "title": "VD: Kho ảnh hậu trường"
-      }
-    },
-    "fileTools": {
-      "title": "Công Cụ Xử Lý File",
-      "extract": {
-        "label": "Chọn File ZIP (Tối đa 50MB)"
-      },
-      "compress": {
-        "label": "Chọn Video (Tối đa 50MB)"
       }
     },
     "profile": {
@@ -1989,131 +835,7 @@
       "tasksDoneShort": "{{count}} việc đã nghiệm thu"
     }
   },
-  "adminDashboard": {
-    "recentUsers": {
-      "title": "Thành viên mới nhất"
-    },
-    "distribution": {
-      "title": "Phân bổ người dùng"
-    },
-    "health": {
-      "title": "Sức khoẻ hệ thống"
-    },
-    "aiInsight": {
-      "title": "AI Admin Insight"
-    },
-    "activity": {
-      "title": "Hoạt động gần đây"
-    }
-  },
-  "adminAICenter": {
-    "header": {
-      "title": "AI Admin Center"
-    },
-    "userDeepDive": {
-      "title": "Phân tích Hồ sơ Người dùng"
-    },
-    "broadcast": {
-      "title": "Gửi Thông báo Hàng loạt"
-    },
-    "actionLog": {
-      "title": "Nhật ký Hành động AI"
-    }
-  },
-  "hugoCoderLearning": {
-    "tabs": {
-      "label": "Điều hướng Study with Hugo"
-    },
-    "hero": {
-      "title": "Lập trình theo từng bước nhỏ.",
-      "description": "Mỗi bài là một phiên học ngắn gồm kiến thức, thực hành và kiểm tra tức thì. Hoàn thành tuần tự để mở khóa chặng tiếp theo."
-    },
-    "stats": {
-      "label": "Thống kê học tập"
-    },
-    "progress": {
-      "title": "Tiến độ toàn khóa"
-    },
-    "path": {
-      "title": "Con đường của Quý học viên",
-      "description": "Học tuần tự, thực hành ngay và mở khóa từng cột mốc."
-    },
-    "sync": {
-      "label": "Quy trình học và qua môn",
-      "title": "Học đến đâu, thực hành và qua môn đến đó."
-    },
-    "quality": {
-      "title": "Chất lượng không chỉ là một lời hứa.",
-      "description": "Study with Hugo kiểm tra trực tiếp cấu trúc của từng bài: mục tiêu học tập, bài tập đồng bộ và điều kiện đánh giá. Các tỷ lệ bên dưới được tính từ nội dung khóa học đang vận hành.",
-      "points": {
-        "goal": {
-          "title": "Mục tiêu có thể kiểm chứng",
-          "description": "Mỗi bài nói rõ người học cần hiểu và làm được gì sau khi hoàn thành."
-        },
-        "sync": {
-          "title": "Bài học và bài tập dùng chung một chủ đề",
-          "description": "Bài tập lấy trực tiếp từ nội dung vừa học, không tách rời hoặc đánh đố ngoài phạm vi."
-        },
-        "feedback": {
-          "title": "Phản hồi ngay sau khi thực hành",
-          "description": "Hệ thống kiểm tra code, câu trả lời hoặc sản phẩm và trả kết quả để người học sửa ngay."
-        },
-        "evidence": {
-          "title": "Tiến độ chỉ ghi nhận khi đạt yêu cầu",
-          "description": "Bài hoàn thành được lưu khi điều kiện đánh giá của chính bài đó đã được đáp ứng."
-        }
-      }
-    },
-    "resources": {
-      "title": "Học liệu",
-      "description": "Video hướng dẫn và tài liệu học thuật được sắp xếp theo từng chặng."
-    },
-    "treasure": {
-      "title": "Hành trình của Quý học viên",
-      "description": "Mỗi bài là một bước chân. Đi hết một vùng đất là mở được một rương kho báu."
-    }
-  },
-  "arcadeIntro": {
-    "games": {
-      "2048": {
-        "title": "Gộp Khối Jelly",
-        "description": "Vũ trụ khối Jelly ngộ nghĩnh kẹo ngọt đa sắc. Vuốt để hợp thể các khối Jelly, giải cứu ô băng lạnh và mở khóa cấp độ Tối Thượng.",
-        "hint": ""
-      },
-      "chess": {
-        "title": "BOT hoặc hai người. Vào bàn ngay.",
-        "description": "Đấu Hugo BOT hoặc đặt điện thoại giữa hai người để chơi như một bàn cờ thật — không phòng chờ, không cần kết nối.",
-        "hint": "Chế độ hai người giữ bàn cố định; người cầm quân Đen tương tác từ đầu trên điện thoại."
-      },
-      "survivor": {
-        "title": "Bảo vệ an ninh & hòa bình vũ trụ.",
-        "description": "Không gian vũ trụ 3D siêu rộng lớn với bản đồ thiên hà tráng lệ. Đối đầu các thế lực hắc ám vượt không gian và thời gian: Tiêm kích TIE, Tàu đua phản lực Plasma và Trùm Vòng Xuyên Không khổng lồ. Gắn thêm nòng laser tối tân từ Song Đôi đến Siêu Laser Lượng Tử Overdrive.",
-        "hint": "Vuốt lái né làn đạn, thu thập Lõi Laser để gắn thêm nòng súng uy lực, và giải phóng Siêu Laser Overdrive để bảo vệ thiên hà."
-      },
-      "caro": {
-        "title": "Năm quân liền là thắng.",
-        "description": "Bàn 10 × 10 đúng luật caro Việt Nam, đấu Hugo AI ba cấp độ: nó biết chặn ba mở và tính trước nước đáp của Quý thành viên.",
-        "hint": "Tạo hai đòn cùng lúc (hai đầu đều mở) thì đối thủ chỉ chặn được một."
-      },
-      "snake": {
-        "title": "Bé Rắn Thần Kỳ. Phiêu lưu Vương Quốc Trái Cây.",
-        "description": "Đồ họa 3D hoạt hình rực rỡ, góc nhìn thứ 3 theo dõi sau lưng mượt mà. Đồng hành cùng Bé Rắn qua 5 chương cốt truyện thám hiểm, thưởng thức Kiwi mọng nước, Dâu tây từ tính, Bánh Donut khổng lồ và bùng nổ Trạng Thái Bất Tử (Fever Mode).",
-        "hint": "Chạm kéo Joystick hoặc bẻ lái để ăn trái cây; giữ nút Lướt để tăng tốc; nhặt Trái Sao Hoàng Kim để bất tử và húc văng kẹo nổ."
-      },
-      "pinball": {
-        "title": "Căn lực bắn bi. Dội cọc nạp JOY.",
-        "description": "Trải nghiệm bàn Pinball 3D Arcade rực rỡ phong cách Retro Neon với cọc Bumper 3D đa tầng, hố nhân điểm và thưởng JOY thời gian thực.",
-        "hint": "Giữ nút BẮN BI (hoặc phím Space) để căn lực phóng bi, dùng phím A/D hoặc nút cảm ứng gạt Flipper."
-      }
-    }
-  },
   "common": {
-    "regionVietnamOnly": {
-      "title": "Chỉ phục vụ Việt Nam."
-    },
-    "vietnameseContentOnly": {
-      "title": "Nội dung tiếng Việt."
-    },
     "back": "Quay lại",
     "close": "Đóng"
   },
@@ -2247,22 +969,6 @@
     "account": {
       "theThanhVien": "Thẻ thành viên",
       "thanhVienHugo": "Thành viên Hugo",
-      "chuaLayDuocSo": "Chưa lấy được số dư. Mở lại trang để thử lần nữa.",
-      "viJoy": "Ngân Khố",
-      "diemDanhNhanJoy": "Điểm danh nhận JOY",
-      "homNayChuaDiem": "Hôm nay chưa điểm danh",
-      "homNayDaDiem": "Hôm nay đã điểm danh",
-      "chuoiLienTiep": "Chuỗi liên tiếp:",
-      "ngay": "ngày",
-      "diemDanhKhongThanh": "Điểm danh không thành công.",
-      "diemDanh": "Điểm danh",
-      "lichSuGiaoDich": "Lịch sử giao dịch",
-      "chuaCoGiaoDich": "Chưa có giao dịch nào.",
-      "chuyenJoy": "Chuyển JOY",
-      "soDienThoaiNguoi": "Số điện thoại người nhận",
-      "soJoy": "Số JOY",
-      "maPinGiaoDich": "Mã PIN giao dịch",
-      "dangChuyen": "Đang chuyển…",
       "thongTinCaNhan": "Thông tin cá nhân",
       "tenHienThi": "Tên hiển thị",
       "soDienThoai": "Số điện thoại",
@@ -2275,532 +981,127 @@
       "batTatVaMuc": "Bật/tắt và mức “tự động” nằm ở tab Xanh. Đang tắt trong chế độ này: trợ lý AI, bản đồ, thương điếm, kho ứng dụng, hiệu ứng nền động và mọi lượt gọi máy chủ lặp lại theo chu kỳ."
     }
   },
-  "cinema": {
-    "source": {
-      "title": "Nguồn phim & giấy phép"
-    },
-    "empty": {
-      "title": "Kệ phim đang trống"
-    },
-    "videoFailed": {
-      "title": "Không tải được phim"
-    }
-  },
-  "joyRate": {
-    "empty": {
-      "title": "Chưa đủ dữ liệu để vẽ"
-    }
-  },
-  "walletApp": {
-    "investCard": {
-      "title": "Tài Sản & Chứng Khoán"
-    }
-  },
   "os": {
     "lazyFailed": "Không tải được phần này. Kiểm tra kết nối rồi tải lại trang.",
     "reload": "Tải lại trang",
     "goBack": "Quay ra"
   },
-  "support": {
-    "tagline": "Tìm câu trả lời có sẵn, hoặc gửi yêu cầu để quản trị viên liên hệ lại với Quý thành viên."
-  },
-  "kit": {
-    "password": {
-      "title": "Tạo mật khẩu"
-    },
-    "text": {
-      "title": "Công cụ văn bản"
-    },
-    "image": {
-      "title": "Đổi ảnh"
-    },
-    "scan": {
-      "title": "Quét mã QR",
-      "hint": "Đưa mã QR vào khung hình."
-    }
-  },
   "servicePkg": {
-    "compare": {
-      "kicker": "So sánh",
-      "title": "Ba gói, nhìn cạnh nhau.",
-      "lede": "Không phải danh sách tính năng. Đây là thứ bạn cầm về được.",
-      "current": "Bạn đang xem",
-      "yes": "Có",
-      "no": "Không có",
-      "labels": {
-        "time": "Bao lâu thì có bản chạy thật",
-        "pages": "Bạn được bao nhiêu trang",
-        "found": "Khách tìm thấy bạn trên Google",
-        "contact": "Khách liên hệ bạn bằng cách nào",
-        "selling": "Khách mua và trả tiền ngay trên web",
-        "selfEdit": "Bạn tự đổi chữ, đổi ảnh sau này",
-        "warranty": "Web lỗi thì ai sửa",
-        "live": "Web lên tên miền của bạn thế nào"
-      },
-      "cells": {
-        "time": {
-          "hugo-one": "7 – 10 ngày",
-          "hugo-story": "2 – 3 tuần",
-          "hugo-flow-plus": "3 – 5 tuần"
-        },
-        "pages": {
-          "hugo-one": "01 trang, tối đa 7 phần",
-          "hugo-story": "4 trang, mở tới 6",
-          "hugo-flow-plus": "4 trang + 1 chức năng"
-        },
-        "found": {
-          "hugo-one": "Hiện đẹp trên Google và khi gửi link",
-          "hugo-story": "Mỗi trang hiện riêng trên Google",
-          "hugo-flow-plus": "Mỗi trang hiện riêng trên Google"
-        },
-        "contact": {
-          "hugo-one": "Form gửi thẳng về email của bạn",
-          "hugo-story": "Form, bản đồ, nút gọi và Zalo",
-          "hugo-flow-plus": "Đặt lịch hoặc đặt đơn, về trang quản trị và email"
-        },
-        "selling": {
-          "hugo-flow-plus": "Khách đặt trên web, trả bằng QR chuyển khoản"
-        },
-        "selfEdit": {
-          "hugo-one": "Nhắn mình sửa, hoặc tự sửa trong mã nguồn",
-          "hugo-story": "Nhắn mình sửa, hoặc tự sửa trong mã nguồn",
-          "hugo-flow-plus": "Sản phẩm, giá, lịch: tự sửa trong trang quản trị"
-        },
-        "warranty": {
-          "hugo-one": "Sửa lỗi trọn đời · 7 ngày đổi chữ, ảnh",
-          "hugo-story": "Sửa lỗi trọn đời · 14 ngày đổi chữ, ảnh",
-          "hugo-flow-plus": "Sửa lỗi trọn đời · 30 ngày đổi chữ, ảnh"
-        },
-        "live": {
-          "hugo-one": "Giao mã nguồn .ZIP, sẵn sàng đưa lên",
-          "hugo-story": "Đã gồm: mình nối trong lúc làm, giao link đã chạy",
-          "hugo-flow-plus": "Đã gồm: mình nối trong lúc làm, giao link đã chạy"
-        }
-      }
-    },
-    "stats": {
-      "time": "Bàn giao",
-      "pages": "Số trang",
-      "warranty": "Bảo hành",
-      "warrantyValue": {
-        "hugo-one": "Trọn đời",
-        "hugo-story": "Trọn đời",
-        "hugo-flow-plus": "Trọn đời"
-      }
-    },
-    "handCoded": {
-      "title": "Viết mã tay. Nhẹ và nhanh.",
-      "body": "Không theme mua sẵn, không trình kéo thả. Trang mở nhanh và vừa mọi màn hình, từ điện thoại tới máy tính."
-    },
-    "excludes": [
-      {
-        "title": "Tên miền.",
-        "body": "Bạn đứng tên mua và gia hạn hằng năm với nhà đăng ký. Mình không bán lại, không đứng tên thay."
-      },
-      {
-        "title": "Nơi lưu trữ và cơ sở dữ liệu.",
-        "body": "Bạn đứng tên thuê. Web tĩnh như Hugo One, Story tốn rất ít; Flow+ và trang quản trị cần thêm cơ sở dữ liệu, nhiều nhà cung cấp có gói miễn phí để bắt đầu."
-      },
-      {
-        "title": "Email theo tên miền.",
-        "body": "Địa chỉ kiểu lienhe@tenban.vn dùng Google Workspace hoặc dịch vụ tương tự, trả phí theo tháng cho nhà cung cấp."
-      },
-      {
-        "title": "Dịch vụ gửi thư cho form.",
-        "body": "Một tài khoản đứng tên bạn để form gửi được thư về hộp thư. Thường có gói miễn phí."
-      },
-      {
-        "title": "Tài khoản nhận tiền.",
-        "body": "Ngân hàng, cổng thanh toán đứng tên bạn. Phí giao dịch do nhà cung cấp thu."
-      },
-      {
-        "title": "Chữ, ảnh và logo.",
-        "body": "Bạn cung cấp. Mình biên tập nhẹ chữ bạn gửi; viết mới toàn bộ, thiết kế logo và chụp ảnh mình không nhận."
-      },
-      {
-        "title": "Phông chữ, ảnh trả phí, quảng cáo.",
-        "body": "Bạn trả thẳng cho nhà cung cấp."
-      },
-      {
-        "title": "Chính sách quyền riêng tư và điều khoản.",
-        "body": "Web có form hay nhận đơn là đang thu thập thông tin cá nhân. Nội dung chính sách do bạn cung cấp và chịu trách nhiệm; mình dựng trang để hiển thị."
-      },
-      {
-        "title": "Việc ngoài danh sách.",
-        "body": "Mọi thứ không có trong mục Gói bao gồm. Mình nói rõ với bạn trước khi làm."
-      }
-    ],
+    "gets": "Trang có gì",
+    "back": "Về làng",
+    "more": "Xem kiểu khác",
+    "note": "Trang này để giới thiệu cách làm. Không bán hàng, không nhận đặt mua hay thanh toán tại đây.",
     "items": {
       "hugo-one": {
-        "title": "Một trang. Trọn một mục tiêu.",
-        "lede": "Một trang tĩnh, tải nhanh, đọc một mạch và kết lại bằng đúng một hành động. Dành cho lúc bạn chỉ cần nói một điều, và nói cho thật rõ.",
-        "audience": [
-          "Chiến dịch quảng cáo cần một nơi dẫn khách về.",
-          "Portfolio hoặc CV trực tuyến cần đường dẫn riêng.",
-          "Một dịch vụ, một khoá học hoặc một sự kiện cần ra mắt gọn."
-        ],
+        "title": "Một trang, đọc một mạch.",
+        "lede": "Dành cho lúc chỉ cần kể một điều.",
         "includes": [
           {
-            "title": "Một trang, bảy phần.",
-            "body": "Đầu trang, giới thiệu, dịch vụ, bằng chứng, hỏi đáp, liên hệ. Sắp theo một mạch đọc, kết bằng một hành động."
+            "title": "Một trang, tối đa bảy phần",
+            "body": "Mở đầu, giới thiệu, nội dung chính, hỏi đáp, liên hệ."
           },
           {
-            "title": "Giao diện theo thương hiệu.",
-            "body": "Màu, phông chữ, hình ảnh theo nhận diện của bạn, dựng trên bộ khung Hugo đã chạy thật."
+            "title": "Màu, chữ và hình theo chủ trang",
+            "body": "Giao diện dựng theo hình ảnh sẵn có."
           },
           {
-            "title": "Form liên hệ.",
-            "body": "Gửi thẳng về email của bạn, có chống thư rác."
+            "title": "Mẫu liên hệ",
+            "body": "Lời nhắn gửi về email của chủ trang."
           },
           {
-            "title": "Sẵn sàng đưa lên mạng.",
-            "body": "Bàn giao mã nguồn (.ZIP) đã tối ưu, chạy được ngay trên nơi lưu trữ bạn chọn."
+            "title": "Vừa màn hình điện thoại và máy tính"
+          },
+          {
+            "title": "Trọn bộ mã nguồn",
+            "body": "Một tệp .ZIP kèm hướng dẫn đưa lên mạng."
           }
-        ],
-        "warranty": [
-          {
-            "title": "Sửa lỗi trọn đời.",
-            "body": "Lỗi do mình làm ra thì mình sửa miễn phí, bao lâu cũng vậy."
-          },
-          {
-            "title": "7 ngày đổi chữ, đổi ảnh.",
-            "body": "Sửa câu chữ, thay ảnh, đổi số điện thoại sau khi bàn giao."
-          }
-        ],
-        "faq": [
-          {
-            "question": "Hugo One có dùng để chạy quảng cáo được không?",
-            "answer": "Được. Gói này làm ra cho đúng việc đó: một sản phẩm, một dịch vụ hoặc một chiến dịch, dẫn khách về một hành động."
-          },
-          {
-            "question": "Tôi chưa có nội dung thì sao?",
-            "answer": "Bạn gửi ý chính, mình sắp thành một đường đọc và biên tập nhẹ, miễn phí. Viết mới toàn bộ nội dung thì mình không nhận, bạn chuẩn bị chữ trước khi bắt đầu."
-          },
-          {
-            "question": "Sau này tôi tự sửa được không?",
-            "answer": "Bạn nhận toàn bộ mã nguồn để tự sửa hoặc giao người khác. Gói này không có trang quản trị, nên đổi chữ nhỏ thì nhắn mình là nhanh nhất."
-          }
-        ],
-        "features": [
-          "Một trang, bảy phần",
-          "Giao diện theo thương hiệu",
-          "Form liên hệ về email",
-          "Mã nguồn .ZIP sẵn sàng lên mạng",
-          "Sửa lỗi trọn đời"
         ],
         "seo": {
-          "title": "Thiết Kế Landing Page Một Trang, Viết Mã Tay | Hugo One",
-          "description": "Hugo One là landing page một trang, bảy phần, viết mã tay và tải nhanh. Hợp với chiến dịch, sự kiện, portfolio. Bàn giao mã nguồn trong 7–10 ngày.",
-          "keywords": "thiết kế landing page, landing page viết tay, landing page cho quảng cáo, website portfolio, Hugo One"
+          "title": "Website Một Trang | Hugo One",
+          "description": "Hugo One là website một trang của Hugo Studio. Xem trang có gì: tối đa bảy phần, giao diện riêng, mẫu liên hệ, mã nguồn và hướng dẫn kèm theo.",
+          "keywords": "website một trang, landing page, trang giới thiệu cá nhân, Hugo One"
         }
       },
       "hugo-story": {
-        "title": "Đủ chỗ cho mọi thứ bạn cần kể.",
-        "lede": "Website giới thiệu nhiều trang cho cá nhân, quán và doanh nghiệp nhỏ. Mỗi trang giữ một vai trò, tất cả cùng dẫn về một quyết định.",
-        "audience": [
-          "Doanh nghiệp nhỏ cần giới thiệu đủ dịch vụ và năng lực.",
-          "Quán ăn, quán cà phê, phòng khám, studio cần thực đơn, bảng giá, hình ảnh và bản đồ.",
-          "Ai đang lấy Facebook làm mặt tiền và muốn một địa chỉ đứng tên mình."
-        ],
+        "title": "Bốn trang, mỗi trang một chuyện.",
+        "lede": "Dành cho người, quán hay nhóm nhỏ có nhiều điều để kể.",
         "includes": [
           {
-            "title": "Bốn trang.",
-            "body": "Thường là trang chủ, giới thiệu, dịch vụ và liên hệ. Chốt danh sách trước khi làm, thêm được tới sáu trang."
+            "title": "Bốn trang",
+            "body": "Thường là trang chủ, giới thiệu, nội dung chính và liên hệ."
           },
           {
-            "title": "Giao diện theo thương hiệu.",
-            "body": "Màu, phông chữ, hình ảnh theo nhận diện của bạn, dựng trên bộ khung Hugo đã chạy thật."
+            "title": "Menu dẫn qua từng trang"
           },
           {
-            "title": "Menu rõ, đường đi rõ.",
-            "body": "Mỗi trang kết bằng một nút dẫn tới bước tiếp theo."
+            "title": "Màu, chữ và hình theo chủ trang",
+            "body": "Giao diện dựng theo hình ảnh sẵn có."
           },
           {
-            "title": "Liên hệ một chạm.",
-            "body": "Form về email, bản đồ chỉ đường, nút gọi và nút Zalo."
+            "title": "Mẫu liên hệ, bản đồ, nút gọi"
           },
           {
-            "title": "Mỗi trang hiện riêng trên Google.",
-            "body": "Tên, mô tả và ảnh xem trước riêng cho từng trang."
+            "title": "Tên và mô tả riêng cho từng trang",
+            "body": "Để công cụ tìm kiếm đọc được nội dung."
           },
           {
-            "title": "Liên kết trong lúc làm.",
-            "body": "Tên miền và nơi lưu trữ đứng tên bạn; mình nối ngay trong quá trình làm. Bàn giao mã nguồn (.ZIP) và link website đã chạy."
+            "title": "Trọn bộ mã nguồn",
+            "body": "Một tệp .ZIP kèm hướng dẫn, và liên kết tới trang đã chạy."
           }
-        ],
-        "warranty": [
-          {
-            "title": "Sửa lỗi trọn đời.",
-            "body": "Lỗi do mình làm ra thì mình sửa miễn phí, bao lâu cũng vậy."
-          },
-          {
-            "title": "14 ngày đổi chữ, đổi ảnh.",
-            "body": "Sửa câu chữ, thay ảnh, cập nhật giờ mở cửa trên các trang đã bàn giao."
-          }
-        ],
-        "faq": [
-          {
-            "question": "Tôi có tự đăng bài viết được không?",
-            "answer": "Không. Hugo Story không có trang quản trị. Cần đổi chữ hay thêm bài sau bàn giao thì nhắn mình, hoặc tự sửa trên mã nguồn."
-          },
-          {
-            "question": "Có chuyển website cũ sang không?",
-            "answer": "Mình không nhận chuyển dữ liệu từ web cũ. Bạn gửi lại chữ và ảnh muốn giữ, mình dựng trên web mới như một dự án bình thường."
-          },
-          {
-            "question": "Tên miền và hosting có nằm trong gói không?",
-            "answer": "Không, bạn tự đứng tên để giữ quyền sở hữu. Mình hướng dẫn chọn và nối vào web ngay trong lúc làm."
-          }
-        ],
-        "features": [
-          "4 trang, mở tới 6",
-          "Menu & đường đi giữa các trang",
-          "Form, bản đồ, nút gọi & Zalo",
-          "Mỗi trang hiện riêng trên Google",
-          "Đưa lên mạng giúp bạn",
-          "Sửa lỗi trọn đời"
         ],
         "seo": {
-          "title": "Thiết Kế Website 4 Trang Cho Doanh Nghiệp Nhỏ | Hugo Story",
-          "description": "Hugo Story là website bốn trang cho cá nhân, quán và doanh nghiệp nhỏ: menu, bản đồ, nút gọi, Zalo, mỗi trang hiện riêng trên Google. Làm trong 2–3 tuần.",
-          "keywords": "thiết kế website doanh nghiệp nhỏ, website quán cà phê, website cửa hàng, web giới thiệu công ty, Hugo Story"
+          "title": "Website Bốn Trang | Hugo Story",
+          "description": "Hugo Story là website bốn trang của Hugo Studio. Xem trang có gì: menu, bản đồ, mẫu liên hệ, mô tả riêng cho từng trang và trọn bộ mã nguồn.",
+          "keywords": "website nhiều trang, website giới thiệu, website quán nhỏ, Hugo Story"
         }
       },
       "hugo-flow-plus": {
-        "title": "Khách tự đặt ngay trên trang của bạn.",
-        "lede": "Website kèm một chức năng chạy thật: đặt lịch, nhận đơn hoặc danh mục sản phẩm có nút đặt. Bạn quản lý đơn trong trang quản trị riêng, tiền về thẳng tài khoản của bạn.",
-        "audience": [
-          "Tiệm, studio, lớp học cần khách tự đặt lịch.",
-          "Shop nhỏ đang chốt đơn qua tin nhắn, muốn một trang nhận đơn đứng tên mình.",
-          "Dịch vụ muốn gom đơn về một chỗ thay vì rải rác trong Zalo và Messenger."
-        ],
+        "title": "Bốn trang, thêm một việc trang tự làm.",
+        "lede": "Dành cho nơi cần nhận lịch hẹn hoặc lời đặt chỗ.",
         "includes": [
           {
-            "title": "Mọi thứ của Hugo Story.",
-            "body": "Bốn trang, menu, liên hệ một chạm, hiện trên Google, liên kết trong lúc làm."
+            "title": "Mọi thứ có trong Hugo Story"
           },
           {
-            "title": "Một chức năng chạy thật.",
-            "body": "Chọn một: đặt lịch, nhận đơn, hoặc danh mục sản phẩm có nút đặt."
+            "title": "Một chức năng",
+            "body": "Chọn một: lịch hẹn, phiếu đặt, hoặc danh mục có nút gửi yêu cầu."
           },
           {
-            "title": "Trang quản trị riêng.",
-            "body": "Đăng nhập bằng tài khoản của bạn để xem đơn, đổi trạng thái đơn. Có đơn mới là có email báo."
+            "title": "Trang quản lý riêng",
+            "body": "Xem yêu cầu mới và đổi trạng thái."
           },
           {
-            "title": "Trả tiền bằng mã QR.",
-            "body": "Mã QR tài khoản của bạn hiện ngay sau khi khách đặt. Tiền vào thẳng tài khoản."
+            "title": "Email báo khi có yêu cầu mới"
           },
           {
-            "title": "Tự sửa sản phẩm, giá, lịch trống.",
-            "body": "Sửa ngay trong trang quản trị, web cập nhật theo."
+            "title": "Tự sửa nội dung",
+            "body": "Đổi chữ, ảnh và giờ trống ngay trong trang quản lý."
+          },
+          {
+            "title": "Video hướng dẫn",
+            "body": "Quay từng bước, xem lại khi cần."
           }
-        ],
-        "warranty": [
-          {
-            "title": "Sửa lỗi trọn đời.",
-            "body": "Lỗi ở luồng đặt lịch, đặt đơn luôn được xử lý trước."
-          },
-          {
-            "title": "30 ngày đổi chữ, đổi ảnh.",
-            "body": "Phần không sửa được trong trang quản trị, mình sửa giúp trong 30 ngày đầu."
-          },
-          {
-            "title": "Video hướng dẫn quay sẵn.",
-            "body": "Từng bước quản lý đơn, xem lại bất cứ lúc nào."
-          }
-        ],
-        "faq": [
-          {
-            "question": "Có thanh toán tự động và giỏ hàng không?",
-            "answer": "Gói này không có sẵn. Mình làm một mình nên chọn cách chạy chắc: đơn về trang quản trị, khách chuyển khoản bằng mã QR của bạn. Cần thêm thì mình trao đổi, và nói thẳng nếu việc đó quá sức một người."
-          },
-          {
-            "question": "Tôi cần chuẩn bị gì?",
-            "answer": "Danh sách sản phẩm hoặc dịch vụ kèm giá và ảnh, cùng số tài khoản ngân hàng nhận tiền."
-          },
-          {
-            "question": "Thêm chức năng sau khi web đã chạy được không?",
-            "answer": "Được, tuỳ chức năng, mình trao đổi rồi làm như một việc mới. Lỗi thuộc phần đã nghiệm thu vẫn được sửa theo bảo hành."
-          }
-        ],
-        "features": [
-          "Mọi thứ của Hugo Story",
-          "Một chức năng: đặt lịch hoặc nhận đơn",
-          "Trang quản trị đơn riêng",
-          "Trả tiền bằng QR chuyển khoản",
-          "Tự sửa sản phẩm, giá, lịch",
-          "Sửa lỗi trọn đời"
         ],
         "seo": {
-          "title": "Website Đặt Lịch, Nhận Đơn Có Trang Quản Trị | Hugo Flow+",
-          "description": "Hugo Flow+ là website kèm một chức năng chạy thật: đặt lịch, nhận đơn hoặc danh mục sản phẩm, có trang quản trị riêng của bạn. Làm trong 3–5 tuần.",
-          "keywords": "website đặt lịch online, website nhận đơn, website có trang quản trị, website đặt chỗ spa salon, Hugo Flow+"
+          "title": "Website Có Lịch Hẹn Và Trang Quản Lý | Hugo Flow+",
+          "description": "Hugo Flow+ là website bốn trang kèm một chức năng: lịch hẹn, phiếu đặt hoặc danh mục. Xem trang có gì, từ trang quản lý riêng tới video hướng dẫn.",
+          "keywords": "website có lịch hẹn, website có trang quản lý, website đặt chỗ, Hugo Flow+"
         }
       }
     },
-    "detail": {
-      "backToAll": "Tất cả dịch vụ",
-      "discussCta": "Trao đổi dự án",
-      "navLabel": "Các phần trong trang",
-      "nav": {
-        "audience": "Dành cho ai",
-        "includes": "Bao gồm",
-        "excludes": "Chưa bao gồm",
-        "warranty": "Bảo hành",
-        "compare": "So sánh"
-      },
-      "audienceKicker": "Dành cho tệp nhu cầu",
-      "audienceTitle": "Gói này hợp với ai.",
-      "includesKicker": "Gói bao gồm",
-      "includesTitle": "Bạn nhận được gì.",
-      "includesLede": "Tất cả nằm trong gói.",
-      "excludesTitle": "Những thứ bạn tự trang bị.",
-      "warrantyKicker": "Bảo hành",
-      "warrantyTitle": "Sửa lỗi trọn đời. Điều kiện nói rõ.",
-      "faqKicker": "Câu hỏi thường gặp",
-      "faqTitle": "Hỏi trước cho đỡ mất thời gian.",
-      "closingKicker": "Bước tiếp theo",
-      "closingTitle": "Kể mình nghe bạn cần gì.",
-      "closingTitleQuiet": "Mình nghe trước, vẽ sau.",
-      "closingCta": "Nhắn Zalo",
-      "nextPackage": "Xem gói",
-      "sampleAlt": "Bản mẫu",
-      "metaFallback": "Dịch vụ | Hugo Studio",
-      "excludesKicker": "Chưa bao gồm",
-      "excludesLede": "Đứng tên bạn để bạn giữ quyền sở hữu."
-    },
     "page": {
-      "heroKicker": "Dịch vụ · Hugo Studio",
-      "heroEyebrow": "Xưởng thiết kế số độc lập · Sài Gòn",
-      "artCards": [
-        "Đẹp là khi không còn gì để bớt.",
-        "Màu sắc là cảm xúc có hình.",
-        "Khoảng trắng cũng biết nói.",
-        "Mỗi pixel đều có lý do.",
-        "Chuyển động kể nốt phần còn lại.",
-        "Chữ đẹp được đọc trước khi được hiểu.",
-        "Ý tưởng tốt sống lâu hơn xu hướng.",
-        "Thiết kế bắt đầu từ lắng nghe.",
-        "Nghệ thuật bắt đầu từ tò mò."
-      ],
-      "aboutTitle1": "Thiết kế có chủ đích.",
-      "aboutTitle2": "Viết mã đến nơi.",
-      "socialTitle1": "Hugo Studio",
-      "socialTitle2": "trên mạng xã hội.",
-      "heroLine1": "Thiết kế website",
-      "heroLine2": "và landing page",
-      "heroLine3": "viết tay từng dòng.",
-      "heroCta": "Nhắn cho mình",
-      "heroCtaAlt": "Xem dự án đã làm",
-      "scrollHint": "Cuộn để xem từng gói",
-      "proofTitle": "Bằng chứng, không phải lời hứa.",
-      "proof": [
-        {
-          "value": "{{projects}} dự án thật",
-          "label": "Đã bàn giao, mở được bằng liên kết sống — không phải ảnh chụp."
-        },
-        {
-          "value": "{{tools}} ứng dụng đang chạy",
-          "label": "Hugo Studio tự dựng và tự vận hành, kể cả trang bạn đang đọc."
-        },
-        {
-          "value": "100% mã viết tay",
-          "label": "Không theme mua sẵn, không trình kéo thả. Mã nguồn bàn giao cho bạn."
-        }
-      ],
-      "filmLabel": "Dịch vụ",
-      "filmHeading": "Ba gói. Một tiêu chuẩn.",
-      "filmCta": "Kể nhu cầu của bạn",
-      "detailCta": "Xem chi tiết gói",
-      "landingKicker": "Landing page",
-      "landingTitle1": "Không cần nói mọi thứ.",
-      "landingTitle2": "Chỉ cần nói đúng điều.",
-      "landingLede": "Sản phẩm, dịch vụ hay chiến dịch của bạn, kể lại thật ngắn. Từ mẩu quảng cáo đến nút gửi form, tất cả nằm trên một mạch.",
-      "landingPoints": [
-        "Thông điệp chính xuất hiện ngay trong màn hình đầu.",
-        "Bằng chứng được đặt đúng lúc khách bắt đầu cân nhắc.",
-        "Mỗi phần đều dẫn về một hành động rõ ràng."
-      ],
-      "processKicker": "Từ đầu đến cuối",
-      "stepLabel": "Bước {{n}}",
-      "processTitle": "Bạn luôn biết dự án đang nằm ở đâu.",
-      "process": [
-        {
-          "title": "Bắt đầu từ mục tiêu.",
-          "body": "Khách của bạn là ai, lợi thế nằm ở đâu, bạn muốn họ làm gì. Rõ ba điều đó rồi mới vẽ."
-        },
-        {
-          "title": "Dựng câu chuyện.",
-          "body": "Thông điệp, bằng chứng và nội dung được xếp thành một đường đọc. Không chỗ nào để người ta dừng lại vì phân vân."
-        },
-        {
-          "title": "Thiết kế và phát triển.",
-          "body": "Câu chuyện thành giao diện chạy thật: vừa vặn mọi màn hình, chuyển động vừa đủ, mã nguồn ai tiếp quản cũng đọc được."
-        },
-        {
-          "title": "Bàn giao và tiếp tục.",
-          "body": "Website lên môi trường thật, kiểm tra từng luồng chính. Có dữ liệu rồi thì tối ưu tiếp."
-        }
-      ],
-      "closingKicker": "Dự án tiếp theo",
-      "closingTitle1": "Bạn mang mục tiêu.",
-      "closingTitle2": "Mình dựng đường đến đó.",
-      "closingLede": "Trang này chỉ để giới thiệu. Bạn có một ý tưởng thì nhắn mình, mình cùng bạn xem nó hợp với cách nào.",
-      "closingCta": "Nhắn Zalo",
-      "closingCtaAlt": "Xem toàn bộ dự án",
-      "catalogName": "Gói dịch vụ Hugo Studio",
-      "catalogIncludes": "Bao gồm",
-      "schemaName": "Thiết kế landing page, website giới thiệu và website động",
-      "studioIntro": "Từ trang giới thiệu đến hệ thống ứng dụng, Hugo Studio tự thiết kế, viết mã và đưa sản phẩm lên mạng. Mỗi dự án đều có bản demo để bạn mở ra dùng thử.",
       "socialLinks": "Liên kết mạng xã hội Hugo Studio",
       "socialTikTok": "TikTok",
       "socialGroupChat": "Nhóm chat",
       "socialInstagram": "Instagram",
-      "socialFacebook": "Facebook",
-      "recommended": "Hợp với quán, doanh nghiệp nhỏ",
-      "mailCta": "Gửi email",
-      "navPackages": "Xem ba gói"
-    },
-    "warrantyTerms": {
-      "title": "Điều kiện bảo hành",
-      "lines": [
-        "Trọn đời là suốt thời gian website còn chạy đúng bản mã nguồn mình bàn giao.",
-        "Lúc bàn giao mình lưu một bản ZIP. Khi bạn báo lỗi, mình đối chiếu với bản đó.",
-        "Báo lỗi bằng chữ, kèm ảnh chụp màn hình, thiết bị và trình duyệt. Mình phản hồi trong 1 – 2 ngày làm việc."
-      ]
-    },
-    "includesTail": [
-      {
-        "title": "Hai lần chỉnh thiết kế.",
-        "body": "Bạn duyệt trên bản mẫu trước khi mình viết mã. Mỗi lần chỉnh là một danh sách góp ý gom đủ."
-      },
-      {
-        "title": "Mã nguồn là của bạn.",
-        "body": "Bàn giao đủ mã nguồn kèm hướng dẫn. Mình giữ một bản ZIP để đối chiếu khi bảo hành."
-      }
-    ],
-    "warrantyExclusions": {
-      "title": "Không thuộc bảo hành",
-      "lines": [
-        "Mã nguồn đã bị chỉnh sửa so với bản ZIP. Bảo hành chấm dứt với website đó.",
-        "Thay đổi từ bên thứ ba: Google, cổng thanh toán, nhà cung cấp hosting, trình duyệt.",
-        "Tên miền, hosting hết hạn; tài khoản bị lộ mật khẩu từ phía bạn.",
-        "Chữ, ảnh hoặc mã do bạn hay người khác tự thêm.",
-        "Đổi thiết kế hay thêm tính năng. Đó là việc mới, không phải lỗi.",
-        "Trình duyệt đã ngừng cập nhật, như Internet Explorer."
-      ]
-    },
-    "trademarkNote": "Google, Google Maps, Facebook, TikTok, Zalo, PayOS và các tên khác trên trang là nhãn hiệu của chủ sở hữu tương ứng. Hugo Studio chỉ nêu tên để mô tả dịch vụ tương thích, không phải đối tác hay đại lý của các bên này."
+      "socialFacebook": "Facebook"
+    }
   },
   "projectsPage": {
     "navLabel": "Dự Án",
     "backLink": "Về trang giới thiệu",
     "backToSource": "Quay lại trang trước",
     "kicker": "Dự án",
-    "title": "Tất cả dự án.",
-    "lede": "Xếp theo dòng thời gian, từ dự án đầu tiên tới nay. Mỗi mốc là một trang riêng: bối cảnh, những quyết định đã ra và ảnh chụp từ bản đang chạy.",
-    "metaTitle": "Dự án — Hugo Studio",
     "allProjects": "Tất cả dự án",
     "viewDetail": "Xem chi tiết",
     "kinds": {
@@ -2822,7 +1123,7 @@
           },
           {
             "title": "Nên phải có một cái khung",
-            "body": "Thay vì làm thêm sản phẩm rời, phần được dựng trước là cái khung: một lớp định danh, một ví điểm, một kênh thông báo thời gian thực, một bộ vỏ giao diện dùng chung. Từ đó trở đi, thêm một ứng dụng mới là thêm nội dung vào khung, không phải dựng lại từ móng."
+            "body": "Thay vì làm thêm sản phẩm rời, phần được dựng trước là cái khung: một lớp định danh, một kênh thông báo thời gian thực, một bộ vỏ giao diện dùng chung. Từ đó trở đi, thêm một ứng dụng mới là thêm nội dung vào khung, không phải dựng lại từ móng."
           },
           {
             "title": "Cài về máy, không qua chợ ứng dụng",
@@ -2836,7 +1137,7 @@
         "shots": {
           "2048": "2048 Mega — Minigame với giao diện tối giản, hiện đại.",
           "apps": "Lưới ứng dụng — Một cổng vào duy nhất cho toàn bộ hệ sinh thái.",
-          "tasks": "Nhiệm vụ hàng ngày — Nuôi dưỡng Hạt mầm và tích điểm JOYlu.",
+          "tasks": "Nhiệm vụ hằng ngày trong một bản trước.",
           "arcade": "Hugo Arcade — Trung tâm trò chơi tích hợp.",
           "assault": "Biên đội Boss 3D — Trò chơi hành động không gian trực tiếp trên web."
         },
@@ -3007,7 +1308,6 @@
     "shotsTitle": "Ảnh từ bản đang chạy.",
     "nextProject": "Dự án kế tiếp",
     "more": "Còn nữa. Dây thời gian này vẫn đang dài ra.",
-    "metaDescription": "Xếp theo dòng thời gian, từ dự án đầu tiên tới nay: bối cảnh, những quyết định đã ra và ảnh chụp từ bản đang chạy.",
     "openRepo": "Xem mã nguồn trên GitHub"
   },
   "pwa": {
@@ -3053,8 +1353,7 @@
       "unlinkTitle": "Huỷ liên kết tên miền riêng?",
       "dnsTitle": "Cách trỏ DNS",
       "dnsA": "Host @ trỏ về địa chỉ IP máy chủ Hugo Studio (dùng cho tên miền gốc).",
-      "dnsAfter": "Trỏ xong, tên miền tự kích hoạt kèm chứng chỉ bảo mật.",
-      "packagesTitle": "Gói đang dùng"
+      "dnsAfter": "Trỏ xong, tên miền tự kích hoạt kèm chứng chỉ bảo mật."
     }
   },
   "system": {
@@ -3106,5 +1405,13 @@
       "later": "Để sau",
       "done": "Đã cập nhật lên phiên bản {{version}}"
     }
+  },
+  "contentFilter": {
+    "tooShort": "Nội dung hơi ngắn. Vui lòng viết thêm vài chữ.",
+    "unprofessional": "Vui lòng viết rõ nhu cầu để được hỗ trợ đúng.",
+    "bargainError": "Kênh này chỉ nhận yêu cầu hỗ trợ.",
+    "profanityError": "Nội dung có từ ngữ chưa phù hợp. Vui lòng sửa lại.",
+    "lowEqError": "Vui lòng diễn đạt lịch sự hơn.",
+    "lowIqError": "Nội dung chưa rõ. Vui lòng mô tả cụ thể hơn."
   }
 }

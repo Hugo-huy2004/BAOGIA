@@ -1,5 +1,4 @@
 import cron from 'node-cron';
-import JoyLedger from '../models/JoyLedger.js';
 import Bio from '../models/Bio.js';
 
 export function initCronJobs() {
@@ -16,26 +15,6 @@ export function initCronJobs() {
       if (result.deleted) console.log(`[CRON] Finished ${result.deleted} pending account deletions.`);
     } catch (error) {
       console.error('[CRON] Account cleanup:', error.message);
-    }
-  });
-
-  // Báo cáo bình ổn JOY — 09:00 thứ Hai giờ VN (02:00 UTC).
-  //
-  // Gửi vào đầu tuần và báo về TUẦN TRƯỚC (tuần đã khép), không phải tuần đang
-  // chạy: số liệu nửa tuần thì tỷ lệ thu/phát còn nhảy loạn, quyết định dựa trên
-  // đó là quyết định theo nhiễu.
-  //
-  // Bản thân hàm đã tự chống gửi trùng bằng khoá tuần, nên nhiều process cùng
-  // chạy cron cũng chỉ ra một báo cáo.
-  cron.schedule('0 2 * * 1', async () => {
-    try {
-      const { sendWeeklyReport } = await import('../services/joyStabilityService.js');
-      const result = await sendWeeklyReport();
-      if (result.sent) {
-        console.log(`[CRON] Báo cáo bình ổn JOY ${result.weekKey} — đề xuất: ${result.suggested}`);
-      }
-    } catch (error) {
-      console.error('[CRON] Báo cáo bình ổn JOY:', error.message);
     }
   });
 
@@ -84,34 +63,12 @@ export function initCronJobs() {
     }
   });
 
-  // Lệnh chuyển bị giữ vừa hết giờ chờ → báo chủ mở Face ID để tự chuyển.
-  cron.schedule('*/10 * * * *', async () => {
-    try {
-      const { notifyReadyHolds } = await import('../services/transferHold.js');
-      await notifyReadyHolds();
-    } catch (error) {
-      console.error('[CRON] Báo lệnh giữ đã sẵn sàng:', error.message);
-    }
-  });
-
   // Chạy mỗi đêm lúc 00:00
   cron.schedule('0 0 * * *', async () => {
     try {
-      console.log('[CRON] Dọn nhiễu JOY quá 90 ngày (giữ giao dịch tiền vĩnh viễn)...');
+      console.log('[CRON] Dọn lịch sử hiển thị quá 90 ngày...');
       const ninetyDaysAgo = new Date(Date.now() - 90 * 24 * 60 * 60 * 1000);
 
-      // 1. CHỈ xoá các bản ghi "nhiễu" (điểm trò chơi, điểm danh…) cũ hơn 90
-      // ngày. Chuyển khoản, mua bán, nạp/rút, cổ phiếu — dòng tiền thật — GIỮ
-      // MÃI như sao kê ngân hàng. Danh mục nhiễu ở utils/joySources.js.
-      const { JOY_NOISE_SOURCES } = await import('./joySources.js');
-      const ledgerResult = await JoyLedger.deleteMany({
-        createdAt: { $lt: ninetyDaysAgo },
-        source: { $in: [...JOY_NOISE_SOURCES] },
-      });
-      console.log(`[CRON] Đã dọn ${ledgerResult.deletedCount} bản ghi nhiễu; sao kê tiền được giữ nguyên.`);
-
-      // 2. Dọn lịch sử hiển thị trong Bio.history cũ hơn 90 ngày (đây KHÔNG phải
-      // sao kê tiền — sao kê nằm ở JoyLedger).
       await Bio.updateMany(
         {},
         { $pull: { history: { timestamp: { $lt: ninetyDaysAgo } } } }

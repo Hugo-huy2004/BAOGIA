@@ -43,7 +43,6 @@ export const APP_REGISTRY = Object.freeze([
   manifest({ id: "aura", icon: "blur_on", tint: "purple", category: "wellness", badge: "focus", storageMb: 1.8, version: "2.1.0", store: true, storeOrder: 8 }),
   manifest({ id: "eduhugo", icon: "school", tint: "cyan", category: "edu", badge: "new", storageMb: 0.3, version: "1.0.0" }),
   manifest({ id: "qrhugo", icon: "api", tint: "blue", category: "tools", badge: "new", storageMb: 0.4, version: "2.0.0" }),
-  manifest({ id: "joy_wallet", icon: "account_balance_wallet", tint: "orange", category: "tools", badge: "utility", storageMb: 1.4 }),
 ]);
 
 const APP_REGISTRY_BY_ID = new Map(APP_REGISTRY.map((app) => [app.id, app]));
@@ -58,7 +57,6 @@ export const REQUIRED_APP_IDS = Object.freeze([
   // "psychology" (HugoPSY / Bạn Học Đường) đã gỡ hẳn 04/11/2026.
   // "radio" gộp vào Chuyên Chú 25/10/2026 — Chuyên Chú cài sẵn thay chỗ nó.
   "aura",
-  "joy_wallet",
   // Cổng chuyển tiếp chính thức từ HugoCoding sang Education Hugo.
   "eduhugo",
   // Cài sẵn: người từ qr.hugowishpax.studio đăng nhập là thấy app lấy key ngay.
@@ -66,6 +64,8 @@ export const REQUIRED_APP_IDS = Object.freeze([
 ]);
 
 export const RETIRED_APP_IDS = Object.freeze([
+  // Ví JOY gỡ 22/12/2026.
+  "joy_wallet",
   // Trò chơi, Cờ vua và Cửa Hàng gỡ 09/11/2026: Hugo Studio App thu về lõi.
   "arcade",
   "arcade_chess",
@@ -120,7 +120,6 @@ export const RETIRED_APP_IDS = Object.freeze([
  * vào đây, nên chúng render lồng trong portal đúng như mô tả trên.
  */
 export const FULLSCREEN_APP_IDS = Object.freeze([
-  "joy_wallet",
   "aura",
   "bio",
   "arcade",

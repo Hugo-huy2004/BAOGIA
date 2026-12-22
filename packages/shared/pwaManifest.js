@@ -32,7 +32,7 @@ export const PWA_MANIFEST = {
       name: 'Hồ Sơ Bio',
       short_name: 'Bio',
       description: 'Quản lý thiết kế Bio cá nhân',
-      url: '/member/utilities/bio',
+      url: '/member/bio',
       icons: [{ src: 'favicon/web-app-manifest-192x192.png', sizes: '192x192' }]
     }
   ],

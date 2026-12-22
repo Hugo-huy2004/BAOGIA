@@ -283,7 +283,7 @@ export default function PaymentGatewayPage() {
             <span className="material-symbols-outlined grid size-16 place-items-center rounded-full bg-[#f3e84e] text-4xl text-[#171914] mx-auto">hourglass_disabled</span>
             <h1 className="mt-4 text-2xl font-black">{t("paymentGateway.donateExpiredTitle")}</h1>
             <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-black/60">{t("paymentGateway.donateExpiredBody")}</p>
-            <a href="/pay/donate" className="mt-6 inline-flex min-h-12 items-center gap-2 rounded-full bg-[#171914] px-6 text-sm font-bold text-white"><span className="material-symbols-outlined" aria-hidden="true">refresh</span>{t("paymentGateway.donateNewPayment")}</a>
+            <a href="/donate" className="mt-6 inline-flex min-h-12 items-center gap-2 rounded-full bg-[#171914] px-6 text-sm font-bold text-white"><span className="material-symbols-outlined" aria-hidden="true">refresh</span>{t("paymentGateway.donateNewPayment")}</a>
           </section>
         ) : isCancelled ? (
           <section className="rounded-[28px] border border-destructive/25 bg-card p-8 text-center shadow-sm">

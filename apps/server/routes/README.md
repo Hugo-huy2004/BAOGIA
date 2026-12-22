@@ -78,8 +78,8 @@ Từ [`../middleware/authMiddleware.js`](../middleware/authMiddleware.js):
 | `requireMemberSession` | chỉ cần phiên, chưa cần hồ sơ đầy đủ | `req.memberEmail` |
 
 `requireMember` làm nhiều hơn là kiểm chữ ký token — nó còn chặn email trong sổ
-đen, chặn khi phát hiện vị trí bất thường, và chặn tài khoản chưa chọn đơn vị
-JOY (`PROFILE_INCOMPLETE`). Đừng tự verify JWT trong route để "cho nhanh": làm
+đen, chặn khi phát hiện vị trí bất thường, và chặn tài khoản chưa đủ hồ sơ
+bắt buộc (`PROFILE_INCOMPLETE`). Đừng tự verify JWT trong route để "cho nhanh": làm
 vậy là bỏ qua cả ba lớp đó.
 
 ---
@@ -118,21 +118,7 @@ là nó tự lọt ra ngoài. Dùng danh sách cho phép:
 `npm run check:guards` giờ canh việc này: mọi route phải có cổng, hoặc có tên
 trong `PUBLIC_ROUTES` **kèm lý do**. Không có cửa thứ ba.
 
-### 2. Ghi ví chỉ qua `joyService`
-
-```js
-import { awardJoy } from '../utils/joyService.js';
-await awardJoy(email, 50, 'arcade_win', 'Thắng ván Arcade');
-
-await Bio.updateOne({ email }, { $inc: { joyBalance: 50 } });   // ❌ cấm
-```
-
-`awardJoy` kiểm `source` hợp lệ **trước** khi chạm ví (nguồn lạ từng làm tăng
-số dư rồi mới lỗi lúc ghi sổ, để lại phần thưởng lặp được), ghi `JoyLedger`, và
-là ranh giới để tách `wallet-svc` sau này. Hiện đây là đường ghi ví **duy nhất**
-trong toàn bộ `routes/` — đừng là người đầu tiên phá.
-
-### 3. Thông báo qua `notifyMember`, truyền khoá chứ không truyền câu
+### 2. Thông báo qua `notifyMember`, truyền khoá chứ không truyền câu
 
 ```js
 import { notifyMember } from '../utils/notifyMember.js';
@@ -141,18 +127,18 @@ await notifyMember({
   key: 'event.adminBonus',        // khoá có thật trong NOTIFICATION_TEXT
   params: { amount: 500 },
   type: 'success',
-  category: 'joy',
+  category: 'account',
 });
 ```
 
 Viết thẳng câu tiếng Việt vào DB thì người dùng đặt ngôn ngữ khác vẫn nhận tiếng
 Việt, và không sửa được vì câu đã nằm trong bản ghi. 62 khoá khai ở [`packages/shared/notificationText.js`](../../shared/notificationText.js)
-theo hai nhóm — `source.*` (nguồn cộng JOY) và `event.*` (sự kiện). Khoá lạ ném
+theo hai nhóm — `event.*` (sự kiện). Khoá lạ ném
 `UNKNOWN_NOTIFICATION_KEY` ngay lúc gọi, nên thêm khoá vào tệp đó **trước**.
 Tệp có đủ 9 ngôn ngữ; thiếu bản dịch nào thì người dùng ngôn ngữ đó không có gì
 để đọc.
 
-### 4. Cache: mặc định là riêng tư
+### 3. Cache: mặc định là riêng tư
 
 `server.js` tự đặt `Cache-Control: private, no-store` cho mọi response chưa khai
 gì. Cloudflare có Cache Rule cho `/api/*`, nên **quên header = có ngày phát dữ
@@ -167,7 +153,7 @@ res.set('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=120');
 Chỉ làm vậy khi response **không đổi theo người đọc**. Kiểm:
 `node apps/server/scripts/check-cache-headers.mjs`
 
-### 5. Gọi Gemini qua `aiGateway`
+### 4. Gọi Gemini qua `aiGateway`
 
 ```js
 // ✅ qua cổng: quota, cache, retry, hạ model, kill-switch
@@ -178,7 +164,7 @@ const answer = await generate(prompt, { cacheKey, cacheTtlMs: 60_000 });
 import { GoogleGenerativeAI } from '@google/generative-ai';
 ```
 
-### 6. Cổng độ tuổi phải ở server
+### 5. Cổng độ tuổi phải ở server
 
 Ẩn nút trên giao diện là chưa đủ — client gọi thẳng API được. Tính năng 18+ dùng
 `requireAdultMember`.

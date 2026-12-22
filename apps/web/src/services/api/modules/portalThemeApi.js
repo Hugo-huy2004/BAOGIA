@@ -28,8 +28,4 @@ async function requestTheme(path, payload) {
   }
 }
 
-export const setPortalTheme = (themeId) => requestTheme("/joy/set-theme", { themeId });
-
-export const rentPortalTheme = (themeId, duration = "day") => (
-  requestTheme("/joy/rent-theme", { themeId, duration })
-);
+export const setPortalTheme = (themeId) => requestTheme("/bios/me/theme", { themeId });

@@ -59,7 +59,7 @@ const displayMode = (mode) => window.matchMedia?.(`(display-mode: ${mode})`).mat
  * Chromium trả về đúng giá trị đó cho MỘT TAB THƯỜNG khi người dùng bấm F11
  * hoặc nút xanh toàn màn hình của macOS. Bắt nó vô điều kiện nghĩa là: ai mở
  * hugowishpax.studio trên máy tính rồi phóng to toàn màn hình đều bị coi là
- * "đang dùng app đã cài" — /login đổi sang PWALoginPage, navbar biến mất,
+ * "đang dùng app đã cài" — /login bỏ nút về trang chủ, navbar biến mất,
  * /introduction bị đá về /login. Đó chính là lỗi được báo.
  *
  * Nhưng không bỏ hẳn được: manifest đặt display_override ['fullscreen'] nên
@@ -71,7 +71,7 @@ const displayMode = (mode) => window.matchMedia?.(`(display-mode: ${mode})`).mat
  * Chỉ "trên điện thoại" VẪN CHƯA ĐỦ. Mở web trên điện thoại (hoặc bật giả lập
  * thiết bị trong DevTools) rồi cho cửa sổ toàn màn hình thì user agent là điện
  * thoại và display-mode là fullscreen — y hệt PWA đã cài, nên /login đổi sang
- * PWALoginPage giữa một tab web bình thường. Đó là lỗi được báo lần hai.
+ * màn đăng nhập của app giữa một tab web bình thường. Đó là lỗi được báo lần hai.
  *
  * Thứ phân biệt được hai trường hợp không nằm ở màn hình mà ở CÁCH MỞ: PWA
  * luôn khởi động từ start_url của manifest, đang mang sẵn `?source=pwa`. Ghi

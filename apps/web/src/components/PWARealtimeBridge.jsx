@@ -1,8 +1,6 @@
 import { useEffect, useRef } from 'react';
-import { notify } from "../lib/notify";
 import { useLocation } from 'react-router-dom';
 import { clearMemberSession, getMemberSession, getMemberToken } from '../services/api/core/authSession';
-import { useJoyStore } from '../stores/joyStore';
 import { webPushHelper } from '../utils/webPushHelper';
 
 const apiBase = import.meta.env.VITE_API_URL || '/api';
@@ -29,20 +27,7 @@ export default function PWARealtimeBridge() {
     let disposed = false;
     let probing = false;
 
-    const abortRef = { current: null };
-    let syncPromise = null;
-    const sync = () => {
-      if (!getMemberToken()) return Promise.resolve();
-      if (syncPromise) return syncPromise;
-      const controller = new AbortController();
-      abortRef.current = controller;
-      syncPromise = useJoyStore.getState().fetchBalance(email, controller.signal, { force: true })
-        .catch(() => {})
-        .finally(() => { syncPromise = null; });
-      return syncPromise;
-    };
     let stableTimer = null;
-    let firstConnection = true;
     const connect = async () => {
       if (disposed) return;
       window.clearTimeout(retryTimer.current);
@@ -73,8 +58,6 @@ export default function PWARealtimeBridge() {
       connection.addEventListener('open', () => {
         if (disposed || socket !== connection) { connection.close(); return; }
         stableTimer = window.setTimeout(() => { retryCount.current = 0; }, 4000);
-        if (!firstConnection) sync();
-        firstConnection = false;
       });
       connection.addEventListener('message', (event) => {
         if (disposed || socket !== connection) return;
@@ -91,19 +74,6 @@ export default function PWARealtimeBridge() {
             return;
           }
 
-          if (data.type !== 'joy_update') return;
-          useJoyStore.getState().setBalance(Number(data.balance) || 0);
-          window.dispatchEvent(new CustomEvent('hugo:notification', { detail: data.notification }));
-          if (data.notification) {
-            const isCredit = data.amount > 0;
-            if (isCredit || data.source !== 'joy_gift_sent') {
-              notify.success(`${isCredit ? 'Nhận JOY' : 'Đã dùng JOY'}: ${isCredit ? '+' : ''}${data.amount} JOY - ${data.notification.message || (isCredit ? 'Tài khoản nhận điểm thưởng mới.' : 'Giao dịch hoàn tất.')}`, {
-                id: `joy-${data.notification._id || data.createdAt}`,
-                duration: 5000,
-                position: 'top-center'
-              });
-            }
-          }
         } catch {}
       });
       connection.addEventListener('error', () => {
@@ -128,7 +98,6 @@ export default function PWARealtimeBridge() {
     };
 
     connect();
-    sync();
 
     // Cho phép mọi component gửi qua socket dùng chung.
     const handleRealtimeSend = (e) => {
@@ -137,18 +106,15 @@ export default function PWARealtimeBridge() {
     window.addEventListener('hugo:realtime-send', handleRealtimeSend);
 
     const handleResume = () => {
-      if (document.visibilityState === 'visible') { sync(); connect(); }
+      if (document.visibilityState === 'visible') connect();
     };
     const handleOnline = () => {
-      sync();
       if (!socket || socket.readyState > WebSocket.OPEN) connect();
     };
     document.addEventListener('visibilitychange', handleResume);
-    window.addEventListener('focus', sync);
     window.addEventListener('online', handleOnline);
     const handlePushMessage = (event) => {
       if (event.data?.type !== 'HUGO_PUSH') return;
-      sync();
       window.dispatchEvent(new CustomEvent('hugo:notification', { detail: event.data.payload }));
     };
     navigator.serviceWorker?.addEventListener('message', handlePushMessage);
@@ -160,7 +126,6 @@ export default function PWARealtimeBridge() {
 
     return () => {
       disposed = true;
-      abortRef.current?.abort();
       window.clearTimeout(retryTimer.current);
       if (stableTimer) window.clearTimeout(stableTimer);
       window.removeEventListener('hugo:realtime-send', handleRealtimeSend);
@@ -171,7 +136,6 @@ export default function PWARealtimeBridge() {
         pending.addEventListener('open', () => pending.close(), { once: true });
       } else if (socket) socket.close();
       document.removeEventListener('visibilitychange', handleResume);
-      window.removeEventListener('focus', sync);
       window.removeEventListener('online', handleOnline);
       navigator.serviceWorker?.removeEventListener('message', handlePushMessage);
     };

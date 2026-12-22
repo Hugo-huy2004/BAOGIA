@@ -1,4 +1,4 @@
-
+import { mayMeasure } from "./consent";
 const API_BASE = import.meta.env.VITE_API_URL || "/api";
 // Dev chỉ chạy mỗi Vite (một cổng), không có backend 8081 để nhận telemetry —
 // nên mặc định tắt khi dev, bật khi build production. Muốn ép thì đặt
@@ -59,7 +59,7 @@ function safePayload(event) {
 
 export function reportClientEvent(event) {
   if (typeof window === "undefined") return;
-  if (!runtimeEnabled) return;
+  if (!runtimeEnabled || !mayMeasure()) return;
   const payload = JSON.stringify(safePayload(event));
 
   // Không dùng sendBeacon: nó trả về true ngay khi request được xếp hàng, nên
@@ -118,7 +118,7 @@ function installPageViews() {
   let last = "";
   const send = () => {
     const page = window.location.pathname;
-    if (!runtimeEnabled || page === last || page.startsWith("/admin")) return;
+    if (!runtimeEnabled || !mayMeasure() || page === last || page.startsWith("/admin")) return;
     last = page;
     fetch(`${API_BASE}/ops/visit`, {
       method: "POST",
@@ -136,6 +136,7 @@ function installPageViews() {
     };
   }
   window.addEventListener("popstate", send);
+  window.addEventListener("hugo:consent", send);
   send();
 }
 

@@ -9,14 +9,8 @@ import OAuthToken from '../models/OAuthToken.js';
 import OAuthAuthorizationCode from '../models/OAuthAuthorizationCode.js';
 import UserProfile from '../models/UserProfile.js';
 import ReadingSession from '../models/ReadingSession.js';
-import CheckinRecord from '../models/CheckinRecord.js';
-import StockPosition from '../models/StockPosition.js';
-import StockTrade from '../models/StockTrade.js';
 import ScheduledPush from '../models/ScheduledPush.js';
 import mongoose from 'mongoose';
-import JoyLedger from '../models/JoyLedger.js';
-import JoyGiftCard from '../models/JoyGiftCard.js';
-import PendingTransfer from '../models/PendingTransfer.js';
 import SupportTicket from '../models/SupportTicket.js';
 import SecurityAppeal from '../models/SecurityAppeal.js';
 import SecurityModeration from '../models/SecurityModeration.js';
@@ -86,6 +80,8 @@ const removeOwnedApps = async (email) => {
   await OAuthClient.deleteMany({ ownerEmail: email });
 };
 
+const RETIRED_COLLECTIONS = ['joycreditprofiles', 'joyledgers', 'stockpositions', 'stocktrades', 'checkinrecords', 'bookings'];
+
 const removeMemberData = async (bio) => {
   const email = String(bio.email || '').trim().toLowerCase();
   const emailFilter = { email };
@@ -100,16 +96,12 @@ const removeMemberData = async (bio) => {
     OAuthAuthorizationCode.deleteMany(memberEmailFilter),
     UserProfile.deleteMany(emailFilter),
     ReadingSession.deleteMany(memberEmailFilter),
-    CheckinRecord.deleteMany(emailFilter),
-    StockPosition.deleteMany(emailFilter),
-    StockTrade.deleteMany(emailFilter),
     ScheduledPush.deleteMany(emailFilter),
-    // JOYlater đã gỡ 31/10/2026 (bỏ cả model) nhưng hồ sơ tín dụng cũ vẫn là dữ
-    // liệu cá nhân — xoá tài khoản thì phải xoá theo.
-    mongoose.connection.collection('joycreditprofiles').deleteMany(emailFilter),
-    JoyLedger.deleteMany(emailFilter),
-    JoyGiftCard.deleteMany({ redeemedBy: email }),
-    PendingTransfer.deleteMany({ $or: [{ fromEmail: email }, { toEmail: email }] }),
+    // JOY, sàn ảo và đặt lịch đã gỡ (bỏ cả model) nhưng bản ghi cũ vẫn là dữ liệu
+    // cá nhân còn trong DB — xoá tài khoản thì phải xoá theo.
+    ...RETIRED_COLLECTIONS.map((name) => mongoose.connection.collection(name).deleteMany(emailFilter)),
+    mongoose.connection.collection('joygiftcards').deleteMany({ redeemedBy: email }),
+    mongoose.connection.collection('pendingtransfers').deleteMany({ $or: [{ fromEmail: email }, { toEmail: email }] }),
     SupportTicket.deleteMany(emailFilter),
     removeSecurityAppeals(email),
     SecurityModeration.deleteMany(emailFilter),

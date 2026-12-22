@@ -1,10 +1,8 @@
 import { useState, useEffect } from "react";
-import { useNavigate, useLocation } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { useViewTransitionNavigate } from "../../utils/viewTransitions";
 import { motion, AnimatePresence } from "framer-motion";
-import { useJoyStore } from "../../stores/joyStore";
 import { useTranslation } from "react-i18next";
-import { joyNumber } from "../../lib/joyDisplay";
 import HugoLogo from "../HugoLogo";
 
 /**
@@ -16,7 +14,6 @@ import HugoLogo from "../HugoLogo";
 const NAV_ITEMS = [
   { id: "today", labelKey: "memberPortal.navigation.today", icon: "today", path: "/member/today" },
   { id: "apps", labelKey: "memberPortal.navigation.apps", icon: "grid_view", path: "/member/apps" },
-  { id: "wallet", labelKey: "memberPortal.navigation.wallet", icon: "account_balance_wallet", path: "/member/utilities/joy_wallet" },
   { id: "activity", labelKey: "memberPortal.navigation.activity", icon: "notifications", path: "/member/activity" },
 ];
 
@@ -46,8 +43,6 @@ export default function DesktopAppleLayout({
 }) {
   const { t } = useTranslation();
   const navigate = useViewTransitionNavigate(useNavigate());
-  const location = useLocation();
-  const joyBalance = useJoyStore((s) => s.balance);
   const [compact, setCompact] = useState(() => window.matchMedia(COMPACT).matches);
   const [open, setOpen] = useState(() => !window.matchMedia(COMPACT).matches);
 
@@ -73,9 +68,6 @@ export default function DesktopAppleLayout({
 
   const avatarUrl = memberSession?.avatarUrl || bio?.avatarUrl;
   const displayName = memberSession?.displayName || bio?.displayName || t("memberPortal.navigation.memberFallback");
-  const joy = joyBalance || bio?.joyBalance || 0;
-  const walletActive = activeTab === "wallet" || location.pathname.includes("/utilities/joy_wallet");
-  const current = walletActive ? "wallet" : activeTab;
   const overlay = compact && open;
   const go = (path) => {
     navigate(path);
@@ -83,7 +75,7 @@ export default function DesktopAppleLayout({
   };
 
   const navButton = (item) => {
-    const active = current === item.id;
+    const active = activeTab === item.id;
     const label = t(item.labelKey);
     const badge = item.id === "activity" && unreadCount > 0 ? (unreadCount > 99 ? "99+" : String(unreadCount)) : null;
     return (
@@ -115,7 +107,6 @@ export default function DesktopAppleLayout({
               <motion.span {...fade} className="relative flex min-w-0 flex-1 items-center justify-between gap-2">
                 <span className="truncate">{label}</span>
                 {badge && <span className="min-w-[22px] rounded-full bg-primary px-1.5 text-center text-[12px] font-semibold leading-[22px] text-primary-foreground">{badge}</span>}
-                {item.id === "wallet" && !isGuestMode && <span className="text-[13px] tabular-nums text-muted-foreground">{joyNumber(joy)}</span>}
               </motion.span>
             )}
           </AnimatePresence>
@@ -124,7 +115,7 @@ export default function DesktopAppleLayout({
     );
   };
 
-  const accountActive = current === "account";
+  const accountActive = activeTab === "account";
 
   return (
     <div className="desktop-apple-layout flex h-[100dvh] min-h-[100dvh] w-full overflow-hidden bg-background font-sans text-foreground" data-portal-area={activeTab}>
@@ -210,14 +201,14 @@ export default function DesktopAppleLayout({
           </button>
           <AnimatePresence mode="wait" initial={false}>
             <motion.h1
-              key={current}
+              key={activeTab}
               initial={{ opacity: 0, y: 4 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -4 }}
               transition={{ duration: 0.15 }}
               className="truncate text-[17px] font-semibold tracking-tight text-foreground"
             >
-              {t(`memberPortal.navigation.${current}`, "Hugo Studio")}
+              {t(`memberPortal.navigation.${activeTab}`, "Hugo Studio")}
             </motion.h1>
           </AnimatePresence>
         </header>

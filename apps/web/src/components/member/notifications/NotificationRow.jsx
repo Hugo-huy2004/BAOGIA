@@ -1,10 +1,5 @@
-import { signedJoy, timeAgo, tintOf } from "./notificationModel";
+import { timeAgo, tintOf } from "./notificationModel";
 import { useTranslation } from "react-i18next";
-
-const DIRECTION_ICON = { in: "arrow_downward", out: "arrow_upward" };
-
-/** Chữ cái đầu của tên, dùng khi người đó không có ảnh. */
-const initial = (name) => (name || "?").trim().charAt(0).toUpperCase();
 
 /**
  * Một dòng thông báo.
@@ -18,11 +13,9 @@ const initial = (name) => (name || "?").trim().charAt(0).toUpperCase();
  */
 export default function NotificationRow({ item, index = 0, onOpen, onAction, onDismiss }) {
   const { t, i18n } = useTranslation();
-  const hasBalance = typeof item.balanceAfter === "number" && Number.isFinite(item.balanceAfter);
   const language = i18n.resolvedLanguage || i18n.language || "vi";
-  const isMoney = item.direction !== "none";
   const tint = tintOf(item);
-  const icon = DIRECTION_ICON[item.direction] || item.icon || "notifications";
+  const icon = item.icon || "notifications";
 
   return (
     <div
@@ -30,11 +23,8 @@ export default function NotificationRow({ item, index = 0, onOpen, onAction, onD
       data-unread={!item.read}
       style={{ animationDelay: `${Math.min(index, 9) * 45}ms`, "--hgn-row-tint": tint }}
     >
-      <span className="hgn-dir" data-dir={item.direction} data-unread={!item.read}>
+      <span className="hgn-dir" data-unread={!item.read}>
         <span className="material-symbols-outlined text-[19px]">{icon}</span>
-        {item.counterparty && (
-          <span className="hgn-dir-avatar" aria-hidden="true">{initial(item.counterparty)}</span>
-        )}
       </span>
 
       {/* Cả dòng là một nút: chạm là đánh dấu đã đọc, có đích thì đi luôn.
@@ -48,7 +38,6 @@ export default function NotificationRow({ item, index = 0, onOpen, onAction, onD
         <span className="hgn-row-head">
           <span className="hgn-row-title">{item.title}</span>
           <span className="hgn-row-meta">
-            {isMoney && <span className="hgn-amount" data-dir={item.direction}>{signedJoy(item.amount, language)}</span>}
             <span className="hgn-dim text-[13px]">{timeAgo(item.at, new Date(), language)}</span>
             {!item.read && <span className="hgn-unread-dot" />}
           </span>
@@ -58,30 +47,9 @@ export default function NotificationRow({ item, index = 0, onOpen, onAction, onD
           <span className="hgn-dim mt-0.5 line-clamp-2 block whitespace-pre-line text-[13px] leading-snug">{item.message}</span>
         )}
 
-        {/* Số liệu là field riêng, không phải chữ bóc từ câu ra.
-            Kèm TÊN APP phát sinh: "+120 JOY" mà không biết mình được thưởng ở
-            đâu thì người đọc không kiểm chứng được gì. Tên tra từ catalog —
-            cùng nguồn mà AppFrame và Home dùng, nên luôn khớp và luôn đúng
-            ngôn ngữ đang chọn. */}
-        {/* typeof, không Number(): Number(null) = 0 → thông báo không có số dư
-            từng hiện "Số dư 0 JOY". */}
-        {(hasBalance || item.refCode || item.appId) && (
-          <span className="hgn-dim mt-1 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[13px]">
-            {item.appId && (
-              <span className="hgn-app-tag">
-                {t(`utilities.catalog.${item.appId}.title`, item.appId)}
-              </span>
-            )}
-            {hasBalance && (
-              <span>
-                {/* Số THÔ: chuỗi dịch đã tự định dạng bằng {{value, joy}}. Đưa vào
-                    chuỗi "1.234 JOY" thì bộ định dạng đọc ra NaN → "0 JOY". */}
-                {t("memberPortal.notificationCenter.balance", {
-                  value: item.balanceAfter,
-                })}
-              </span>
-            )}
-            {item.refCode && <span className="font-mono">{item.refCode}</span>}
+        {item.appId && (
+          <span className="hgn-dim mt-1 block text-[13px]">
+            <span className="hgn-app-tag">{t(`utilities.catalog.${item.appId}.title`, item.appId)}</span>
           </span>
         )}
       </button>

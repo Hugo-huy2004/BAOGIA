@@ -1,9 +1,8 @@
 /**
- * Nguồn DUY NHẤT cho 4 gói dịch vụ — phần KHÔNG dịch.
+ * Nguồn DUY NHẤT cho ba kiểu website — phần KHÔNG dịch.
  *
- * Câu chữ (tiêu đề, mô tả, bao gồm, chưa bao gồm, bảo hành, hỏi đáp) nằm trong `servicePkg.*` của `apps/web/src/i18n/locales/<lang>/translation.json`
- * và đọc ra bằng `apps/web/src/hooks/useServiceCopy.js`. Ba ngôn ngữ dùng chung khoá,
- * nên sửa lời ở một nơi là cả vi/en/zh cùng đổi cấu trúc.
+ * Câu chữ nằm trong `servicePkg.items.<id>` của translation.json (vi/en/zh, cùng khoá).
+ * Trang riêng: /web/<slug>.
  *
  * TÊN GÓI KHÔNG DỊCH. Hugo One / Hugo Story / Hugo Flow+ giữ
  * nguyên ở mọi ngôn ngữ, như cách Apple giữ iPhone và MacBook Air.
@@ -25,8 +24,7 @@
 export const servicePackages = [
   {
     id: "hugo-one",
-    slug: "hugo-one",
-    eyebrow: "01 · Hugo One",
+    slug: "one",
     name: "Hugo One",
     accent: "#0E9E96",
     accentDark: "#3FD9CE",
@@ -34,20 +32,15 @@ export const servicePackages = [
   },
   {
     id: "hugo-story",
-    slug: "hugo-story",
-    eyebrow: "02 · Hugo Story",
+    slug: "story",
     name: "Hugo Story",
     accent: "#4257D6",
     accentDark: "#8CA0FF",
     gradient: ["#6078EA", "#A76CF2"],
-    // Gói gợi ý mặc định: nhãn nói theo NHU CẦU ("hợp với quán, doanh nghiệp
-    // nhỏ"), không ghi "được chọn nhiều nhất" khi chưa có số liệu đơn hàng.
-    recommended: true,
   },
   {
     id: "hugo-flow-plus",
-    slug: "hugo-flow-plus",
-    eyebrow: "03 · Hugo Flow+",
+    slug: "flow",
     name: "Hugo Flow+",
     accent: "#C2571F",
     accentDark: "#FF9B62",

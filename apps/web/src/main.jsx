@@ -17,7 +17,7 @@ import { purgeRetiredData } from './lib/purgeRetiredData'
 // donate.hugowishpax.studio chỉ là địa chỉ ngắn: API không nhận origin này (CORS),
 // nên luôn đưa về trang ủng hộ trên www. vercel.json cũng chuyển hướng ở tầng CDN.
 if (window.location.hostname === 'donate.hugowishpax.studio') {
-  window.location.replace('https://www.hugowishpax.studio/pay/donate')
+  window.location.replace('https://www.hugowishpax.studio/donate')
 }
 
 // Dynamic import 404 auto-healing: when a new build deployment replaces hashed JS chunks,

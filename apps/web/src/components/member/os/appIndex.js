@@ -16,7 +16,6 @@ import { lazy } from "react";
 const APP_LOADERS = {
   eduhugo: () => import("../eduHugo/EduHugoApp"),
   qrhugo: () => import("../qrHugo/QrHugoApp"),
-  joy_wallet: () => import("../wallet/JoyWalletApp"),
   aura: () => import("../MemberAuraTab"),
   bio: () => import("../BioPreviewTab"),
 };

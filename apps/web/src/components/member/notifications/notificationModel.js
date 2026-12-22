@@ -1,15 +1,8 @@
+import { hasAppModule } from "../os/appIndex";
 import { localeForLanguage } from "../../../i18n/languages";
 
 /**
  * Chuẩn hoá dữ liệu cho trung tâm thông báo.
- *
- * Thay cho `parseJoyDetail` cũ — hàm đó dùng regex bóc số tiền / mã GD / số dư
- * ra từ CÂU TIẾNG VIỆT mà server viết. Đổi một chữ ở server (ví dụ "chuyển" →
- * "gửi") là client im lặng mất hết phần số, không lỗi, không ai biết.
- *
- * Giờ server gửi số liệu thành field riêng (amount/balanceAfter/refCode/
- * counterparty — xem apps/server/models/InAppNotification.js) và ở đây chỉ còn việc
- * chuẩn hoá dữ liệu hiển thị.
  */
 
 /**
@@ -18,8 +11,7 @@ import { localeForLanguage } from "../../../i18n/languages";
  * i18n hoặc packages/shared/notificationText.js, không nơi nào khác.
  */
 export const GROUPS = {
-  joy: { id: "joy", categories: ["joy", "payment"] },
-  account: { id: "account", categories: ["verification", "security", "package"] },
+  account: { id: "account", categories: ["verification", "security"] },
   system: { id: "system", categories: ["system", "general", "wellness"] },
 };
 
@@ -30,19 +22,13 @@ const CATEGORY_GROUP = new Map(
 /**
  * Icon + màu theo loại thông báo. Mỗi loại một khuôn mặt riêng để lướt mắt là
  * biết ngay việc gì, thay vì cả trang chỉ toàn một cái chuông giống nhau.
- *
- * Giao dịch JOY vẫn ưu tiên mũi tên hướng tiền (xem directionOf) — hướng tiền
- * quan trọng hơn chủ đề.
  */
 const CATEGORY_STYLE = {
   verification: { icon: "verified", tint: "#0A84FF" },
   security: { icon: "shield_person", tint: "#FF453A" },
-  package: { icon: "inventory_2", tint: "#BF5AF2" },
-  payment: { icon: "credit_card", tint: "#30D158" },
   wellness: { icon: "spa", tint: "#40C8E0" },
   system: { icon: "settings", tint: "#8E8E93" },
   general: { icon: "campaign", tint: "#FF9F0A" },
-  joy: { icon: "toll", tint: "#FF9F0A" },
 };
 
 const CATEGORY_ICON = Object.fromEntries(
@@ -51,8 +37,6 @@ const CATEGORY_ICON = Object.fromEntries(
 
 /** Màu của một dòng — dùng cho vòng tròn icon và chấm chưa đọc. */
 export function tintOf(item) {
-  if (item.direction === "in") return "#30D158";
-  if (item.direction === "out") return "#FF9F0A";
   return (CATEGORY_STYLE[item.category] || CATEGORY_STYLE.system).tint;
 }
 
@@ -72,39 +56,23 @@ function notificationDestination(rawUrl) {
 
   try {
     const parsed = new URL(raw, "https://hugo.local");
-    let pathname = parsed.pathname.replace(/\/+$/, "") || "/";
-
-    // Ví JOY đã dọn vào trang Tài khoản. Thông báo cũ trong hộp thư vẫn trỏ
-    // `/member/joy`, nên đổi đích thay vì để nó thành liên kết chết.
-    if (pathname === "/member/joy" || pathname.startsWith("/member/joy/")) {
-      pathname = "/member/account";
-    }
+    // Thông báo cũ trong DB còn ghi /member/utilities/<app>.
+    const pathname = parsed.pathname.replace(/\/+$/, "").replace(/^\/member\/utilities\//, "/member/") || "/";
 
     const isMeaningfulMemberRoute = (
       pathname === "/member/account"
-      || pathname.startsWith("/member/utilities/")
+      || hasAppModule(pathname.split("/")[2])
     );
-    const isPaymentRoute = /^\/pay\/[^/]+$/.test(pathname);
 
-    if (!isMeaningfulMemberRoute && !isPaymentRoute) return "";
+    if (!isMeaningfulMemberRoute) return "";
     return `${pathname}${parsed.search}${parsed.hash}`;
   } catch {
     return "";
   }
 }
 
-/**
- * Hướng dòng tiền. Dựa vào DẤU của `amount` chứ không đoán từ câu chữ.
- * 'in' = vào ví, 'out' = ra khỏi ví, 'none' = không phải giao dịch.
- */
-function directionOf(amount) {
-  if (typeof amount !== "number" || Number.isNaN(amount) || amount === 0) return "none";
-  return amount > 0 ? "in" : "out";
-}
-
 /** Một thông báo từ DB → hình dạng dùng để vẽ. */
 function fromNotification(n) {
-  const direction = directionOf(n.amount);
   return {
     key: `n:${n._id}`,
     id: n._id,
@@ -112,17 +80,12 @@ function fromNotification(n) {
     at: n.createdAt,
     title: n.title,
     message: n.message || "",
-    amount: typeof n.amount === "number" ? n.amount : null,
-    balanceAfter: typeof n.balanceAfter === "number" ? n.balanceAfter : null,
-    refCode: n.refCode || "",
-    counterparty: n.counterparty || "",
-    direction,
     category: n.category || "system",
     // App phát sinh (id trong packages/shared/appRegistry.js). Tên hiển thị KHÔNG dựng ở
     // đây: nó phụ thuộc ngôn ngữ đang chọn, nên phải tra bằng `t()` lúc vẽ.
     appId: n.appId || "",
     group: groupOf(n.category),
-    icon: direction === "none" ? (CATEGORY_ICON[n.category] || "notifications") : null,
+    icon: CATEGORY_ICON[n.category] || "notifications",
     actionUrl: notificationDestination(n.actionUrl),
     read: Boolean(n.read),
     dismissible: true,
@@ -192,12 +155,4 @@ export function timeAgo(at, now = new Date(), language = "vi") {
     day: "2-digit",
     month: "short",
   });
-}
-
-import { joyText } from "../../../lib/joyDisplay";
-
-/** Số JOY có dấu, để hiện "+150 JOYmi" / "−165 JOYlu". Dùng dấu trừ thật (U+2212). */
-export function signedJoy(amount) {
-  const absVal = Math.abs(Number(amount) || 0);
-  return `${amount > 0 ? "+" : "−"}${joyText(absVal)}`;
 }

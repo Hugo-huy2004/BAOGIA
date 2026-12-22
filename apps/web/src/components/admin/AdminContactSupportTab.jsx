@@ -1,19 +1,16 @@
 import { useState, useEffect, useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import { bookingApi } from "../../services/api/modules/bookingApi";
 import { supportTicketApi } from "../../services/api/modules/supportTicketApi";
 import { motion, AnimatePresence } from "framer-motion";
 
-export default function AdminContactSupportTab({ showNotification, triggerConfirm }) {
+export default function AdminContactSupportTab({ showNotification }) {
   const { t } = useTranslation();
   
   // Data
-  const [bookings, setBookings] = useState([]);
   const [supportTickets, setSupportTickets] = useState([]);
   const [loading, setLoading] = useState(true);
   
   // UI State
-  const [activeSubTab, setActiveSubTab] = useState("bookings"); // 'bookings' | 'support'
   const [searchQuery, setSearchQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState("pending"); // 'all' | 'pending' | 'resolved'
   
@@ -24,12 +21,8 @@ export default function AdminContactSupportTab({ showNotification, triggerConfir
   const fetchData = async () => {
     setLoading(true);
     try {
-      const [bookingsData, ticketsData] = await Promise.all([
-        bookingApi.getBookings(),
-        supportTicketApi.getTickets({ limit: 100 }) // Fetching up to 100 tickets to manage locally for simplicity in split-pane
-      ]);
+      const ticketsData = await supportTicketApi.getTickets({ limit: 100 });
       // Dữ liệu sai hình (lỗi máy chủ trả về object) không được làm sập cả khu admin.
-      setBookings(Array.isArray(bookingsData) ? bookingsData : []);
       setSupportTickets(Array.isArray(ticketsData?.tickets) ? ticketsData.tickets : []);
     } catch (err) {
       console.error(err);
@@ -45,41 +38,17 @@ export default function AdminContactSupportTab({ showNotification, triggerConfir
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Clear selection on tab change
-  useEffect(() => {
-    setSelectedItem(null);
-    setSearchQuery("");
-  }, [activeSubTab]);
-
   // Derived lists
   const filteredList = useMemo(() => {
-    let list = [];
-    if (activeSubTab === "bookings") {
-      list = bookings.map(b => ({
-        id: b._id,
-        type: 'booking',
-        name: b.fullName,
-        email: b.email,
-        phone: b.phone,
-        content: b.message || t('adminTabs.bookings.empty'),
-        status: b.contacted ? 'resolved' : 'pending',
-        createdAt: b.createdAt,
-        expiresAt: b.expiresAt,
-        raw: b
-      }));
-    } else {
-      list = supportTickets.map(t => ({
-        id: t._id,
-        type: 'support',
-        name: t.fullName,
-        email: t.email,
-        phone: t.phone,
-        content: t.issue,
-        status: t.status === 'resolved' ? 'resolved' : 'pending',
-        createdAt: t.createdAt,
-        raw: t
-      }));
-    }
+    let list = supportTickets.map(ticket => ({
+      id: ticket._id,
+      name: ticket.fullName,
+      email: ticket.email,
+      phone: ticket.phone,
+      content: ticket.issue,
+      status: ticket.status === 'resolved' ? 'resolved' : 'pending',
+      createdAt: ticket.createdAt,
+    }));
 
     // Apply status filter
     if (statusFilter !== "all") {
@@ -98,9 +67,8 @@ export default function AdminContactSupportTab({ showNotification, triggerConfir
     }
 
     return list.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
-  }, [bookings, supportTickets, activeSubTab, statusFilter, searchQuery, t]);
+  }, [supportTickets, statusFilter, searchQuery]);
 
-  const pendingBookingsCount = useMemo(() => bookings.filter(b => !b.contacted).length, [bookings]);
   const pendingTicketsCount = useMemo(() => supportTickets.filter(t => t.status !== 'resolved').length, [supportTickets]);
 
   // Auto-select first item if none selected and list changes
@@ -118,30 +86,6 @@ export default function AdminContactSupportTab({ showNotification, triggerConfir
   }, [filteredList, loading]); // eslint-disable-line
 
   // Handlers
-  const handleToggleBookingContacted = async (bookingId, currentContacted) => {
-    const nextContacted = !currentContacted;
-    try {
-      const updated = await bookingApi.toggleContacted(bookingId, nextContacted);
-      showNotification(nextContacted ? t("admin.texts.txt_147") : t("admin.texts.txt_148"));
-      setBookings(prev => prev.map(b => b._id === bookingId ? updated : b));
-    } catch {
-      showNotification(t("admin.texts.txt_150"), "error");
-    }
-  };
-
-  const handleDeleteBooking = (bookingId) => {
-    triggerConfirm(t("admin.texts.txt_151"), async () => {
-      try {
-        await bookingApi.deleteBooking(bookingId);
-        showNotification(t("admin.texts.txt_152"));
-        setBookings(prev => prev.filter(b => b._id !== bookingId));
-        if (selectedItem?.id === bookingId) setSelectedItem(null);
-      } catch {
-        showNotification(t("admin.texts.txt_154"), "error");
-      }
-    });
-  };
-
   const handleResolveTicket = async (ticketId) => {
     try {
       await supportTicketApi.resolveTicket(ticketId);
@@ -150,18 +94,6 @@ export default function AdminContactSupportTab({ showNotification, triggerConfir
     } catch {
       showNotification(t("admin.texts.txt_157"), "error");
     }
-  };
-
-  // Utilities
-  const getAutoDeleteDays = (expiresAt) => {
-    if (!expiresAt) return null;
-    const todayMidnight = new Date();
-    todayMidnight.setHours(0, 0, 0, 0);
-    const expMidnight = new Date(expiresAt);
-    expMidnight.setHours(0, 0, 0, 0);
-    const diffTime = expMidnight.getTime() - todayMidnight.getTime();
-    const diffDays = Math.round(diffTime / (1000 * 60 * 60 * 24));
-    return diffDays > 0 ? diffDays : 0;
   };
 
   if (loading) {
@@ -179,35 +111,12 @@ export default function AdminContactSupportTab({ showNotification, triggerConfir
       <div className="border-b border-border bg-slate-50/50 dark:bg-card/40 shrink-0">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between px-6 py-4 gap-4">
           
-          {/* Sub-tabs */}
-          <div className="flex bg-slate-200/60 dark:bg-slate-800 p-1 rounded-xl w-max">
-            <button
-              onClick={() => setActiveSubTab("bookings")}
-              className={`flex items-center gap-1.5 px-4 py-2 text-xs font-bold uppercase tracking-wider rounded-lg transition-all ${
-                activeSubTab === "bookings" ? "bg-white dark:bg-slate-700 shadow-sm text-primary" : "text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              Lịch Hẹn
-              {pendingBookingsCount > 0 && (
-                <span className="px-1.5 min-w-[18px] h-[18px] rounded-full text-[10px] font-black leading-[18px] text-center bg-destructive text-white">
-                  {pendingBookingsCount}
-                </span>
-              )}
-            </button>
-            <button
-              onClick={() => setActiveSubTab("support")}
-              className={`flex items-center gap-1.5 px-4 py-2 text-xs font-bold uppercase tracking-wider rounded-lg transition-all ${
-                activeSubTab === "support" ? "bg-white dark:bg-slate-700 shadow-sm text-primary" : "text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              Hỗ Trợ 1:1
-              {pendingTicketsCount > 0 && (
-                <span className="px-1.5 min-w-[18px] h-[18px] rounded-full text-[10px] font-black leading-[18px] text-center bg-destructive text-white">
-                  {pendingTicketsCount}
-                </span>
-              )}
-            </button>
-          </div>
+          <h2 className="flex items-center gap-2 text-sm font-bold text-foreground">
+            Yêu cầu hỗ trợ
+            {pendingTicketsCount > 0 && (
+              <span className="min-w-[20px] rounded-full bg-destructive px-1.5 text-center text-[12px] font-bold leading-5 text-white">{pendingTicketsCount}</span>
+            )}
+          </h2>
 
           {/* Filters & Search */}
           <div className="flex items-center gap-3">
@@ -328,27 +237,11 @@ export default function AdminContactSupportTab({ showNotification, triggerConfir
                     <span className="material-symbols-outlined text-sm">
                       {selectedItem.status === 'resolved' ? 'check_circle' : 'pending'}
                     </span>
-                    {selectedItem.status === 'resolved' ? 'Đã Xử Lý / Đã Liên Hệ' : 'Đang Chờ Xử Lý'}
+                    {selectedItem.status === 'resolved' ? 'Đã xử lý' : 'Đang Chờ Xử Lý'}
                   </div>
 
                   <div className="flex gap-2">
-                    {selectedItem.type === 'booking' && (
-                      <button
-                        onClick={() => handleToggleBookingContacted(selectedItem.id, selectedItem.raw.contacted)}
-                        className={`px-4 py-2 rounded-xl text-xs font-bold border transition-colors flex items-center gap-2 ${
-                          selectedItem.status === 'resolved'
-                            ? "bg-slate-50 border-border text-muted-foreground hover:bg-slate-100 dark:bg-slate-800"
-                            : "bg-primary text-white border-primary hover:bg-primary/90 shadow-md"
-                        }`}
-                      >
-                        <span className="material-symbols-outlined text-base">
-                          {selectedItem.status === 'resolved' ? 'undo' : 'done_all'}
-                        </span>
-                        {selectedItem.status === 'resolved' ? 'Đánh dấu chưa liên hệ' : 'Đánh dấu ĐÃ LIÊN HỆ'}
-                      </button>
-                    )}
-
-                    {selectedItem.type === 'support' && selectedItem.status === 'pending' && (
+                    {selectedItem.status === 'pending' && (
                       <button
                         onClick={() => handleResolveTicket(selectedItem.id)}
                         className="px-4 py-2 rounded-xl text-xs font-bold bg-success text-white hover:bg-success/90 transition-colors flex items-center gap-2 shadow-md"
@@ -358,15 +251,6 @@ export default function AdminContactSupportTab({ showNotification, triggerConfir
                       </button>
                     )}
                     
-                    {selectedItem.type === 'booking' && (
-                      <button
-                        onClick={() => handleDeleteBooking(selectedItem.id)}
-                        className="w-9 h-9 rounded-xl border border-destructive/30 text-destructive flex items-center justify-center hover:bg-destructive/10 transition-colors shrink-0"
-                        title="Xóa lịch hẹn này"
-                      >
-                        <span className="material-symbols-outlined text-[18px]">delete</span>
-                      </button>
-                    )}
                   </div>
                 </div>
 
@@ -402,14 +286,6 @@ export default function AdminContactSupportTab({ showNotification, triggerConfir
                     )}
                   </div>
 
-                  {/* Mã ưu đãi đã được server kiểm và trừ lúc nhận đơn — chỉ hiện kết quả. */}
-                  {selectedItem.type === 'booking' && selectedItem.raw.voucherCode && (
-                    <div className="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-success/10 border border-success/20 text-success text-xs font-bold">
-                      <span className="material-symbols-outlined text-lg">confirmation_number</span>
-                      Đã dùng mã <span className="font-mono">{selectedItem.raw.voucherCode}</span> · giảm {selectedItem.raw.voucherPercent}%
-                    </div>
-                  )}
-
                   {/* Message Body */}
                   <div>
                     <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider mb-3">Nội dung chi tiết</p>
@@ -417,21 +293,6 @@ export default function AdminContactSupportTab({ showNotification, triggerConfir
                       {selectedItem.content}
                     </div>
                   </div>
-
-                  {/* Metadata / Auto Delete */}
-                  {selectedItem.type === 'booking' && selectedItem.expiresAt && (
-                    <div className="pt-4">
-                      {(() => {
-                        const days = getAutoDeleteDays(selectedItem.expiresAt);
-                        return days > 0 ? (
-                          <div className="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-warning/10 border border-warning/20 text-warning text-xs font-bold">
-                            <span className="material-symbols-outlined text-lg">timer</span>
-                            Hệ thống sẽ tự động xóa yêu cầu này sau {days} ngày nữa.
-                          </div>
-                        ) : null;
-                      })()}
-                    </div>
-                  )}
 
                 </div>
               </motion.div>
@@ -446,7 +307,7 @@ export default function AdminContactSupportTab({ showNotification, triggerConfir
                 </div>
                 <p className="text-base font-bold text-foreground">Chọn một yêu cầu để xem chi tiết</p>
                 <p className="text-sm mt-2 text-center max-w-sm leading-relaxed">
-                  Quản lý tất cả lịch hẹn tư vấn và yêu cầu hỗ trợ 1:1 từ thành viên trong hệ thống.
+                  Yêu cầu hỗ trợ thành viên gửi tới nằm ở đây.
                 </p>
               </motion.div>
             )}

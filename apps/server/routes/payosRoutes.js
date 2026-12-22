@@ -7,7 +7,6 @@ const PayOS = pkg.PayOS || pkg;
 import crypto from 'crypto';
 import PaymentLink from '../models/PaymentLink.js';
 import { requireAdmin, rejectMinorActor } from '../middleware/authMiddleware.js';
-import { logError } from '../utils/alert.js';
 import { sendDonationThankYou } from '../services/donationThankYouService.js';
 import dotenv from 'dotenv';
 dotenv.config();
@@ -42,7 +41,7 @@ const DONATION_MAX_AMOUNT = 100000000;
 const DONATION_STEP = 10000;
 const DONATION_REVIEW_AMOUNT = 10000000;
 const DONATION_LINK_TTL_MS = 15 * 60 * 1000;
-const DONATION_TERMS_VERSION = '2026-11-16';
+const DONATION_TERMS_VERSION = '2026-12-22';
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PHONE_PATTERN = /^[0-9+()\-\s]{8,15}$/;
 const donationCreateLimiter = rateLimit({
@@ -171,136 +170,6 @@ const finalizePaidLink = async (link, transaction = {}) => {
   await deliverDonationThankYou(link);
   return link;
 };
-
-// [Admin] Create a new Payment Link
-router.post('/create', requireAdmin, async (req, res) => {
-  try {
-    const { amount, reason } = req.body;
-    
-    if (!amount || !reason) {
-      return res.status(400).json({ error: 'Vui lòng cung cấp số tiền và lý do.' });
-    }
-
-    // Generate unique Order Code (must be integer, max 53 bit)
-    const orderCode = Number(String(Date.now()).slice(-6) + Math.floor(Math.random() * 1000));
-    
-    // Generate custom Link ID for frontend
-    const customLinkId = createCustomLinkId();
-    
-    // The domain where the frontend is hosted
-    // Should be from process.env or fallback
-    const frontendUrl = getFrontendUrl(req);
-    
-    const requestData = {
-      orderCode,
-      amount: Number(amount),
-      description: reason.substring(0, 25), // PayOS max 25 chars
-      cancelUrl: `${frontendUrl}/pay/${customLinkId}?status=cancelled`,
-      returnUrl: `${frontendUrl}/pay/${customLinkId}?status=success`,
-    };
-
-    let paymentData;
-    try {
-      paymentData = await payos.paymentRequests.create(requestData);
-    } catch (payosError) {
-      console.error("PayOS Error:", payosError);
-      logError({ source: 'payos', message: 'Tạo link chuyển khoản lỗi: ' + (payosError.message || 'Unknown'), stack: payosError?.stack, meta: { amount, reason } });
-      return res.status(500).json({ error: 'Lỗi khi gọi PayOS: ' + (payosError.message || 'Unknown') });
-    }
-
-    const newLink = new PaymentLink({
-      customLinkId,
-      orderCode,
-      amount: Number(amount),
-      reason,
-      checkoutUrl: paymentData.checkoutUrl,
-      status: 'PENDING',
-      bin: paymentData.bin,
-      accountNumber: paymentData.accountNumber,
-      accountName: paymentData.accountName,
-      qrCode: paymentData.qrCode
-    });
-
-    await newLink.save();
-
-    res.status(201).json({
-      success: true,
-      data: newLink
-    });
-
-  } catch (error) {
-    console.error('Error creating payment link:', error);
-    res.status(500).json({ error: 'Lỗi server' });
-  }
-});
-
-import { notifyMember } from '../utils/notifyMember.js';
-
-// [Admin] Request Payment from a specific user
-router.post('/request-payment', requireAdmin, async (req, res) => {
-  try {
-    const { email, amount, reason } = req.body;
-    
-    if (!email || !amount || !reason) {
-      return res.status(400).json({ error: 'Vui lòng cung cấp email, số tiền và lý do.' });
-    }
-
-    const orderCode = Number(String(Date.now()).slice(-6) + Math.floor(Math.random() * 1000));
-    const customLinkId = createCustomLinkId();
-    const frontendUrl = getFrontendUrl(req);
-    
-    const requestData = {
-      orderCode,
-      amount: Number(amount),
-      description: reason.substring(0, 25),
-      cancelUrl: `${frontendUrl}/pay/${customLinkId}?status=cancelled`,
-      returnUrl: `${frontendUrl}/pay/${customLinkId}?status=success`,
-    };
-
-    let paymentData;
-    try {
-      paymentData = await payos.paymentRequests.create(requestData);
-    } catch (payosError) {
-      console.error("PayOS Error:", payosError);
-      return res.status(500).json({ error: 'Lỗi khi gọi PayOS' });
-    }
-
-    const newLink = new PaymentLink({
-      customLinkId,
-      orderCode,
-      amount: Number(amount),
-      reason,
-      checkoutUrl: paymentData.checkoutUrl,
-      status: 'PENDING',
-      bin: paymentData.bin,
-      accountNumber: paymentData.accountNumber,
-      accountName: paymentData.accountName,
-      qrCode: paymentData.qrCode
-    });
-
-    await newLink.save();
-
-    // Send In-App Notification to the user
-    await notifyMember({
-      email,
-      type: 'warning',
-      category: 'payment',
-      key: 'event.paymentRequest',
-      params: { amount: Number(amount), reason },
-      actionUrl: `/pay/${customLinkId}`,
-    });
-
-    res.status(201).json({
-      success: true,
-      data: newLink,
-      message: `Đã gửi yêu cầu thanh toán đến ${email}`
-    });
-
-  } catch (error) {
-    console.error('Error requesting payment:', error);
-    res.status(500).json({ error: 'Lỗi server' });
-  }
-});
 
 // [Public] Create a Donation Link
 router.post('/donate', donationCreateLimiter, rejectMinorActor, async (req, res) => {

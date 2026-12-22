@@ -6,7 +6,7 @@
  * 1. Ngăn chặn lỗi từ một nhánh tính năng (như Arcade, Chess, Radio...) làm sập toàn bộ tiến trình.
  * 2. Khi một nhánh gặp lỗi runtime/DB/exception liên tiếp:
  *    - Tự động ngắt riêng nhánh đó (trạng thái OPEN), phản hồi lỗi có cấu trúc (503 SERVICE_BRANCH_DEGRADED).
- *    - Toàn bộ các nhánh tính năng khác (Auth, Joy, Profile...) vẫn hoạt động bình thường 100%.
+ *    - Toàn bộ các nhánh tính năng khác (Auth, Profile...) vẫn hoạt động bình thường 100%.
  * 3. Tự động phục hồi (Self-Healing / HALF-OPEN) khi dịch vụ ổn định trở lại.
  */
 

@@ -6,8 +6,7 @@ import { notify } from "../../lib/notify";
  * Hồ sơ 360° của một người dùng.
  *
  * Trước đây màn hình quản trị chỉ hiện Bio + 20 dòng ví + vài phiếu hỗ trợ.
- * Những thứ CẦN admin bấm nút mới đi tiếp được — đơn kháng nghị mở khoá, giao
- * dịch JOY bị giữ — không hiện ở đâu cả, nên chúng nằm chờ vĩnh viễn.
+ * Những thứ CẦN admin bấm nút mới đi tiếp được — đơn kháng nghị mở khoá — không hiện ở đâu cả, nên chúng nằm chờ vĩnh viễn.
  *
  * Bố cục: một dải số liệu để liếc, rồi các nhóm gập lại theo domain. Nhóm nào
  * ĐANG CHỜ NGƯỜI DUYỆT thì mở sẵn và đánh dấu — admin mở hồ sơ lên là thấy ngay
@@ -111,11 +110,6 @@ export default function AdminUserOverview({ userId, onClose }) {
     () => (data?.security?.appeals || []).filter((a) => !a.status || a.status === "pending"),
     [data],
   );
-  const heldTransfers = useMemo(
-    () => (data?.wallet?.heldTransfers || []).filter((t) => !t.status || ["pending", "held", "review"].includes(t.status)),
-    [data],
-  );
-
   const act = async (key, run, question) => {
     const confirmed = await notify.confirm({ title: "Xác nhận", message: question });
     if (!confirmed) return;
@@ -134,7 +128,7 @@ export default function AdminUserOverview({ userId, onClose }) {
   if (loading) return <p className="p-6 text-sm text-muted-foreground">Đang dựng hồ sơ…</p>;
   if (!data) return null;
 
-  const { bio, wallet, commerce, security, devices, learning, play, failed } = data;
+  const { bio, support, security, devices, learning, failed } = data;
 
   return (
     <div className="space-y-4">
@@ -162,19 +156,18 @@ export default function AdminUserOverview({ userId, onClose }) {
       ) : null}
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Stat icon="account_balance_wallet" label="Số dư JOY" value={fmt(bio?.joyBalance ?? bio?.joy ?? 0)} />
         <Stat icon="gavel" label="Sự kiện an ninh" value={fmt(security?.eventCount ?? 0)}
               tone={security?.eventCount ? "text-amber-600 dark:text-amber-400" : ""} />
         <Stat icon="pending_actions" label="Chờ admin duyệt"
-              value={fmt(pendingAppeals.length + heldTransfers.length)}
-              tone={pendingAppeals.length + heldTransfers.length ? "text-amber-600 dark:text-amber-400" : ""} />
-        <Stat icon="event" label="Lịch hẹn dịch vụ" value={fmt(count(commerce?.bookings))} />
+              value={fmt(pendingAppeals.length)}
+              tone={pendingAppeals.length ? "text-amber-600 dark:text-amber-400" : ""} />
+        <Stat icon="support_agent" label="Phiếu hỗ trợ" value={fmt(count(support?.tickets))} />
       </div>
 
       <Group icon="pending_actions" title="Việc đang chờ người duyệt"
-             badge={`${pendingAppeals.length} kháng nghị · ${heldTransfers.length} giao dịch bị giữ`}
-             urgent={pendingAppeals.length + heldTransfers.length > 0}>
-        {pendingAppeals.length + heldTransfers.length === 0 ? (
+             badge={`${pendingAppeals.length} kháng nghị`}
+             urgent={pendingAppeals.length > 0}>
+        {pendingAppeals.length === 0 ? (
           <p className="text-sm text-muted-foreground">Không có gì chờ xử lý.</p>
         ) : (
           <div className="space-y-4">
@@ -200,44 +193,14 @@ export default function AdminUserOverview({ userId, onClose }) {
                 </div>
               </div>
             ))}
-            {heldTransfers.map((tx) => (
-              <div key={tx._id} className="rounded-lg border border-border p-3">
-                <p className="text-sm font-semibold">
-                  Giao dịch bị giữ · {fmt(tx.numAmount)} JOY → {fmt(tx.toEmail)}
-                </p>
-                <p className="mt-1 text-xs text-muted-foreground">Mã {fmt(tx.txCode)} · {fmt(tx.createdAt)}</p>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  <button type="button" disabled={busy === tx._id}
-                    onClick={() => act(tx._id,
-                      () => adminBrainApi.reviewHeldTransfer(userId, tx._id, "release"),
-                      `Thả giao dịch ${tx.txCode} cho đi tiếp?`)}
-                    className="rounded-full bg-foreground px-4 py-2 text-xs font-semibold text-background disabled:opacity-50">
-                    Thả giao dịch
-                  </button>
-                  <button type="button" disabled={busy === tx._id}
-                    onClick={() => act(tx._id,
-                      () => adminBrainApi.reviewHeldTransfer(userId, tx._id, "block"),
-                      `Chặn hẳn giao dịch ${tx.txCode}?`)}
-                    className="rounded-full border border-border px-4 py-2 text-xs font-semibold disabled:opacity-50">
-                    Chặn
-                  </button>
-                </div>
-              </div>
-            ))}
           </div>
         )}
       </Group>
 
-      <Group icon="account_balance_wallet" title="Ví" badge={`${count(wallet?.ledger)} giao dịch`}>
-        <MiniTable rows={wallet?.ledger} columns={[["createdAt", "Thời điểm"], ["type", "Loại"], ["amount", "Số JOY"], ["description", "Diễn giải"]]} />
-      </Group>
-
-      <Group icon="storefront" title="Lịch hẹn và hỗ trợ"
-             badge={`${count(commerce?.bookings)} lịch hẹn · ${count(commerce?.tickets)} phiếu hỗ trợ`}>
+      <Group icon="support_agent" title="Hỗ trợ"
+             badge={`${count(support?.tickets)} phiếu hỗ trợ`}>
         <div className="space-y-5">
-          <MiniTable rows={commerce?.bookings} empty="Chưa đặt lịch dịch vụ nào."
-            columns={[["createdAt", "Gửi lúc"], ["status", "Trạng thái"], ["packageId", "Gói"], ["phone", "Liên hệ"], ["note", "Nội dung"]]} />
-          <MiniTable rows={commerce?.tickets} empty="Chưa gửi phiếu hỗ trợ."
+          <MiniTable rows={support?.tickets} empty="Chưa gửi phiếu hỗ trợ."
             columns={[["createdAt", "Thời điểm"], ["status", "Trạng thái"], ["subject", "Tiêu đề"]]} />
         </div>
       </Group>
@@ -262,13 +225,6 @@ export default function AdminUserOverview({ userId, onClose }) {
         </div>
       </Group>
 
-      <Group icon="sports_esports" title="Sàn ảo (đã gỡ)"
-             badge={`${count(play?.stockPositions)} vị thế`}>
-        <div className="space-y-5">
-          <MiniTable rows={play?.stockPositions} empty="Không giữ vị thế nào."
-            columns={[["symbol", "Mã"], ["quantity", "Số lượng"], ["avgPrice", "Giá vốn"]]} />
-        </div>
-      </Group>
     </div>
   );
 }

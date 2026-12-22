@@ -43,3 +43,11 @@ export function collide(solids, x, z, size, edge = EDGE) {
   const far = Math.hypot(px, pz); if (far > edge) { px *= edge / far; pz *= edge / far; }
   return [px, pz];
 }
+/** Nobody walks through anybody. bodies: { q: who (x, z), r, w: how easily they give way, 0 = never }. Two who meet both step to their right, so nobody gets stuck head-on. */
+export function part(bodies, solids) {
+  for (let i = 0; i < bodies.length; i += 1) for (let j = i + 1; j < bodies.length; j += 1) {
+    const a = bodies[i], b = bodies[j], all = a.w + b.w, min = a.r + b.r, dx = b.q.x - a.q.x, dz = b.q.z - a.q.z; if (!all || Math.abs(dx) > min || Math.abs(dz) > min) continue; const far = Math.hypot(dx, dz); if (far >= min) continue;
+    const nx = far > 0.001 ? dx / far : Math.sin(i), nz = far > 0.001 ? dz / far : Math.cos(i), gap = (min - far) / all; for (const [o, k] of [[a, -a.w * gap], [b, b.w * gap]]) if (o.w) { o.q.x += (nx - nz * 0.3) * k; o.q.z += (nz + nx * 0.3) * k; o.moved = true; }
+  }
+  for (const o of bodies) if (o.moved) { [o.q.x, o.q.z] = collide(solids, o.q.x, o.q.z, 0.3); o.moved = false; }
+}

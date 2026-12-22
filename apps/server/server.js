@@ -116,7 +116,7 @@ app.use((req, res, next) => {
   json(req, res, (err) => (err ? next(err) : form(req, res, next)));
 });
 
-// High-confidence exploit and server-owned JOY-field detection.
+// High-confidence exploit and tampering detection.
 app.use(requestThreatGuard);
 
 // Never expose driver paths, query details or stack-like diagnostics in 5xx.
@@ -316,7 +316,7 @@ server.listen(PORT, () => {
   initSmartNotificationService();
 
 
-  // Initialize daily cron jobs (e.g. JoyLedger 14-day cleanup)
+  // Initialize daily cron jobs
   initCronJobs();
 
 

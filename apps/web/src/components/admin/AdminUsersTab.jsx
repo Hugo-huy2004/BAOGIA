@@ -1,8 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import UserDetailModal from './UserDetailModal';
-import { formatJoyDual, formatJoyCompact } from '../../utils/joyFormatter';
-import { toDenom } from '../../../../../packages/shared/joyCurrency';
 
 const API_BASE_URL = import.meta.env.VITE_API_URL || '/api';
 
@@ -228,7 +226,6 @@ const AdminUsersTab = ({
                   <tr className="bg-slate-100/50 dark:bg-white/[0.02] text-slate-500 dark:text-slate-400 border-b border-slate-200/40 dark:border-white/10 font-black uppercase tracking-widest text-[9px]">
                     <th className="px-6 py-4">{t("admin.texts.txt_44")}</th>
                     <th className="px-6 py-4">Bio Link</th>
-                    <th className="px-6 py-4">Ví JOY</th>
                     <th className="px-6 py-4">{t("admin.texts.txt_45")}</th>
                     <th className="px-6 py-4">{t("admin.texts.txt_46")}</th>
                     <th className="px-6 py-4 text-center">{t("admin.texts.txt_47")}</th>
@@ -276,14 +273,6 @@ const AdminUsersTab = ({
                             </button>
                           </div>
                         </td>
-                        <td className="px-6 py-4 font-mono text-xs font-black text-amber-500 dark:text-amber-400 whitespace-nowrap">
-                          <div>{formatJoyDual(user.joyBalance || 0)}</div>
-                          {user.joyDenom && (
-                            <div className="text-[10px] text-purple-400 font-semibold font-sans">
-                              {toDenom(user.joyBalance || 0, user.joyDenom).amount.toLocaleString()} {toDenom(user.joyBalance || 0, user.joyDenom).code}
-                            </div>
-                          )}
-                        </td>
                         <td className="px-6 py-4 whitespace-nowrap">
                           {formatExpiration(user.expiresAt)}
                         </td>
@@ -305,7 +294,7 @@ const AdminUsersTab = ({
                             <button
                               onClick={() => setInspectingUser(user)}
                               className="px-3.5 py-1.5 rounded-full text-xs font-black bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-600 hover:from-blue-400 hover:to-purple-500 text-white shadow-[0_4px_16px_rgba(59,130,246,0.35)] hover:shadow-[0_6px_22px_rgba(59,130,246,0.5)] transition-all duration-300 active:scale-95 flex items-center gap-1.5 whitespace-nowrap shrink-0"
-                              title="Soi hồ sơ chi tiết, ví JOY & gửi Email"
+                              title="Soi hồ sơ chi tiết & gửi Email"
                             >
                               <span className="material-symbols-outlined text-[14px]">visibility</span>
                               <span>Soi chi tiết</span>
@@ -359,7 +348,7 @@ const AdminUsersTab = ({
                 const expDays = getExpirationDaysOnly(user.expiresAt);
                 return (
                   <div key={user._id} className="p-3 rounded-2xl bg-slate-900/60 dark:bg-black/50 border border-white/10 shadow-md space-y-2">
-                    {/* Header Row: Avatar, Name, Status, JOY */}
+                    {/* Header Row: Avatar, Name, Status */}
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-2 min-w-0">
                         <div className="relative w-7 h-7 shrink-0">
@@ -379,9 +368,6 @@ const AdminUsersTab = ({
                       </div>
                       
                       <div className="flex items-center gap-1.5 shrink-0">
-                        <span className="text-[10px] font-mono font-black text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded-full border border-amber-500/20">
-                          {formatJoyCompact(user.joyBalance || 0)}
-                        </span>
                         <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[8.5px] font-extrabold border ${
                           user.status === 'locked'
                             ? "bg-rose-500/15 text-rose-400 border-rose-500/30"

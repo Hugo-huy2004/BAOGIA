@@ -6,7 +6,7 @@
  *    dùng như một app có nút Quay lại, chứ không phải bãi thẻ chết.
  *  • Tra cứu mở ô nhập tự do (ForceReply): gõ email, tên, slug hay số điện
  *    thoại đều được — Boss không phải nhớ mình đang tra theo trường nào.
- *  • Kết quả ra thành nút bấm. Chỉ khi cần một chuỗi tuỳ ý (số JOY lẻ) mới hỏi
+ *  • Kết quả ra thành nút bấm. Chỉ khi cần một chuỗi tuỳ ý (nội dung thư) mới hỏi
  *    lại bằng ô nhập.
  *
  * `callback_data` của Telegram tối đa 64 byte, nên khoá theo _id của Mongo (24
@@ -15,8 +15,6 @@
 import Bio from '../models/Bio.js';
 import SupportTicket from '../models/SupportTicket.js';
 import AdminAuditLog from '../models/AdminAuditLog.js';
-import JoyLedger from '../models/JoyLedger.js';
-import { awardJoy } from '../utils/joyService.js';
 import { bioAge, isMinorAge, GUARDIAN_CONSENT_AGE } from '../utils/memberAge.js';
 import { revokeMemberSession } from '../utils/memberSession.js';
 import { sendTelegramMessage, editTelegramMessage, askTelegramInput } from './telegramService.js';
@@ -41,10 +39,9 @@ const shortId = (bio) => String(bio._id);
 
 // ─── MÀN HÌNH CHÍNH ──────────────────────────────────────────────────────────
 export async function homeScreen() {
-  const [members, tickets, frozen, dueChecks] = await Promise.all([
+  const [members, tickets, dueChecks] = await Promise.all([
     Bio.countDocuments(),
     SupportTicket.countDocuments({ status: 'pending' }),
-    Bio.countDocuments({ isJoyWalletFrozen: true }),
     Bio.countDocuments({ 'identityCheck.nextDueAt': { $lte: new Date() } }),
   ]);
 
@@ -53,7 +50,6 @@ export async function homeScreen() {
     '',
     `👥 Thành viên: <b>${fmt(members)}</b>`,
     `📩 Ticket chờ: <b>${tickets}</b>`,
-    `❄️ Ví đang đóng băng: <b>${frozen}</b>`,
     `🪪 Đang chờ kiểm tra thông tin: <b>${dueChecks}</b>`,
     `🔧 Bảo trì: <b>${global.IS_SYSTEM_MAINTENANCE ? 'ĐANG BẬT' : 'tắt'}</b>`,
     '',
@@ -67,11 +63,9 @@ export async function homeScreen() {
         [{ text: '🔍 Tra cứu thành viên', callback_data: 'k:find' }],
         [
           { text: '🆕 Mới nhất', callback_data: 'k:latest' },
-          { text: '💰 Nhiều JOY nhất', callback_data: 'k:rich' },
         ],
         [
           { text: '🪪 Chờ kiểm tra', callback_data: 'k:due' },
-          { text: '❄️ Ví đóng băng', callback_data: 'k:frozen' },
         ],
         [
           { text: '🛡️ An ninh 24h', callback_data: 'k:sec' },
@@ -97,7 +91,7 @@ function listScreen(title, bios, emptyHint) {
     markup: {
       inline_keyboard: [
         ...bios.map((b) => [{
-          text: `${b.displayName || b.email} · ${fmt(b.joyBalance)} JOY${b.isJoyWalletFrozen ? ' ❄️' : ''}`.slice(0, 60),
+          text: `${b.displayName || b.email} · ${b.email}`.slice(0, 60),
           callback_data: `k:m:${shortId(b)}`,
         }]),
         [{ text: '⬅️ Về bảng chính', callback_data: 'k:home' }],
@@ -137,9 +131,7 @@ async function memberScreen(bioDoc) {
   const id = shortId(bio);
   const age = bioAge(bio);
 
-  const [ledgerCount, lastTx, tickets, block] = await Promise.all([
-    JoyLedger.countDocuments({ email: bio.email }),
-    JoyLedger.findOne({ email: bio.email }).sort({ createdAt: -1 }).lean(),
+  const [tickets, block] = await Promise.all([
     SupportTicket.countDocuments({ email: bio.email, status: 'pending' }),
     findBlock(bio.email),
   ]);
@@ -155,11 +147,6 @@ async function memberScreen(bioDoc) {
       + (age !== null ? ` · <b>${age} tuổi</b>${isMinorAge(age) ? (age < GUARDIAN_CONSENT_AGE ? ' ⚠️ cần người giám hộ' : ' ⚠️ vị thành niên') : ''}` : ''),
     `🔗 /bio/${bio.slug || 'demo'}`,
     '',
-    `💰 Số dư: <b>${fmt(bio.joyBalance)} JOY</b> · đơn vị <b>${bio.joyDenom || 'chưa chọn'}</b>`,
-    `🛡️ Ví: <b>${bio.isJoyWalletFrozen ? '❄️ đang đóng băng' : 'hoạt động'}</b>`,
-    `📊 Giao dịch: <b>${fmt(ledgerCount)}</b>`
-      + (lastTx ? ` · gần nhất ${lastTx.amount > 0 ? '+' : ''}${fmt(lastTx.amount)} (${new Date(lastTx.createdAt).toLocaleDateString('vi-VN')})` : ''),
-    '',
     `🪪 Kiểm tra thông tin: <b>${ic.failStreak ? `đã trượt ${ic.failStreak} đợt` : due ? 'đang chờ trả lời' : 'bình thường'}</b>`
       + (ic.nextDueAt ? ` · đợt kế ${new Date(ic.nextDueAt).toLocaleDateString('vi-VN')}` : '')
       + (ic.lastVerifiedAt ? `\n     ✓ xác minh gần nhất ${new Date(ic.lastVerifiedAt).toLocaleDateString('vi-VN')} (${ic.lastField || '—'})` : '\n     <i>chưa từng xác minh</i>'),
@@ -174,11 +161,6 @@ async function memberScreen(bioDoc) {
     markup: {
       inline_keyboard: [
         [
-          { text: '🎁 Cộng / trừ JOY', callback_data: `k:joy:${id}` },
-          { text: bio.isJoyWalletFrozen ? '✅ Mở ví' : '❄️ Khoá ví', callback_data: `k:freeze:${id}` },
-        ],
-        [
-          { text: '📜 Lịch sử JOY', callback_data: `k:hist:${id}` },
           { text: '🎫 Ticket', callback_data: `k:tickets:${id}` },
         ],
         [
@@ -205,22 +187,6 @@ async function findBlock(email) {
   return findActiveSecurityBlock({ email }).catch(() => null);
 }
 
-function joyScreen(bio) {
-  const id = shortId(bio);
-  const amounts = [500, 1000, 5000];
-  return {
-    text: `🎁 <b>Điều chỉnh JOY</b>\n👤 ${bio.displayName || bio.email}\n💰 Hiện có: <b>${fmt(bio.joyBalance)} JOY</b>\n\n<i>Chọn mức, hoặc nhập số tuỳ ý.</i>`,
-    markup: {
-      inline_keyboard: [
-        amounts.map((a) => ({ text: `+${fmt(a)}`, callback_data: `k:joyx:${id}:${a}` })),
-        amounts.map((a) => ({ text: `−${fmt(a)}`, callback_data: `k:joyx:${id}:-${a}` })),
-        [{ text: '✍️ Nhập số khác', callback_data: `k:joyask:${id}` }],
-        [{ text: '⬅️ Về thẻ thành viên', callback_data: `k:m:${id}` }],
-      ],
-    },
-  };
-}
-
 // ─── BỘ ĐỊNH TUYẾN NÚT ───────────────────────────────────────────────────────
 /**
  * Trả về true nếu đã xử lý. Mọi màn hình đều SỬA tin đang mở để giữ một khung
@@ -229,7 +195,7 @@ function joyScreen(bio) {
  */
 export async function handleConsoleCallback({ chatId, messageId, data }) {
   if (!data.startsWith('k:')) return false;
-  const [, action, arg, extra] = data.split(':');
+  const [, action, arg] = data.split(':');
   const show = (screen) => editTelegramMessage(chatId, messageId, screen.text, screen.markup);
   const byId = (id) => Bio.findById(id);
 
@@ -252,20 +218,10 @@ export async function handleConsoleCallback({ chatId, messageId, data }) {
         await Bio.find().sort({ createdAt: -1 }).limit(5).lean(), 'Chưa có ai.'));
       return true;
 
-    case 'rich':
-      await show(listScreen('💰 <b>5 người nhiều JOY nhất</b>',
-        await Bio.find().sort({ joyBalance: -1 }).limit(5).lean(), 'Chưa có ai.'));
-      return true;
-
     case 'due':
       await show(listScreen('🪪 <b>Đang chờ kiểm tra thông tin</b>',
         await Bio.find({ 'identityCheck.nextDueAt': { $lte: new Date() } }).limit(8).lean(),
         'Không ai đang chờ — mọi người đều đã xác minh đúng hạn.'));
-      return true;
-
-    case 'frozen':
-      await show(listScreen('❄️ <b>Ví đang đóng băng</b>',
-        await Bio.find({ isJoyWalletFrozen: true }).limit(8).lean(), 'Không có ví nào bị đóng băng.'));
       return true;
 
     // Hai màn "đọc tình hình" mà trước đây chỉ có nếu Boss nhớ gõ đúng chữ.
@@ -306,45 +262,6 @@ export async function handleConsoleCallback({ chatId, messageId, data }) {
       return true;
     }
 
-    case 'joy': {
-      const bio = await byId(arg);
-      await show(bio ? joyScreen(bio) : { text: '❌ Không còn hồ sơ này.', markup: backOnly() });
-      return true;
-    }
-
-    case 'joyask':
-      setPendingInput(chatId, { kind: 'joy', id: arg });
-      await askTelegramInput(
-        chatId,
-        '✍️ <b>Nhập số JOY</b>\nSố dương là cộng, thêm dấu trừ là trừ (vd: <code>2500</code> hoặc <code>-800</code>):',
-        'vd: 2500',
-      );
-      return true;
-
-    case 'joyx': {
-      const bio = await byId(arg);
-      if (!bio) { await show({ text: '❌ Không còn hồ sơ này.', markup: backOnly() }); return true; }
-      const amount = Number(extra);
-      const updated = await applyJoy(bio, amount, 'Điều chỉnh bằng nút trên Telegram');
-      await show(await memberScreen(updated));
-      return true;
-    }
-
-    case 'freeze': {
-      const bio = await byId(arg);
-      if (!bio) { await show({ text: '❌ Không còn hồ sơ này.', markup: backOnly() }); return true; }
-      bio.isJoyWalletFrozen = !bio.isJoyWalletFrozen;
-      await bio.save();
-      await AdminAuditLog.create({
-        adminId: 'TELEGRAM_BOT_ADMIN',
-        adminUsername: 'SuperAdmin_Telegram',
-        action: bio.isJoyWalletFrozen ? 'freeze_wallet' : 'unfreeze_wallet',
-        targetEmail: bio.email,
-      });
-      await show(await memberScreen(bio));
-      return true;
-    }
-
     case 'logout': {
       const bio = await byId(arg);
       if (!bio) { await show({ text: '❌ Không còn hồ sơ này.', markup: backOnly() }); return true; }
@@ -372,20 +289,6 @@ export async function handleConsoleCallback({ chatId, messageId, data }) {
         targetEmail: bio.email,
       });
       await show(await memberScreen(bio));
-      return true;
-    }
-
-    case 'hist': {
-      const bio = await byId(arg);
-      if (!bio) { await show({ text: '❌ Không còn hồ sơ này.', markup: backOnly() }); return true; }
-      const rows = await JoyLedger.find({ email: bio.email }).sort({ createdAt: -1 }).limit(10).lean();
-      const body = rows.length
-        ? rows.map((r) => `${r.amount > 0 ? '🟢 +' : '🔴 '}${fmt(r.amount)} · <b>${fmt(r.balanceAfter)}</b>\n  <i>${r.source} · ${new Date(r.createdAt).toLocaleString('vi-VN')}</i>${r.description ? `\n  ${String(r.description).slice(0, 60)}` : ''}`).join('\n')
-        : '<i>Chưa có giao dịch nào.</i>';
-      await show({
-        text: `📜 <b>10 giao dịch gần nhất</b>\n👤 ${bio.displayName || bio.email}\n\n${body}`,
-        markup: { inline_keyboard: [[{ text: '⬅️ Về thẻ thành viên', callback_data: `k:m:${arg}` }]] },
-      });
       return true;
     }
 
@@ -454,19 +357,6 @@ export async function handleConsoleCallback({ chatId, messageId, data }) {
   }
 }
 
-async function applyJoy(bio, amount, note) {
-  if (!Number.isFinite(amount) || amount === 0) return bio;
-  const updated = await awardJoy(bio.email, amount, 'admin_adjustment', note, { bioDoc: bio });
-  await AdminAuditLog.create({
-    adminId: 'TELEGRAM_BOT_ADMIN',
-    adminUsername: 'SuperAdmin_Telegram',
-    action: 'telegram_joy_transfer',
-    targetEmail: bio.email,
-    details: { amount, newBalance: updated.joyBalance },
-  });
-  return updated;
-}
-
 /**
  * Boss vừa gõ vào ô nhập. Trả true nếu chữ đó là câu trả lời cho một nút đã bấm
  * — khi đó KHÔNG để nó rơi xuống bộ lệnh gõ tay hay AI bên dưới.
@@ -478,24 +368,6 @@ export async function handlePendingInput(chatId, text) {
   if (pending.kind === 'find') {
     const screen = await searchScreen(text);
     await sendTelegramMessage(chatId, screen.text, 'HTML', screen.markup);
-    return true;
-  }
-
-  if (pending.kind === 'joy') {
-    const bio = await Bio.findById(pending.id);
-    if (!bio) {
-      await sendTelegramMessage(chatId, '❌ Không còn hồ sơ này.', 'HTML', backOnly());
-      return true;
-    }
-    const amount = Number(String(text).replace(/[^\d-]/g, ''));
-    if (!Number.isFinite(amount) || amount === 0) {
-      await sendTelegramMessage(chatId, '❌ Không đọc được số. Thử lại: <code>2500</code> hoặc <code>-800</code>.', 'HTML',
-        { inline_keyboard: [[{ text: '↩️ Nhập lại', callback_data: `k:joyask:${pending.id}` }]] });
-      return true;
-    }
-    const updated = await applyJoy(bio, amount, `Nhập tay trên Telegram: ${amount}`);
-    const screen = await memberScreen(updated);
-    await sendTelegramMessage(chatId, `✅ Đã ${amount > 0 ? 'cộng' : 'trừ'} <b>${fmt(Math.abs(amount))} JOY</b>.\n\n${screen.text}`, 'HTML', screen.markup);
     return true;
   }
 

@@ -1,22 +1,19 @@
 import { lazy, Suspense, useState, useEffect, useRef, useCallback } from "react";
 import { useTranslation } from "react-i18next";
-import { useJoyStore } from "../../stores/joyStore";
 import AppFrame from "./os/AppFrame";
 import StandaloneInstallButton from "../ui/StandaloneInstallButton";
 import LazyBoundary from "./os/LazyBoundary";
 import { motion } from "framer-motion";
-import { joyText } from "../../lib/joyDisplay";
 
 // Đài (từng là app "Âm Thanh" riêng) gộp vào đây 25/10/2026 thành tab thứ hai,
-// thay cho trình lofi 3 luồng phải thuê bằng JOY. Nhạc phát qua thẻ audio dùng
+// thay cho trình lofi 3 luồng. Nhạc phát qua thẻ audio dùng
 // chung của radioStore nên đổi tab hẹn giờ ↔ đài không tắt nhạc.
 const MemberRadioTab = lazy(() => import("./MemberRadioTab"));
 
-// Base rewards x3.
 const FOCUS_PRESETS = [
-  { id: "lite", label: "Focus Lite", minutes: 25, reward: 15, icon: "local_cafe" },
-  { id: "deep", label: "Focus Deep", minutes: 60, reward: 45, icon: "psychology" },
-  { id: "master", label: "Focus Master", minutes: 180, reward: 150, icon: "workspace_premium" }
+  { id: "lite", label: "Focus Lite", minutes: 25, icon: "local_cafe" },
+  { id: "deep", label: "Focus Deep", minutes: 60, icon: "psychology" },
+  { id: "master", label: "Focus Master", minutes: 180, icon: "workspace_premium" }
 ];
 
 const THEME_ACCENTS = {
@@ -75,7 +72,6 @@ export default function MemberAuraTab({
   onRouteChange,
 }) {
   const { t } = useTranslation();
-  const fetchJoyBalance = useJoyStore((s) => s.fetchBalance);
 
   // Derive theme aesthetics
   // HugoAura owns only focus and audio. Portal backgrounds live in Account.
@@ -144,27 +140,6 @@ export default function MemberAuraTab({
     if (timerMode === "focus") {
       showToast?.(t("aura.toastFocusCompleted", { minutes: selectedMinutes }), "success");
       
-      // Award JOY points on backend
-      if (bio?.email) {
-        try {
-          const apiBase = import.meta.env.VITE_API_URL || "/api";
-          const res = await fetch(`${apiBase}/joy/award-focus`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ email: bio.email, minutes: selectedMinutes })
-          });
-          const data = await res.json();
-          if (res.ok && data.success) {
-            showToast?.(t("aura.toastJoyReceived", { amount: data.awarded }), "success");
-            fetchJoyBalance(bio.email);
-          } else {
-            showToast?.(data.error || t("aura.toastJoyFailed"), "error");
-          }
-        } catch (e) {
-          console.error("Failed to award focus points:", e);
-        }
-      }
-      
       // Toggle to Break Mode
       setTimerMode("break");
       setTimeLeft(5 * 60);
@@ -173,7 +148,7 @@ export default function MemberAuraTab({
       setTimerMode("focus");
       setTimeLeft(selectedMinutes * 60);
     }
-  }, [timerMode, bio, showToast, fetchJoyBalance, selectedMinutes, t]);
+  }, [timerMode, showToast, selectedMinutes, t]);
 
   // Pomodoro Interval Tick Effect using Delta Time
   useEffect(() => {
@@ -209,12 +184,6 @@ export default function MemberAuraTab({
 
   const handleToggleTimer = () => {
     if (!timerActive) {
-      // Starting — a fresh focus block (not a resume) lets the server stamp
-      // the start, since /award-focus checks elapsed time on its own clock.
-      if (timerMode === "focus" && timeLeft === selectedMinutes * 60) {
-        const apiBase = import.meta.env.VITE_API_URL || "/api";
-        fetch(`${apiBase}/joy/focus-start`, { method: "POST" }).catch(() => {});
-      }
       setTargetTime(Date.now() + timeLeft * 1000);
       setTimerActive(true);
     } else {
@@ -331,10 +300,10 @@ export default function MemberAuraTab({
                           dùng không đọc được đang chọn mốc nào. Cho xuống hai dòng
                           ở cỡ chữ đọc được là vừa đủ chỗ. */}
                       <span className="w-full text-center text-[13px] font-bold leading-tight">
-                        {t(`aura.preset${preset.id.charAt(0).toUpperCase() + preset.id.slice(1)}`)}
+                        {preset.label}
                       </span>
                       <span className={`text-[13px] font-bold mt-1.5 px-2 py-0.5 rounded-full whitespace-nowrap ${isActive ? "bg-white/20 text-white" : "bg-muted/50 text-muted-foreground"}`}>
-                        +{joyText(preset.reward)}
+                        {t("aura.minutes", { count: preset.minutes })}
                       </span>
                     </div>
                   </motion.button>

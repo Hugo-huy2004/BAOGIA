@@ -38,7 +38,6 @@ const buildDonationThankYouEmail = (donation) => {
             <h2 style="font-size:17px;color:#18181b">Những trải nghiệm đang có</h2>
             <ul style="padding-left:20px">
               <li>Bio .edu và hồ sơ số dành cho sinh viên.</li>
-              <li>JOY Wallet, phần thưởng và các tiện ích thành viên.</li>
               <li>IDE, Radio cùng những công cụ học tập và sáng tạo.</li>
               <li>Arcade, portfolio và dịch vụ thiết kế website của Hugo Studio.</li>
             </ul>

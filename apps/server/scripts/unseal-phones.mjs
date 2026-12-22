@@ -29,7 +29,6 @@ const open = (value) => {
 
 const JOBS = [
   ['bios', 'phone'],
-  ['bookings', 'phone'],
 ];
 
 await mongoose.connect(MONGODB_URI);

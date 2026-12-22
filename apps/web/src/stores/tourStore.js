@@ -38,15 +38,6 @@ export const TOUR_DEFINITIONS = {
       beforeStep: (actions) => { actions.switchTab('account'); actions.switchSubTab(null); }
     }
   ],
-  booking: [
-    {
-      selector: '#portal-tab-manage',
-      title: 'Quản Lý Lịch Hẹn',
-      content: 'Nơi hiển thị toàn bộ lịch đặt hẹn chụp/gặp mặt của khách hàng. Bạn có thể xem số Zalo và email của khách để tiện liên hệ.',
-      placement: 'bottom',
-      beforeStep: (actions) => actions.switchTab('manage')
-    }
-  ],
   utilities: [
     {
       selector: '#portal-tab-utilities',

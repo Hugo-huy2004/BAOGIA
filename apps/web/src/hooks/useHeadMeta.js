@@ -37,7 +37,7 @@ export const useHeadMeta = (options = {}) => {
   const title = options.title || "Hugo Studio";
   const description =
     options.description ||
-    "Hugo Studio giới thiệu các sản phẩm số, trang Bio và dịch vụ thiết kế website của Hugo Wishpax.";
+    "Hugo Studio là dự án cá nhân, phi lợi nhuận: làm website và mở miễn phí vài tiện ích cho người học.";
   const ogTitle = options.ogTitle || title;
   const ogDescription = options.ogDescription || description;
   const ogImage = options.ogImage || DEFAULT_IMAGE;

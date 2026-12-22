@@ -68,38 +68,13 @@ const BioSchema = new mongoose.Schema(
       type: Date,
       default: null
     },
-    // Vòng quay tháng sinh nhật: mỗi năm đúng một lượt. Năm đã quay nằm ở đây
-    // nên client có làm gì cũng không quay lại được lượt thứ hai.
-    birthdaySpinYear: {
-      type: Number,
-      default: 0
-    },
-    birthdaySpinPrize: {
-      type: Number,
-      default: 0
-    },
     // Hạng Star-14/Star-18 suy ra từ ngày sinh (utils/memberTier.js), chỉ hạng
     // danh dự là do admin gắn tay nên mới cần lưu.
     starVip: {
       type: Boolean,
       default: false
     },
-    // Voucher giảm giá dịch vụ làm web, phát kèm quà sinh nhật theo hạng.
-    // Không tự trừ tiền ở đâu cả: đây là mã người dùng đưa khi trao đổi dự án.
-    serviceVouchers: {
-      type: [{
-        code: { type: String, required: true },
-        percent: { type: Number, required: true },
-        scope: { type: String, default: '' },
-        label: { type: String, default: '' },
-        issuedAt: { type: Date, default: Date.now },
-        expiresAt: { type: Date, required: true },
-        usedAt: { type: Date, default: null }
-      }],
-      default: []
-    },
-    // Năm đã nhận quà sinh nhật theo hạng (ngày duy trì + voucher). Tách khỏi
-    // birthdaySpinYear để nếu sau này tách hai luồng thì không đụng nhau.
+    // Năm đã nhận quà sinh nhật theo hạng (cộng ngày duy trì).
     birthdayGiftYear: {
       type: Number,
       default: 0
@@ -139,54 +114,6 @@ const BioSchema = new mongoose.Schema(
       lng: { type: Number, default: null },
       distanceKm: { type: Number, default: null },
       checkedAt: { type: Date, default: null }
-    },
-    // Date-keyed daily cap on JOY sent via phone transfer — same reset pattern
-    // as ArcadeScore.joyAwardedDate/joyAwardedToday.
-    joySentDate: {
-      type: String,
-      default: ''
-    },
-    joySentToday: {
-      type: Number,
-      default: 0
-    },
-    // Trần THÁNG — cùng khuôn khoá-theo-kỳ như trần ngày ở trên. Khoá là
-    // "YYYY-MM"; sang tháng mới thì kỳ không khớp và bộ đếm tự coi như 0, không
-    // cần cron nào đi reset.
-    joySentMonth: {
-      type: String,
-      default: ''
-    },
-    joySentMonthTotal: {
-      type: Number,
-      default: 0
-    },
-    // Server-authoritative daily reward reservations. These counters are kept
-    // on the wallet owner (not in client game state) so concurrent requests
-    // cannot race past the JOY caps.
-    arcadeJoyDate: {
-      type: String,
-      default: ''
-    },
-    arcadeJoyToday: {
-      type: Number,
-      default: 0,
-      min: 0
-    },
-    focusJoyDate: {
-      type: String,
-      default: ''
-    },
-    focusJoyToday: {
-      type: Number,
-      default: 0,
-      min: 0
-    },
-    // Set by /joy/focus-start, consumed by /joy/award-focus: the server's own
-    // clock decides how long the member focused, never the client's number.
-    focusStartedAt: {
-      type: Date,
-      default: null
     },
     hobbies: {
       type: String,
@@ -286,25 +213,9 @@ const BioSchema = new mongoose.Schema(
       }],
       default: []
     },
-    serviceLabel: {
-      type: String,
-      default: 'Free Bio'
-    },
     status: {
       type: String,
       default: 'active'
-    },
-    packages: {
-      type: [{
-        packageId: { type: String },
-        name: { type: String },
-        duration: { type: Number },
-        durationUnit: { type: String, default: 'months' },
-        benefits: [String],
-        color: { type: String },
-        addedAt: { type: Date, default: Date.now }
-      }],
-      default: []
     },
     history: {
       type: [{
@@ -315,14 +226,6 @@ const BioSchema = new mongoose.Schema(
         timestamp: { type: Date,   default: Date.now }
       }],
       default: []
-    },
-    birthdayVoucherCode: {
-      type: String,
-      default: ''
-    },
-    birthdayVoucherClaimed: {
-      type: Boolean,
-      default: false
     },
     studentRewards: {
       type: [{
@@ -343,30 +246,9 @@ const BioSchema = new mongoose.Schema(
       default: null,
       select: false,
     },
-    joyBalance: {
-      type: Number,
-      default: 0,
-      min: 0
-    },
-    isJoyWalletFrozen: {
-      type: Boolean,
-      default: false
-    },
     // Ngôn ngữ chính người dùng chọn lúc onboarding. Lưu ở server vì phần dịch
-    // thông báo push và phần đơn vị JOY đều cần biết, không thể tin localStorage.
+    // thông báo push cần biết, không thể tin localStorage.
     language: {
-      type: String,
-      default: ''
-    },
-    // Đơn vị JOY của tài khoản (khoá vào packages/shared/joyCurrency.js: 'vi' → JOYmi…).
-    //
-    // CHỌN MỘT LẦN RỒI CỐ ĐỊNH — kể cả sau này đổi ngôn ngữ giao diện. Đây là
-    // chống gian lận, không phải chống tiện: phí đổi đơn vị 15% khi gửi xuyên
-    // đơn vị chỉ có nghĩa nếu đơn vị không đổi được tuỳ ý. Ai cũng đổi được đơn
-    // vị thì chỉ cần đổi cho khớp người nhận trước khi gửi là né sạch phí.
-    // `applyProfileValues` bỏ qua mục đã có giá trị, nên trường này write-once
-    // mà không cần khoá riêng.
-    joyDenom: {
       type: String,
       default: ''
     },
@@ -383,10 +265,6 @@ const BioSchema = new mongoose.Schema(
     onboardingCompleted: {
       type: Boolean,
       default: false
-    },
-    transactionPin: {
-      type: String,
-      default: null
     },
     // Cross-job push cooldown gate (see apps/server/services/pushGuard.js) — shared
     // by every push cron so
@@ -437,13 +315,6 @@ const BioSchema = new mongoose.Schema(
       type: [String],
       default: []
     },
-    rentedThemes: {
-      type: [{
-        themeId: { type: String, required: true },
-        expiresAt: { type: Date, required: true }
-      }],
-      default: []
-    },
     locationAnomaly: {
       type: Boolean,
       default: false
@@ -454,8 +325,7 @@ const BioSchema = new mongoose.Schema(
 
 // Guarantees at most one account per non-empty phone (empty-string default is
 // excluded via the partial filter, so it doesn't collide with itself across
-// every phoneless Bio) — the basis for "send JOY by phone" resolving to
-// exactly one recipient.
+// every phoneless Bio).
 // MongoDB partial indexes only support a restricted operator set ($eq/$exists/
 // $gt/$gte/$lt/$lte/$type) — $ne isn't allowed, so "non-empty string" is
 // expressed as $gt '' (every real phone number sorts after the empty string).
@@ -464,21 +334,14 @@ BioSchema.index(
   { unique: true, partialFilterExpression: { phone: { $gt: '' } } }
 );
 
-// contactEmail is the fallback identity on ~29 hot query paths (every JOY /
-// companion / bio route does `findOne({email})` then `findOne({contactEmail})`).
+// contactEmail is the fallback identity on ~29 hot query paths (every
+// bio route does `findOne({email})` then `findOne({contactEmail})`).
 // Without an index each fallback was a full collection scan — O(n) per request,
 // catastrophic at 1000+ users. Partial index (only rows with a real value)
 // keeps it tiny since most bios leave contactEmail empty.
 BioSchema.index(
   { contactEmail: 1 },
   { partialFilterExpression: { contactEmail: { $gt: '' } } }
-);
-
-// Birthday voucher redemption looks up by code — index so it's O(log n), not a
-// scan. Partial: only bios that actually have an active voucher.
-BioSchema.index(
-  { birthdayVoucherCode: 1 },
-  { partialFilterExpression: { birthdayVoucherCode: { $gt: '' } } }
 );
 
 const SENSITIVE_FIELDS = [

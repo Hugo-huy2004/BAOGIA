@@ -5,11 +5,6 @@
   "outputDirectory": "apps/web/dist",
   "redirects": [
     {
-      "source": "/user-guide",
-      "destination": "/faq",
-      "permanent": true
-    },
-    {
       "source": "/terms-and-guide",
       "destination": "/terms",
       "permanent": true
@@ -42,7 +37,7 @@
           "value": "donate.hugowishpax.studio"
         }
       ],
-      "destination": "https://www.hugowishpax.studio/pay/donate",
+      "destination": "https://www.hugowishpax.studio/donate",
       "permanent": false
     },
     {
@@ -53,7 +48,7 @@
           "value": "donate.hugowishpax.studio"
         }
       ],
-      "destination": "https://www.hugowishpax.studio/pay/donate",
+      "destination": "https://www.hugowishpax.studio/donate",
       "permanent": false
     },
     {
@@ -84,21 +79,6 @@
       "permanent": false
     },
     {
-      "source": "/booking",
-      "destination": "/services#lien-he",
-      "permanent": true
-    },
-    {
-      "source": "/en/booking",
-      "destination": "/en/services#lien-he",
-      "permanent": true
-    },
-    {
-      "source": "/zh/booking",
-      "destination": "/zh/services#lien-he",
-      "permanent": true
-    },
-    {
       "source": "/:path*",
       "has": [
         {
@@ -125,36 +105,6 @@
       "permanent": true
     },
     {
-      "source": "/student-pricing",
-      "destination": "/services",
-      "permanent": true
-    },
-    {
-      "source": "/en/student-pricing",
-      "destination": "/en/services",
-      "permanent": true
-    },
-    {
-      "source": "/zh/student-pricing",
-      "destination": "/zh/services",
-      "permanent": true
-    },
-    {
-      "source": "/services/add-ons/:slug",
-      "destination": "/services",
-      "permanent": true
-    },
-    {
-      "source": "/en/services/add-ons/:slug",
-      "destination": "/en/services",
-      "permanent": true
-    },
-    {
-      "source": "/zh/services/add-ons/:slug",
-      "destination": "/zh/services",
-      "permanent": true
-    },
-    {
       "source": "/radio",
       "destination": "/",
       "permanent": true
@@ -172,6 +122,201 @@
     {
       "source": "/aura/:path*",
       "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/services/hugo-one",
+      "destination": "/web/one",
+      "permanent": true
+    },
+    {
+      "source": "/services/hugo-story",
+      "destination": "/web/story",
+      "permanent": true
+    },
+    {
+      "source": "/services/hugo-flow-plus",
+      "destination": "/web/flow",
+      "permanent": true
+    },
+    {
+      "source": "/services",
+      "destination": "/#web",
+      "permanent": true
+    },
+    {
+      "source": "/services/:path*",
+      "destination": "/#web",
+      "permanent": true
+    },
+    {
+      "source": "/web",
+      "destination": "/#web",
+      "permanent": true
+    },
+    {
+      "source": "/project",
+      "destination": "/#works",
+      "permanent": true
+    },
+    {
+      "source": "/faq",
+      "destination": "/#faq",
+      "permanent": true
+    },
+    {
+      "source": "/booking",
+      "destination": "/#contact",
+      "permanent": true
+    },
+    {
+      "source": "/student-pricing",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/privacy-policy",
+      "destination": "/privacy",
+      "permanent": true
+    },
+    {
+      "source": "/en/services/hugo-one",
+      "destination": "/en/web/one",
+      "permanent": true
+    },
+    {
+      "source": "/en/services/hugo-story",
+      "destination": "/en/web/story",
+      "permanent": true
+    },
+    {
+      "source": "/en/services/hugo-flow-plus",
+      "destination": "/en/web/flow",
+      "permanent": true
+    },
+    {
+      "source": "/en/services",
+      "destination": "/en/#web",
+      "permanent": true
+    },
+    {
+      "source": "/en/services/:path*",
+      "destination": "/en/#web",
+      "permanent": true
+    },
+    {
+      "source": "/en/web",
+      "destination": "/en/#web",
+      "permanent": true
+    },
+    {
+      "source": "/en/project",
+      "destination": "/en/#works",
+      "permanent": true
+    },
+    {
+      "source": "/en/faq",
+      "destination": "/en/#faq",
+      "permanent": true
+    },
+    {
+      "source": "/en/booking",
+      "destination": "/en/#contact",
+      "permanent": true
+    },
+    {
+      "source": "/en/student-pricing",
+      "destination": "/en/",
+      "permanent": true
+    },
+    {
+      "source": "/en/privacy-policy",
+      "destination": "/en/privacy",
+      "permanent": true
+    },
+    {
+      "source": "/zh/services/hugo-one",
+      "destination": "/zh/web/one",
+      "permanent": true
+    },
+    {
+      "source": "/zh/services/hugo-story",
+      "destination": "/zh/web/story",
+      "permanent": true
+    },
+    {
+      "source": "/zh/services/hugo-flow-plus",
+      "destination": "/zh/web/flow",
+      "permanent": true
+    },
+    {
+      "source": "/zh/services",
+      "destination": "/zh/#web",
+      "permanent": true
+    },
+    {
+      "source": "/zh/services/:path*",
+      "destination": "/zh/#web",
+      "permanent": true
+    },
+    {
+      "source": "/zh/web",
+      "destination": "/zh/#web",
+      "permanent": true
+    },
+    {
+      "source": "/zh/project",
+      "destination": "/zh/#works",
+      "permanent": true
+    },
+    {
+      "source": "/zh/faq",
+      "destination": "/zh/#faq",
+      "permanent": true
+    },
+    {
+      "source": "/zh/booking",
+      "destination": "/zh/#contact",
+      "permanent": true
+    },
+    {
+      "source": "/zh/student-pricing",
+      "destination": "/zh/",
+      "permanent": true
+    },
+    {
+      "source": "/zh/privacy-policy",
+      "destination": "/zh/privacy",
+      "permanent": true
+    },
+    {
+      "source": "/user-guide",
+      "destination": "/#faq",
+      "permanent": true
+    },
+    {
+      "source": "/support-request",
+      "destination": "/support",
+      "permanent": true
+    },
+    {
+      "source": "/pay/donate",
+      "destination": "/donate",
+      "permanent": true
+    },
+    {
+      "source": "/member/account/setting",
+      "destination": "/member/settings",
+      "permanent": true
+    },
+    {
+      "source": "/member/utilities",
+      "destination": "/member/apps",
+      "permanent": true
+    },
+    {
+      "source": "/member/utilities/:path*",
+      "destination": "/member/:path*",
       "permanent": true
     }
   ],
@@ -193,24 +338,24 @@
       "destination": "/index.html"
     },
     {
-      "source": "/services",
-      "destination": "/services/index.html"
+      "source": "/web/one",
+      "destination": "/web/one/index.html"
     },
     {
-      "source": "/faq",
-      "destination": "/faq/index.html"
+      "source": "/web/story",
+      "destination": "/web/story/index.html"
     },
     {
-      "source": "/privacy-policy",
-      "destination": "/privacy-policy/index.html"
+      "source": "/web/flow",
+      "destination": "/web/flow/index.html"
+    },
+    {
+      "source": "/privacy",
+      "destination": "/privacy/index.html"
     },
     {
       "source": "/terms",
       "destination": "/terms/index.html"
-    },
-    {
-      "source": "/project",
-      "destination": "/project/index.html"
     },
     {
       "source": "/project/hugo-studio",
@@ -237,32 +382,28 @@
       "destination": "/project/m-hike/index.html"
     },
     {
-      "source": "/services/hugo-one",
-      "destination": "/services/hugo-one/index.html"
-    },
-    {
-      "source": "/services/hugo-story",
-      "destination": "/services/hugo-story/index.html"
-    },
-    {
-      "source": "/services/hugo-flow-plus",
-      "destination": "/services/hugo-flow-plus/index.html"
-    },
-    {
       "source": "/en/",
       "destination": "/en/index.html"
     },
     {
-      "source": "/en/services",
-      "destination": "/en/services/index.html"
+      "source": "/en/web/one",
+      "destination": "/en/web/one/index.html"
     },
     {
-      "source": "/en/faq",
-      "destination": "/en/faq/index.html"
+      "source": "/en/web/story",
+      "destination": "/en/web/story/index.html"
     },
     {
-      "source": "/en/project",
-      "destination": "/en/project/index.html"
+      "source": "/en/web/flow",
+      "destination": "/en/web/flow/index.html"
+    },
+    {
+      "source": "/en/privacy",
+      "destination": "/en/privacy/index.html"
+    },
+    {
+      "source": "/en/terms",
+      "destination": "/en/terms/index.html"
     },
     {
       "source": "/en/project/hugo-studio",
@@ -289,32 +430,28 @@
       "destination": "/en/project/m-hike/index.html"
     },
     {
-      "source": "/en/services/hugo-one",
-      "destination": "/en/services/hugo-one/index.html"
-    },
-    {
-      "source": "/en/services/hugo-story",
-      "destination": "/en/services/hugo-story/index.html"
-    },
-    {
-      "source": "/en/services/hugo-flow-plus",
-      "destination": "/en/services/hugo-flow-plus/index.html"
-    },
-    {
       "source": "/zh/",
       "destination": "/zh/index.html"
     },
     {
-      "source": "/zh/services",
-      "destination": "/zh/services/index.html"
+      "source": "/zh/web/one",
+      "destination": "/zh/web/one/index.html"
     },
     {
-      "source": "/zh/faq",
-      "destination": "/zh/faq/index.html"
+      "source": "/zh/web/story",
+      "destination": "/zh/web/story/index.html"
     },
     {
-      "source": "/zh/project",
-      "destination": "/zh/project/index.html"
+      "source": "/zh/web/flow",
+      "destination": "/zh/web/flow/index.html"
+    },
+    {
+      "source": "/zh/privacy",
+      "destination": "/zh/privacy/index.html"
+    },
+    {
+      "source": "/zh/terms",
+      "destination": "/zh/terms/index.html"
     },
     {
       "source": "/zh/project/hugo-studio",
@@ -341,18 +478,6 @@
       "destination": "/zh/project/m-hike/index.html"
     },
     {
-      "source": "/zh/services/hugo-one",
-      "destination": "/zh/services/hugo-one/index.html"
-    },
-    {
-      "source": "/zh/services/hugo-story",
-      "destination": "/zh/services/hugo-story/index.html"
-    },
-    {
-      "source": "/zh/services/hugo-flow-plus",
-      "destination": "/zh/services/hugo-flow-plus/index.html"
-    },
-    {
       "source": "/member",
       "destination": "/member/index.html"
     },
@@ -361,12 +486,12 @@
       "destination": "/login/index.html"
     },
     {
-      "source": "/pay/donate",
-      "destination": "/pay/donate/index.html"
+      "source": "/donate",
+      "destination": "/donate/index.html"
     },
     {
-      "source": "/support-request",
-      "destination": "/support-request/index.html"
+      "source": "/support",
+      "destination": "/support/index.html"
     },
     {
       "source": "/member/:path*",
@@ -444,7 +569,7 @@
       ]
     },
     {
-      "source": "/(admin|member|partner|pay|s|certificate|login|oauth|support-request|joy|preview)(.*)",
+      "source": "/(admin|member|partner|pay|s|certificate|login|oauth|support|donate|preview)(.*)",
       "headers": [
         {
           "key": "X-Robots-Tag",

@@ -49,16 +49,6 @@ class MemberService {
     return this.api.reviewStudentReward(type, file);
   }
 
-  // Redeem Gift Code (API Wrapper)
-  async redeemGiftCode(email, giftCode) {
-    try {
-      return await this.api.redeemGiftCode(email, giftCode);
-    } catch (error) {
-      console.error('MemberService: Failed to redeem gift code', error);
-      throw error;
-    }
-  }
-
   // Fetch partners list (API Wrapper)
   async getPartners() {
     try {

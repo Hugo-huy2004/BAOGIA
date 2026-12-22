@@ -129,9 +129,9 @@ const initialData = {
     alertCrisis: true,
     autoLockInactive: false,
     globalSeo: {
-      title: "Hugo Studio - Professional Bio & Booking Platform",
-      description: "Nền tảng quản lý bio, booking và portfolio chuyên nghiệp cho influencer, freelancer và entrepreneur.",
-      keywords: "Hugo Studio, Tạo bio, Bio page, Booking platform"
+      title: "Hugo Studio - Trang cá nhân và công cụ miễn phí",
+      description: "Dự án cá nhân, phi lợi nhuận: trang giới thiệu bản thân, tiện ích miễn phí và các web nhỏ.",
+      keywords: "Hugo Studio, trang cá nhân, tiện ích miễn phí"
     }
   }
 };

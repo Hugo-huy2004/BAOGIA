@@ -96,8 +96,7 @@ const safely = (fn) => {
 };
 
 /**
- * Server trả 403 PROFILE_INCOMPLETE = tài khoản chưa chọn đơn vị JOY và đang bị
- * chặn dùng hệ thống. Phát ra sự kiện để portal mở hộp thoại chọn, thay vì để
+ * Server trả 403 PROFILE_INCOMPLETE = tài khoản còn thiếu thông tin bắt buộc. Phát ra sự kiện để portal mở hộp thoại điền, thay vì để
  * mỗi màn tự hiện một lỗi đỏ mà không nói phải làm gì.
  */
 const publishProfileIncomplete = (payload) => {

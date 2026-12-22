@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 
 /**
  * Tấm sheet dùng chung cho mọi thứ mở ra từ trang Tài khoản: thông tin cá nhân,
- * ví JOY, nhiệm vụ, cửa hàng, tài liệu…
+ * thông tin cá nhân, tài liệu…
  *
  * Trước đây mỗi mục tự dựng lại một lớp phủ + panel + nút đóng, nên bốn bản sao
  * lệch nhau về bo góc, chiều cao và cách cuộn. Giờ chỉ còn một chỗ: sửa ở đây

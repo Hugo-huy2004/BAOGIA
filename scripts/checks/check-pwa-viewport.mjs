@@ -38,9 +38,9 @@ try {
   const cdp = await context.newCDPSession(page);
   await cdp.send('Emulation.setSafeAreaInsetsOverride', { insets: { top: 59, bottom: 34, left: 0, right: 0 } });
   const base = `http://127.0.0.1:${server.address().port}`;
-  for (const path of ['today', 'apps', 'utilities/handle']) {
+  for (const path of ['today', 'apps', 'bio']) {
     await page.goto(`${base}/member/${path}?embed=true`);
-    const selector = path.startsWith('utilities') ? '.portal-fullscreen-shell' : '.portal-mobile-layout';
+    const selector = path.startsWith('bio') ? '.portal-fullscreen-shell' : '.portal-mobile-layout';
     await page.locator(selector).waitFor();
     const box = await page.locator(selector).boundingBox();
     assert.equal(box.y, 0, `${path}: shell starts at top`);

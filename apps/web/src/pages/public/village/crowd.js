@@ -38,16 +38,16 @@ export function buildCrowd(n, solids, onThrow, keepOff) {
     scatter() { here = false; play = true; list.forEach((p, i) => { const camp = camps[Math.floor(i / 6) % camps.length], k = i % 6; p.job = k < 3 ? "chase" : k < 5 ? "snow" : "walk"; p.late = Math.random() * 3; p.k = k; p.camp = camp; p.pal = list[k === 3 ? i + 1 : i - 1]; p.wait = 2 + Math.random() * 3; }); },
     /** Someone hit by a snowball jumps. */
     bump(p) { p.vy = 2.6; p.up = 0.01; p.arms = 1; },
-    /** cheer 0..1: how loud the crowd is. */
-    step(dt, t, hero, eye, cheer) {
+    /** clear: [who or where, radius] nobody may stand in. cheer 0..1: how loud the crowd is. */
+    step(dt, t, clear, cheer) {
       list.forEach((p, i) => {
         let tx = p.hx, tz = p.hz, pace = 1.1; if (here) { if (p.late > 0) p.late -= dt; else { [tx, tz] = p.seat; pace = 4.6 + (i % 4) * 0.4; } }
         else if (play && p.late > 0) { p.late -= dt; tx = p.x; tz = p.z; } else if (play && p.job === "chase") { const a = t * 1.25 + p.k * 1.5 + i; tx = p.camp[0] + Math.sin(a) * 2.1; tz = p.camp[1] + Math.cos(a) * 2.1; pace = 4.2; }
         else if (play && p.job === "snow") { const side = p.k === 3 ? 1 : -1; tx = p.camp[0] + side * 3.1; tz = p.camp[1] - side * 1.2; pace = 2.6; p.wait -= dt; if (p.wait < 0 && p.pal) { p.wait = 2.4 + Math.random() * 2.6; if (Math.hypot(tx - p.x, tz - p.z) < 1) { p.arms = 1; onThrow(p, p.pal); } } }
         else { p.wait -= dt; if (p.wait < 0) { p.wait = 3 + (i % 5); p.hx = p.x + Math.sin(t + i) * 2; p.hz = p.z + Math.cos(t * 1.3 + i) * (play ? 5 : 2); } }
         const dx = tx - p.x, dz = tz - p.z, far = Math.hypot(dx, dz), want = far > 0.18 ? Math.min(pace, far * 3.5) : 0; p.v += (want - p.v) * Math.min(1, dt * 7); if (far > 0.01) { p.x += (dx / far) * p.v * dt; p.z += (dz / far) * p.v * dt; } if (p.v > 0.6) [p.x, p.z] = collide(solids, p.x, p.z, 0.3);
-        // They make room for the visitor and for the camera behind
-        for (const [q, r] of [[hero, 0.72], [eye, 1.5]]) { const ex = p.x - q.x, ez = p.z - q.z, e = Math.hypot(ex, ez) || 0.01; if (e < r) { p.x += (ex / e) * (r - e) * Math.min(1, dt * 14); p.z += (ez / e) * (r - e) * Math.min(1, dt * 14); } }
+        // They keep out of the picture
+        for (const [q, r] of clear) { const ex = p.x - q.x, ez = p.z - q.z, e = Math.hypot(ex, ez) || 0.01; if (e < r) { p.x += (ex / e) * (r - e) * Math.min(1, dt * 14); p.z += (ez / e) * (r - e) * Math.min(1, dt * 14); } }
         const look = p.v > 0.5 ? Math.atan2(dx, dz) : here ? Math.atan2(-p.x, -p.z) + Math.sin(t * 0.6 + p.seed) * 0.25 : play && p.job === "snow" && p.pal ? Math.atan2(p.pal.x - p.x, p.pal.z - p.z) : p.face; p.face += Math.atan2(Math.sin(look - p.face), Math.cos(look - p.face)) * Math.min(1, dt * 8);
         if (p.up > 0 || p.vy > 0) { p.vy -= 11 * dt; p.up = Math.max(0, p.up + p.vy * dt); if (!p.up) p.vy = 0; } else if (cheer > 0.3 && Math.random() < dt * cheer * 1.6) { p.vy = 2.4 + Math.random(); p.up = 0.01; }
         const loud = cheer > 0.15 && (i % 3 || cheer > 0.6) ? 0.85 + Math.sin(t * 9 + p.seed) * 0.15 : 0; p.arms += (loud - p.arms) * Math.min(1, dt * 6); p.walk += dt * (3 + p.v * 2.6) * Math.min(1, p.v * 2); pose.setXY(i, Math.sin(p.walk) * Math.min(1, p.v / 2.4) * 0.9, p.arms);

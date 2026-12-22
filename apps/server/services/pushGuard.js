@@ -11,7 +11,7 @@ import { markPushSent } from './memberActivity.js';
 //
 // 26/10/2026: thông báo bị giữ lại KHÔNG còn bị bỏ — trước đây rơi vào giờ yên
 // lặng hay khoảng chờ là mất hẳn. Giờ nó được xếp hàng tới khung giờ vàng kế
-// tiếp. Thông báo hệ thống (biến động JOY) không đi qua đây: pushNotifier gửi
+// tiếp. Thông báo hệ thống không đi qua đây: pushNotifier gửi
 // ngay, mọi giờ.
 
 const QUIET_HOUR_START = 22; // 22:00 — from here until QUIET_HOUR_END, no pushes go out

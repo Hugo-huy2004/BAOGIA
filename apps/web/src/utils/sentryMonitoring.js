@@ -1,10 +1,12 @@
 import * as Sentry from '@sentry/react';
+import { mayMeasure } from './consent';
 
 let enabled = false;
 
 export function initSentryMonitoring() {
   const dsn = import.meta.env.VITE_SENTRY_DSN;
   if (!dsn || enabled) return;
+  if (!mayMeasure()) { window.addEventListener('hugo:consent', initSentryMonitoring, { once: true }); return; }
   enabled = true;
   Sentry.init({
     dsn,

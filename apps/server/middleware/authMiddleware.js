@@ -28,16 +28,14 @@ const ADMIN_PERMISSION_RULES = [
   [/^\/api\/admin\/ai-support(?:\/|$)/, 'support'],
   [/^\/api\/admin\/users(?:\/|$)/, 'users'],
   [/^\/api\/qr-key\/admin(?:\/|$)/, 'users'],
-  [/^\/api\/admin\/(?:store|orders)(?:\/|$)/, 'commerce'],
   [/^\/api\/admin\/(?:audit-logs)(?:\/|$)/, 'audit'],
   [/^\/api\/admin\/(?:security|brain\/auto-moderator)(?:\/|$)/, 'security'],
   [/^\/api\/admin\/(?:brief)(?:\/|$)/, 'overview'],
   [/^\/api\/admin\/(?:iot|control)(?:\/|$)/, 'system'],
-  [/^\/api\/(?:support|bookings)(?:\/|$)/, 'support'],
-  [/^\/api\/(?:packages)(?:\/|$)/, 'commerce'],
+  [/^\/api\/support(?:\/|$)/, 'support'],
   [/^\/api\/(?:bios|profiles)(?:\/|$)/, 'users'],
   [/^\/api\/(?:security|ops|presence)(?:\/|$)/, 'security'],
-  [/^\/api\/(?:joy|payos|gift-cards)(?:\/|$)/, 'commerce'],
+  [/^\/api\/payos(?:\/|$)/, 'commerce'],
   [/^\/api\/(?:data|notifications\/admin)(?:\/|$)/, 'system'],
 ];
 
@@ -128,7 +126,7 @@ const isProfileSetupRoute = (url = '') => {
  *
  * VÌ SAO: mỗi request đã xác thực tốn MỘT round-trip tới Atlas chỉ để đọc hai
  * trường bé xíu. Đo thật (Atlas Singapore): /health không chạm DB là 0ms,
- * /joy/balance là 153ms cho 2 truy vấn — tức riêng cổng chặn này ăn khoảng một
+ * một route đọc là 153ms cho 2 truy vấn — tức riêng cổng chặn này ăn khoảng một
  * nửa độ trễ của endpoint đã-xác-thực rẻ nhất.
  *
  * VÌ SAO ĐỆM ĐƯỢC: các trường hồ sơ bắt buộc chốt một lần rồi ít đổi.
@@ -204,7 +202,7 @@ export const requireAdmin = async (req, res, next) => {
 };
 
 // OAuth consent chỉ cần biết người đang đăng nhập là ai. Không dùng
-// requireMember ở đây vì cổng hồ sơ/đơn vị JOY không liên quan đến việc một
+// requireMember ở đây vì cổng hồ sơ không liên quan đến việc một
 // người cho phép app khác đọc tên/email của họ. Middleware này vẫn kiểm phiên và
 // danh sách khoá vĩnh viễn, đồng thời tuyệt đối không cho token admin giả làm
 // một thành viên.
@@ -246,7 +244,6 @@ export const requireMember = async (req, res, next) => {
       // Check server-side location anomaly block if database is connected
       const bypassRoutes = [
         '/api/bios/me/reset-trusted-location',
-        '/api/joy/verify-pin',
         '/api/auth/sign-out'
       ];
       const isBypass = bypassRoutes.some(route => req.originalUrl?.startsWith(route));
@@ -272,15 +269,9 @@ export const requireMember = async (req, res, next) => {
           if (bio && bio.locationAnomaly) {
             return res.status(403).json({
               error: 'PHAT_HIEN_VI_TRI_BAT_THUONG',
-              message: 'Phát hiện vị trí truy cập bất thường. Vui lòng xác thực lại bằng mã PIN.'
+              message: 'Phát hiện vị trí truy cập bất thường. Vui lòng đăng nhập lại.'
             });
           }
-          // JOY chỉ còn MỘT đơn vị duy nhất nên không còn gì để người dùng chọn —
-          // cổng `joyDenom` cũ đã bị bỏ. Nó so `JOY_DENOMS[bio.joyDenom]` với
-          // bảng chỉ có khoá theo mã ngôn ngữ (en/vi…), trong khi hồ sơ ghi
-          // 'JOY' và schema mặc định là '', nên MỌI thành viên đều rơi vào 403
-          // trên MỌI route member — và onboarding không bao giờ hỏi để thoát ra.
-          //
           // `bio` rỗng thì bỏ qua: tài khoản chưa có hồ sơ, chưa có gì để chặn.
           if (bio?.profileIncomplete && !isProfileSetupRoute(req.originalUrl)) {
             return res.status(403).json({

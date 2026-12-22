@@ -1,12 +1,8 @@
 import express from 'express';
-import { requireMember, requireRecentAuth } from '../middleware/authMiddleware.js';
-import { holdReadyAt, releaseHeldTransfer } from '../services/transferHold.js';
+import { requireMember } from '../middleware/authMiddleware.js';
 import SecurityAppeal from '../models/SecurityAppeal.js';
 import { findActiveSecurityBlock } from '../services/securityEnforcement.js';
 import { uploadAppealImage } from '../utils/cloudinary.js';
-import Bio from '../models/Bio.js';
-import PendingTransfer from '../models/PendingTransfer.js';
-import { stepUpThreshold } from '../services/moneyStepUp.js';
 import { memberAuth } from '../auth/betterAuth.js';
 import { sendTelegramPhoto } from '../services/telegramService.js';
 
@@ -82,49 +78,13 @@ router.post('/appeal', async (req, res) => {
 // hàng"). Chỉ đọc, chỉ về chính mình.
 router.get('/my-status', requireMember, async (req, res) => {
   try {
-    const bio = await Bio.findOne({ email: req.memberEmail }, 'transactionPin isJoyWalletFrozen status').lean();
-    const pinSet = Boolean(bio?.transactionPin);
     const ctx = await memberAuth().$context;
     const user = await ctx.internalAdapter.findUserByEmail(req.memberEmail);
-    const [holds, passkeys] = await Promise.all([
-      PendingTransfer.find({ fromEmail: req.memberEmail, status: 'pending' }, 'txCode numAmount toName createdAt').sort({ createdAt: 1 }).limit(10).lean(),
-      user?.user ? ctx.adapter.count({ model: 'passkey', where: [{ field: 'userId', value: user.user.id }] }) : 0,
-    ]);
+    const passkeys = user?.user
+      ? await ctx.adapter.count({ model: 'passkey', where: [{ field: 'userId', value: user.user.id }] })
+      : 0;
 
-    // Danh sách "lớp bảo vệ" cho UI dựng thẳng — nguồn sự thật ở server, client
-    // không tự đoán trạng thái an ninh. Giao dịch lớn = PIN + Face ID/Google,
-    // nên lớp 2 bật ngay khi có PIN (Google luôn sẵn); có passkey thì nhanh hơn.
-    const protections = [
-      { id: 'passkey', on: passkeys > 0 },
-      { id: 'pin', on: pinSet },
-      { id: 'money2fa', on: pinSet },
-      { id: 'hold', on: true },
-      { id: 'wallet', on: !bio?.isJoyWalletFrozen },
-    ];
-    const activeCount = protections.filter((p) => p.on).length;
-
-    res.json({
-      pinSet,
-      stepUpThreshold: stepUpThreshold(),
-      holdEnabled: (process.env.MONEY_HOLD_THRESHOLD == null ? 20000 : Number(process.env.MONEY_HOLD_THRESHOLD)) > 0,
-      pendingHolds: holds.length,
-      // Lệnh đang giữ của chính mình: hết giờ chờ thì tự xác nhận bằng Face ID.
-      holds: holds.map((h) => ({ txCode: h.txCode, amount: h.numAmount, to: h.toName, readyAt: holdReadyAt(h) })),
-      protections,
-      score: Math.round((activeCount / protections.length) * 100),
-    });
-  } catch (error) {
-    res.status(500).json({ error: error.message });
-  }
-});
-
-// POST /api/security/holds/:txCode/confirm — chính chủ giải phóng lệnh bị giữ sau
-// giờ chờ an toàn, bằng Face ID/Google vừa xong. Không cần admin.
-router.post('/holds/:txCode/confirm', requireMember, requireRecentAuth(), async (req, res) => {
-  try {
-    const result = await releaseHeldTransfer(String(req.params.txCode), req.memberEmail);
-    if (!result.ok) return res.status(409).json({ error: result.error || 'Lệnh chưa hết giờ chờ hoặc đã được xử lý.' });
-    res.json({ success: true });
+    res.json({ passkeys, hasPasskey: passkeys > 0 });
   } catch (error) {
     res.status(500).json({ error: error.message });
   }

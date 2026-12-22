@@ -86,7 +86,6 @@ async function createBio(user) {
       avatarUrl: user.image || '',
       provider: 'better-auth',
       status: 'active',
-      joyBalance: 1000,
       expiresAt,
     },
   }, { upsert: true });

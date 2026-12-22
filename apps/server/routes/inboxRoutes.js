@@ -1,5 +1,5 @@
 import express from 'express';
-import InAppNotification from '../models/InAppNotification.js';
+import InAppNotification, { RETIRED_CATEGORIES } from '../models/InAppNotification.js';
 import { requireMember, requireMemberSession } from '../middleware/authMiddleware.js';
 
 const router = express.Router();
@@ -13,10 +13,10 @@ router.get('/', requireMemberSession, async (req, res) => {
   try {
     const { limit = 20 } = req.query;
     const email = req.memberEmail;
-    const items = await InAppNotification.find({ email })
+    const items = await InAppNotification.find({ email, category: { $nin: RETIRED_CATEGORIES } })
       .sort({ createdAt: -1 })
       .limit(Number(limit));
-    const unreadCount = await InAppNotification.countDocuments({ email, read: false });
+    const unreadCount = await InAppNotification.countDocuments({ email, read: false, category: { $nin: RETIRED_CATEGORIES } });
     res.json({ notifications: items, unreadCount });
   } catch (e) {
     res.status(500).json({ error: e.message });

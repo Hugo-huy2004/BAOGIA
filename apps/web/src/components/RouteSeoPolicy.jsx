@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
+import { hasAppModule } from "./member/os/appIndex";
 
 const ORIGIN = "https://www.hugowishpax.studio";
 const INDEX_ROBOTS =
@@ -9,18 +10,13 @@ const PRIVATE_ROBOTS = "noindex, nofollow, noarchive";
 const MEMBER_TITLES = {
   today: "Hôm nay",
   apps: "Ứng dụng",
-  utilities: "Ứng dụng",
   activity: "Hoạt động",
   history: "Hoạt động",
   account: "Tài khoản",
+  settings: "Cài đặt",
 };
 
-const PUBLIC_PATHS = new Set([
-  "/introduction",
-  "/faq",
-  "/privacy-policy",
-  "/terms",
-]);
+const PUBLIC_PATHS = new Set(["/", "/privacy", "/terms"]);
 
 const setMeta = (name, content) => {
   let element = document.querySelector(`meta[name="${name}"]`);
@@ -41,7 +37,7 @@ export default function RouteSeoPolicy() {
 
   useEffect(() => {
     const isPublicBio = pathname.startsWith("/bio/");
-    const isPublic = pathname === "/" || PUBLIC_PATHS.has(pathname) || pathname.startsWith("/project") || pathname.startsWith("/services") || isPublicBio;
+    const isPublic = PUBLIC_PATHS.has(pathname) || pathname.startsWith("/project/") || pathname.startsWith("/web/") || isPublicBio;
     const robots = isPublic ? INDEX_ROBOTS : PRIVATE_ROBOTS;
 
     setMeta("robots", robots);
@@ -49,14 +45,12 @@ export default function RouteSeoPolicy() {
 
     if (pathname.startsWith("/member")) {
       const section = pathname.split("/")[2] || "today";
-      const title = pathname.startsWith("/member/utilities/joy_wallet")
-        ? "Ví JOY"
-        : (MEMBER_TITLES[section] || "Thành viên");
+      const title = MEMBER_TITLES[section] || (hasAppModule(section) ? "Ứng dụng" : "Thành viên");
       document.title = `${title} | Hugo Studio`;
     }
 
-    // `useLocation()` is relative to BrowserRouter.basename. On `/en/services`
-    // it reports `/services`; use the browser URL so the English and Chinese
+    // `useLocation()` is relative to BrowserRouter.basename. On `/en/web/one`
+    // it reports `/web/one`; use the browser URL so the English and Chinese
     // static editions keep their own canonical after React hydrates.
     const currentPath = window.location.pathname;
     const canonicalUrl = `${ORIGIN}${currentPath}`;

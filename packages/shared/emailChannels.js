@@ -3,10 +3,10 @@
  * Centralized email channel registry for Hugo Studio ecosystem.
  *
  * Provides single source of truth for:
- * - contact@hugowishpax.studio (Dự án, hợp đồng, báo giá, pháp lý)
- * - support@hugowishpax.studio (Hỗ trợ kỹ thuật, tài khoản, lỗi PWA/web, ví JOY)
- * - education@hugowishpax.studio (Hugo Learning, Coder Academy, xác thực HSSV, chứng nhận)
- * - adv@hugowishpax.studio (Quảng cáo, tài trợ Today feed, media kit, đối tác thương hiệu)
+ * - contact@hugowishpax.studio (Dự án, dữ liệu cá nhân, pháp lý)
+ * - support@hugowishpax.studio (Hỗ trợ kỹ thuật, tài khoản, lỗi PWA/web)
+ * - education@hugowishpax.studio (Trang học tập)
+ * - adv@hugowishpax.studio (Báo chí, cộng đồng)
  */
 
 export const EMAIL_CHANNELS = {
@@ -14,21 +14,21 @@ export const EMAIL_CHANNELS = {
     id: "contact",
     address: "contact@hugowishpax.studio",
     icon: "mail",
-    badge: "Business & Legal",
+    badge: "Projects & Legal",
     label: {
-      vi: "Dự án & Hợp tác",
-      en: "Projects & Business",
-      zh: "项目与商务合作",
+      vi: "Dự án & Pháp lý",
+      en: "Projects & Legal",
+      zh: "项目与法律",
     },
     description: {
-      vi: "Báo giá phần mềm, tư vấn kiến trúc web, hợp đồng kinh tế và pháp lý.",
-      en: "Software quotes, web architecture consulting, business contracts, and legal.",
-      zh: "软件报价、Web架构咨询、商务合同与法律事务。",
+      vi: "Hỏi về dự án, dữ liệu cá nhân và các vấn đề pháp lý.",
+      en: "Questions about projects, personal data and legal matters.",
+      zh: "项目、个人数据与法律相关问题。",
     },
     defaultSubject: {
-      vi: "[Dự án] Yêu cầu tư vấn & báo giá giải pháp",
-      en: "[Project] Inquiry for Consultation & Quote",
-      zh: "[项目] 咨询与方案报价需求",
+      vi: "[Dự án] Xin chào Hugo Studio",
+      en: "[Project] Hello Hugo Studio",
+      zh: "[项目] 您好，Hugo Studio",
     },
   },
 
@@ -36,16 +36,16 @@ export const EMAIL_CHANNELS = {
     id: "support",
     address: "support@hugowishpax.studio",
     icon: "support_agent",
-    badge: "24/7 Member Care",
+    badge: "Member Support",
     label: {
       vi: "Hỗ trợ Kỹ thuật & Thành viên",
       en: "Technical & Member Support",
       zh: "技术与会员支持",
     },
     description: {
-      vi: "Xử lý sự cố tài khoản, ví JOY, lỗi giao diện / PWA, khiếu nại và kháng nghị bảo mật.",
-      en: "Account troubleshooting, JOY wallet disputes, UI/PWA bugs, and security appeals.",
-      zh: "账户异常处理、JOY钱包争议、界面/PWA报错以及安全申诉。",
+      vi: "Xử lý sự cố tài khoản, lỗi giao diện / PWA, khiếu nại và kháng nghị bảo mật.",
+      en: "Account troubleshooting, UI/PWA bugs, and security appeals.",
+      zh: "账户异常处理、界面/PWA报错以及安全申诉。",
     },
     defaultSubject: {
       vi: "[Hỗ trợ] Yêu cầu hỗ trợ kỹ thuật / Tài khoản",
@@ -58,21 +58,21 @@ export const EMAIL_CHANNELS = {
     id: "education",
     address: "education@hugowishpax.studio",
     icon: "school",
-    badge: "Hugo Academy",
+    badge: "Learning",
     label: {
-      vi: "Học tập & Đào tạo",
-      en: "Education & Mentorship",
-      zh: "学习与教学培训",
+      vi: "Học tập",
+      en: "Learning",
+      zh: "学习",
     },
     description: {
-      vi: "Giáo trình Hugo Learning, duyệt quyền email HSSV, cấp chứng chỉ và cố vấn lập trình.",
-      en: "Hugo Learning curriculum, student email verifications, certificates, and code mentoring.",
-      zh: "Hugo Learning课程、学生邮箱认证、结业证书与代码辅导。",
+      vi: "Hỏi về bài học và trang học tập.",
+      en: "Questions about lessons and the learning site.",
+      zh: "关于课程和学习网站的问题。",
     },
     defaultSubject: {
-      vi: "[Học tập] Thắc mắc giáo trình / Xác minh quyền HSSV",
-      en: "[Education] Curriculum Inquiry / Student Verification",
-      zh: "[学习] 课程疑问与学生身份认证",
+      vi: "[Học tập] Câu hỏi về bài học",
+      en: "[Learning] Question about a lesson",
+      zh: "[学习] 关于课程的问题",
     },
   },
 
@@ -80,21 +80,21 @@ export const EMAIL_CHANNELS = {
     id: "adv",
     address: "adv@hugowishpax.studio",
     icon: "campaign",
-    badge: "Media & Sponsor",
+    badge: "Press",
     label: {
-      vi: "Quảng cáo & Tài trợ",
-      en: "Advertising & Media",
-      zh: "广告与媒体赞助",
+      vi: "Báo chí & Cộng đồng",
+      en: "Press & Community",
+      zh: "媒体与社区",
     },
     description: {
-      vi: "Media kit, đặt banner / bài viết tài trợ trên Today feed, hợp tác thương hiệu và báo chí.",
-      en: "Media kits, sponsored posts on Today feed, brand partnerships, and press.",
-      zh: "媒体刊例、Today专栏赞助投放、品牌联名与媒体公关。",
+      vi: "Báo chí, sự kiện và hoạt động cộng đồng.",
+      en: "Press, events and community activities.",
+      zh: "媒体、活动与社区事务。",
     },
     defaultSubject: {
-      vi: "[Quảng cáo] Đề xuất hợp tác truyền thông / Tài trợ nội dung",
-      en: "[Ad & Media] Sponsorship Proposal / Media Kit Request",
-      zh: "[广告] 媒体公关合作与赞助方案洽谈",
+      vi: "[Cộng đồng] Xin chào Hugo Studio",
+      en: "[Community] Hello Hugo Studio",
+      zh: "[社区] 您好，Hugo Studio",
     },
   },
 };

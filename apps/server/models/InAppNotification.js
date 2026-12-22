@@ -2,10 +2,13 @@ import mongoose from 'mongoose';
 
 const MAX_PER_ACCOUNT = 100;
 
+/** Thông báo của tính năng đã gỡ, còn trong DB tới khi TTL 90 ngày dọn. */
+export const RETIRED_CATEGORIES = ['joy', 'payment', 'package'];
+
 const schema = new mongoose.Schema({
   email:     { type: String, required: true, index: true },
   type:      { type: String, enum: ['success', 'warning', 'info', 'error'], default: 'info' },
-  category:  { type: String, enum: ['verification', 'package', 'system', 'wellness', 'security', 'joy', 'payment', 'general'], default: 'system' },
+  category:  { type: String, enum: ['verification', 'system', 'wellness', 'security', 'general'], default: 'system' },
   title:     { type: String, required: true },
   message:   { type: String, default: '' },
   read:      { type: Boolean, default: false },
@@ -21,25 +24,8 @@ const schema = new mongoose.Schema({
   i18nKey:    { type: String, default: '' },
   i18nParams: { type: mongoose.Schema.Types.Mixed, default: null },
 
-  // ── Dữ liệu có cấu trúc cho thông báo giao dịch ──────────────────────────
-  // Trước đây client phải regex bóc câu tiếng Việt trong `message` để lấy số
-  // tiền / mã GD / số dư (MemberHistoryTab.parseJoyDetail). Đổi một chữ ở
-  // server là client câm lặng mất phần số. Giờ số liệu đi thành field riêng,
-  // `message` chỉ còn là câu cho người đọc.
-  //
-  // `amount` CÓ DẤU: dương = vào ví, âm = ra khỏi ví. null = không phải giao dịch.
-  amount:       { type: Number, default: null },
-  balanceAfter: { type: Number, default: null },
-  refCode:      { type: String, default: '' },
-  // Tên người ở đầu bên kia giao dịch (người gửi/người nhận), nếu có.
-  counterparty: { type: String, default: '' },
-
   // ── THÔNG BÁO NÀY TỪ APP NÀO ────────────────────────────────────────────
-  // `category` chỉ nói LOẠI việc (joy / security / wellness…), không nói NƠI
-  // phát sinh. Người dùng mở hộp thư thấy "+120 JOY" mà không biết mình vừa
-  // được thưởng ở Học Từ Vựng hay HugoArcade thì không kiểm chứng được gì.
-  //
-  // Giá trị là `id` trong packages/shared/appRegistry.js (vocab, arcade, joy_wallet…),
+  // Giá trị là `id` trong packages/shared/appRegistry.js (bio, aura…),
   // nên phía hiển thị tra thẳng ra TÊN CHUẨN đã dịch của app — cùng nguồn tên
   // mà AppFrame và Home đang dùng, không sinh thêm bảng tên thứ hai.
   // Rỗng = thông báo cấp hệ thống, không thuộc app nào.
@@ -52,9 +38,7 @@ schema.index({ email: 1, createdAt: -1 });
 schema.index({ email: 1, read: 1 });
 schema.index({ email: 1, read: 1, createdAt: -1 });
 
-// Hard per-account cap — unified "thông báo" feed now also carries every JOY
-// transaction, so it grows much faster than the old alerts-only inbox.
-// Trims the oldest entries past MAX_PER_ACCOUNT right after every single
+// Hard per-account cap — trims the oldest entries past MAX_PER_ACCOUNT right after every single
 // create()/save(), keeping each account's table bounded regardless of the
 // 90-day TTL above (which only kicks in much later).
 schema.post('save', async function (doc) {

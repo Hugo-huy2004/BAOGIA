@@ -24,7 +24,7 @@ import "./save-e.css";
 const TABS = [
   { id: "today", icon: "news", label: "Bản tin" },
   { id: "saved", icon: "recycling", label: "Đọc lại" },
-  { id: "account", icon: "account_balance_wallet", label: "Ví" },
+  { id: "account", icon: "person", label: "Tài khoản" },
   { id: "green", icon: "eco", label: "Xanh" },
 ];
 

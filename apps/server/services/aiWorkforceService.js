@@ -4,7 +4,6 @@ import SupportTicket from '../models/SupportTicket.js';
 import { generate } from './aiGateway.js';
 import {
   diagnoseSystemHealth,
-  runAutoModerationScan,
 } from './adminBrainService.js';
 import { requestSentryAutofix } from './sentryAutofixService.js';
 
@@ -34,14 +33,6 @@ const EMPLOYEES = Object.freeze({
     riskLevel: 'medium',
     autonomy: 'approval_required',
     capabilities: ['ticket:read', 'support_kb:publish:propose'],
-  },
-  risk: {
-    key: 'risk',
-    name: 'Risk Guardian',
-    responsibility: 'Phân tích sự kiện an ninh và biến động JOY bất thường.',
-    riskLevel: 'low',
-    autonomy: 'read_only',
-    capabilities: ['security_metrics:read', 'joy_metrics:read', 'risk_report:create'],
   },
   server_specialist: {
     key: 'server_specialist',
@@ -208,38 +199,6 @@ async function runKnowledgeTask(task, context) {
   task.status = 'awaiting_approval';
 }
 
-async function runRiskTask(task) {
-  const scan = await runAutoModerationScan();
-  const condensedItems = scan.riskItems.slice(0, 30).map((item) => ({
-    email: item.email,
-    riskLevel: item.riskLevel,
-    riskType: item.riskType,
-    reason: item.reason,
-  }));
-  const summary = await generate(
-    `Tóm tắt kết quả quét rủi ro và nêu tối đa 3 ưu tiên điều tra. ` +
-      `Không kết luận người dùng gian lận nếu chỉ có dấu hiệu.\n\n${JSON.stringify({
-        scannedCount: scan.scannedCount,
-        riskCount: scan.riskCount,
-        riskItems: condensedItems,
-      })}`,
-    {
-      systemInstruction:
-        'Bạn là Risk Guardian của Hugo Studio. Bạn chỉ phân tích và đề xuất điều tra, không được khóa tài khoản, thay đổi JOY hoặc kết luận trách nhiệm.',
-      temperature: 0.2,
-      lowPriority: true,
-    }
-  );
-
-  task.result = {
-    summary: summary || `Đã quét ${scan.scannedCount} tài khoản và ghi nhận ${scan.riskCount} dấu hiệu cần xem xét.`,
-    scan,
-  };
-  task.requiresApproval = false;
-  task.status = 'completed';
-  task.completedAt = new Date();
-}
-
 async function runEngineeringSpecialistTask(task, context, specialty) {
   const incident = context.incident && typeof context.incident === 'object'
     ? context.incident
@@ -317,7 +276,6 @@ export async function createAndRunAIWorkforceTask({
     if (agentKey === 'support') await runSupportTask(task, safeContext);
     if (agentKey === 'operations') await runOperationsTask(task);
     if (agentKey === 'knowledge') await runKnowledgeTask(task, safeContext);
-    if (agentKey === 'risk') await runRiskTask(task);
     if (agentKey === 'server_specialist') {
       await runEngineeringSpecialistTask(task, safeContext, 'server');
     }

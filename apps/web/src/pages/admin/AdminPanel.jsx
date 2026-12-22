@@ -14,7 +14,6 @@ import AdminWorkQueueTab from "../../components/admin/AdminWorkQueueTab";
 import { ADMIN_DESTINATIONS, DEFAULT_DESTINATION, LEGACY_TAB_ALIASES, destinationsForPermissions, isValidDestination } from "../../components/admin/adminDestinations";
 import { adminBrainApi } from "../../services/api/modules/adminBrainApi";
 import AdminContactSupportTab from "../../components/admin/AdminContactSupportTab";
-import AdminServicesTab from "../../components/admin/AdminServicesTab";
 const AdminApiTab = lazy(() => import("../../components/admin/AdminApiTab"));
 import AISupportBriefingModal from "../../components/admin/AISupportBriefingModal";
 import AdminAccessTab from "../../components/admin/AdminAccessTab";
@@ -100,7 +99,6 @@ export default function AdminPanel() {
     users: 0,
     contactSupport: 0,
     openTickets: 0,
-    packages: 0,
     queue: 0
   });
 
@@ -249,13 +247,11 @@ export default function AdminPanel() {
   const fetchOverviewCounts = async () => {
     try {
       const apiBase = import.meta.env.VITE_API_URL || "/api";
-      const [ticketsRes, packagesRes] = await Promise.allSettled([
+      const [ticketsRes] = await Promise.allSettled([
         fetch(`${apiBase}/support/tickets?status=pending`, { credentials: "include" }).then(r => r.ok ? r.json() : {}),
-        fetch(`${apiBase}/packages`, { credentials: "include" }).then(r => r.ok ? r.json() : [])
       ]);
 
       const openTickets = ticketsRes.status === "fulfilled" ? (ticketsRes.value?.pendingCount ?? ticketsRes.value?.pagination?.total ?? 0) : 0;
-      const packagesCount = packagesRes.status === "fulfilled" && Array.isArray(packagesRes.value) ? packagesRes.value.length : 0;
 
       // Số việc chờ duyệt đi kèm luôn: nhãn ở thanh bên phải nói được còn bao
       // nhiêu việc treo, nếu không thì phải bấm vào mới biết.
@@ -268,7 +264,6 @@ export default function AdminPanel() {
         ...prev,
         openTickets,
         contactSupport: openTickets,
-        packages: packagesCount,
         queue: queueTotal
       }));
     } catch {}
@@ -450,8 +445,6 @@ export default function AdminPanel() {
       case "support":
         return <AdminContactSupportTab showNotification={showNotification} triggerConfirm={triggerConfirm} />;
 
-      case "services":
-        return <AdminServicesTab triggerConfirm={triggerConfirm} />;
       case "apis":
         return <Suspense fallback={<p className="p-10 text-center text-sm text-muted-foreground">Đang tải…</p>}><AdminApiTab /></Suspense>;
 

@@ -17,32 +17,8 @@ export const TIER_LABELS = {
   [ECO]: 'Eco',
 };
 
-/** Quà sinh nhật theo hạng. days = số ngày cộng thêm hạn dùng tài khoản. */
-const TIER_BIRTHDAY_GIFTS = {
-  [STAR_14]: {
-    days: 15,
-    vouchers: [],
-  },
-  [STAR_18]: {
-    days: 30,
-    vouchers: [
-      { percent: 15, scope: 'web_static', label: 'Giảm 15% One-page landing page và Website nhiều trang' },
-    ],
-  },
-  [STAR_VIP]: {
-    days: 90,
-    vouchers: [
-      { percent: 15, scope: 'web_static', label: 'Giảm 15% One-page landing page và Website nhiều trang' },
-      { percent: 10, scope: 'web_dynamic', label: 'Giảm 10% Dynamic web app' },
-    ],
-  },
-  [ECO]: {
-    days: 15,
-    vouchers: [],
-  },
-};
-
-export const VOUCHER_VALID_DAYS = 30;
+/** Số ngày dùng tài khoản được cộng dịp sinh nhật (utils/birthdayAutomation.js). */
+export const BIRTHDAY_DAYS = { [STAR_14]: 15, [STAR_18]: 30, [STAR_VIP]: 90, [ECO]: 15 };
 
 /**
  * Kiểm tra xem đã qua hết tháng sinh nhật năm 23 tuổi chưa.
@@ -74,8 +50,3 @@ export function memberTier(bio) {
   if (age >= MEMBER_MIN_AGE) return STAR_14; // 14 đến dưới 18 tuổi
   return ECO;
 }
-
-export const tierGifts = (tier) => TIER_BIRTHDAY_GIFTS[tier] || null;
-
-/** Mã voucher đủ ngắn để đọc qua điện thoại, đủ dài để không đoán được. */
-export const voucherCode = (percent, randomPart) => `HUGO${percent}-${randomPart}`;

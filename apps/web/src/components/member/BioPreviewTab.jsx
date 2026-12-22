@@ -4,99 +4,7 @@ import AppFrame from "./os/AppFrame";
 import { localeForLanguage } from "../../i18n/languages";
 import { getMemberSession } from "../../services/api/core/authSession";
 import "../../styles/bioStudio.css";
-import { BioRow, BioSection } from "./bioEditorKit";
-
-function getBasePackageDetails(serviceLabel, t) {
-  const label = serviceLabel || "Student Bio";
-  if (label.toLowerCase().includes("signature")) {
-    return {
-      name: t("memberPortal.packages.signature.name", "Signature Portfolio"),
-      color: "#6366f1",
-      benefits: [
-        t("memberPortal.packages.signature.benefit1"),
-        t("memberPortal.packages.signature.benefit2"),
-        t("memberPortal.packages.signature.benefit3"),
-        t("memberPortal.packages.signature.benefit4"),
-      ],
-    };
-  }
-  if (label.toLowerCase().includes("ultimate")) {
-    return {
-      name: t("memberPortal.packages.ultimate.name", "Ultimate Web App"),
-      color: "#ec4899",
-      benefits: [
-        t("memberPortal.packages.ultimate.benefit1"),
-        t("memberPortal.packages.ultimate.benefit2"),
-        t("memberPortal.packages.ultimate.benefit3"),
-        t("memberPortal.packages.ultimate.benefit4"),
-      ],
-    };
-  }
-  if (label.toLowerCase().includes("student")) {
-    return {
-      name: t("memberPortal.packages.student.name", "Student Bio"),
-      color: "#0071e3",
-      benefits: [
-        t("memberPortal.packages.student.benefit1"),
-        t("memberPortal.packages.student.benefit2"),
-        t("memberPortal.packages.student.benefit3"),
-        t("memberPortal.packages.student.benefit4"),
-      ],
-    };
-  }
-  return {
-    name: t("memberPortal.packages.free.name", "Free Bio"),
-    color: "#64748b",
-    benefits: [
-      t("memberPortal.packages.free.benefit1"),
-      t("memberPortal.packages.free.benefit2"),
-      t("memberPortal.packages.free.benefit3"),
-    ],
-  };
-}
-
-function PackageDetailsSheet({ pkg, onClose, t }) {
-  if (!pkg) return null;
-  const benefits = pkg.benefits || [];
-  return (
-    <div
-      onClick={onClose}
-      className="fixed inset-0 z-[1100] bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 pb-[calc(env(safe-area-inset-bottom,0px)+5rem)] sm:pb-4"
-    >
-      <div
-        onClick={(e) => e.stopPropagation()}
-        className="w-full sm:max-w-sm bg-white dark:bg-[#1a1924] rounded-t-[28px] sm:rounded-[28px] p-6 space-y-4 max-h-[80vh] overflow-y-auto"
-      >
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <span className="w-9 h-9 rounded-xl flex items-center justify-center text-white shrink-0" style={{ backgroundColor: pkg.color }}>
-              <span className="material-symbols-outlined text-lg">workspace_premium</span>
-            </span>
-            <div>
-              <h3 className="text-sm font-black text-foreground uppercase tracking-tight">{pkg.name}</h3>
-              <p className="text-[13px] text-muted-foreground/70">{t("memberTabs.manage.benefitsTitle")}</p>
-            </div>
-          </div>
-          <button onClick={onClose} className="w-8 h-8 rounded-full bg-muted flex items-center justify-center text-zinc-500">
-            <span className="material-symbols-outlined text-base">close</span>
-          </button>
-        </div>
-        {benefits.length > 0 ? (
-          <div className="space-y-2">
-            {benefits.map((benefit, i) => (
-              <div key={i} className="flex gap-2.5 items-start p-3 rounded-xl bg-muted/50 border border-border/60">
-                <span className="material-symbols-outlined text-sm mt-0.5 shrink-0" style={{ color: pkg.color }}>check_circle</span>
-                <p className="text-[13px] font-bold text-foreground/80 leading-relaxed">{benefit}</p>
-              </div>
-            ))}
-          </div>
-        ) : (
-          <p className="text-[13px] text-muted-foreground italic py-2">{t("memberPortal.package.noDetails")}</p>
-        )}
-      </div>
-    </div>
-  );
-}
+import { BioSection } from "./bioEditorKit";
 
 const EDITOR_SECTIONS = Object.freeze([
   { id: "design", labelKey: "designLabel", icon: "palette" },
@@ -116,7 +24,7 @@ export default function BioPreviewTab({
   const { t, i18n } = useTranslation();
   const ready = Boolean(publicLink);
   const session = getMemberSession();
-  // Mục đang mở đọc từ URL (/member/utilities/bio/<mục>) chứ không giữ trong
+  // Mục đang mở đọc từ URL (/member/bio/<mục>) chứ không giữ trong
   // state: tải lại trang hay dán link đều về đúng mục. Mục lạ rơi về "design".
   const routed = typeof onRouteChange === "function";
   const [localSection, setLocalSection] = useState("design");
@@ -154,9 +62,6 @@ export default function BioPreviewTab({
   }, [i18n.language, i18n.resolvedLanguage]);
 
   const [copied, setCopied] = useState(false);
-  const [activePkg, setActivePkg] = useState(null);
-  const basePkg = useMemo(() => getBasePackageDetails(bio?.serviceLabel, t), [bio?.serviceLabel, t]);
-  const expiresLabel = bio?.expiresAt ? formatDate(new Date(bio.expiresAt)) : t("memberTabs.manage.lifetime");
 
   const copyLink = async () => {
     if (!ready) return;
@@ -215,38 +120,20 @@ export default function BioPreviewTab({
             {renderAccountForm?.(activeSection)}
           </section>
 
-          {/* Gói & hạn dùng là thông tin của cả trang Bio, nhưng chỉ cần thấy một
-              chỗ: tab đầu. Bản cũ lặp thẻ gói (gradient) dưới MỌI tab. */}
-          {activeSection === "design" ? (
+          {activeSection === "design" && ready && session?.email ? (
             <BioSection
               className="mt-7"
-              title={t("bioStudio.design.packagesTitle", "Gói đang dùng")}
-              hint={ready && session?.email ? t("memberPortal.bioPreview.daysLeft", { count: membership.remaining }) : null}
+              title={t("memberPortal.bioPreview.bioExpiry")}
+              hint={t("memberPortal.bioPreview.daysLeft", { count: membership.remaining })}
             >
-              {[{ ...basePkg, _id: "base", sub: expiresLabel }, ...(bio?.packages || []).map((pkg) => ({ ...pkg, sub: formatDate(new Date(pkg.addedAt)) }))].map((pkg) => (
-                <BioRow
-                  key={pkg._id}
-                  icon={<span className="material-symbols-outlined text-[20px]" style={{ color: pkg.color }} aria-hidden="true">workspace_premium</span>}
-                  title={pkg.name}
-                  detail={pkg.sub}
-                  onClick={() => setActivePkg(pkg)}
-                  trailing={<span className="material-symbols-outlined text-[20px] text-muted-foreground/60" aria-hidden="true">chevron_right</span>}
-                />
-              ))}
-              {ready && session?.email ? (
-                <div className="border-t border-border/50 px-4 py-3">
-                  <div className="flex items-center justify-between gap-3 text-[13px] text-muted-foreground">
-                    <span>{t("memberPortal.bioPreview.bioExpiry")}</span>
-                    <strong className="font-semibold text-foreground">{formatDate(membership.end)}</strong>
-                  </div>
-                  <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-muted">
-                    <span className="block h-full rounded-full bg-primary" style={{ width: `${membership.progress}%` }} />
-                  </div>
+              <div className="px-4 py-3">
+                <strong className="text-[15px] font-semibold text-foreground">{formatDate(membership.end)}</strong>
+                <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-muted">
+                  <span className="block h-full rounded-full bg-primary" style={{ width: `${membership.progress}%` }} />
                 </div>
-              ) : null}
+              </div>
             </BioSection>
           ) : null}
-          {activePkg ? <PackageDetailsSheet pkg={activePkg} onClose={() => setActivePkg(null)} t={t} /> : null}
         </main>
 
         {/* Trên điện thoại, khung xem trước là mục gập lại: mở trang thật chỉ

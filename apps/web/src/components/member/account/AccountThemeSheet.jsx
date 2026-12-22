@@ -1,14 +1,10 @@
-import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import ThemeGallery from "../ThemeGallery";
-import AuraReceiptModal from "../AuraReceiptModal";
 import {
-  AURA_THEMES,
   auraThemeTranslationKey,
   resolveActivePortalTheme,
 } from "../../../data/auraThemes";
-import { useJoyStore } from "../../../stores/joyStore";
-import { rentPortalTheme, setPortalTheme } from "../../../services/api/modules/portalThemeApi";
+import { setPortalTheme } from "../../../services/api/modules/portalThemeApi";
 import {
   clearPendingPortalThemeSync,
   setPendingPortalThemeSync,
@@ -17,10 +13,6 @@ import {
 
 export default function AccountThemeSheet({ bio, showToast, onBioUpdate }) {
   const { t } = useTranslation();
-  const setBalance = useJoyStore((state) => state.setBalance);
-  const [selectedTheme, setSelectedTheme] = useState(null);
-  const [processing, setProcessing] = useState(false);
-  const [success, setSuccess] = useState(false);
 
   const activeThemeId = resolveActivePortalTheme(bio);
   const themeSubject = bio?._id || bio?.email;
@@ -29,27 +21,6 @@ export default function AccountThemeSheet({ bio, showToast, onBioUpdate }) {
   const applyLocalTheme = (themeId) => {
     setPortalThemePreference(themeSubject, themeId);
     onBioUpdate?.({ activePortalTheme: themeId, activeAuraTheme: themeId });
-  };
-
-  const isThemeOwned = (themeId) => {
-    const theme = AURA_THEMES.find((item) => item.id === themeId);
-    if (theme?.free) return true;
-    const record = bio?.rentedThemes?.find((item) => item.themeId === themeId);
-    return Boolean(record && new Date(record.expiresAt).getTime() > Date.now());
-  };
-
-  const getExpiryText = (themeId) => {
-    const theme = AURA_THEMES.find((item) => item.id === themeId);
-    if (theme?.free) return "";
-    const record = bio?.rentedThemes?.find((item) => item.themeId === themeId);
-    if (!record) return "";
-    const msLeft = new Date(record.expiresAt).getTime() - Date.now();
-    if (msLeft <= 0) return "";
-    const hours = Math.floor(msLeft / 3_600_000);
-    const minutes = Math.floor((msLeft % 3_600_000) / 60_000);
-    return hours > 0
-      ? t("aura.remainingHoursMinutes", { hours, minutes })
-      : t("aura.remainingMinutes", { minutes });
   };
 
   const applyTheme = async (themeId) => {
@@ -80,58 +51,10 @@ export default function AccountThemeSheet({ bio, showToast, onBioUpdate }) {
     return true;
   };
 
-  const rentTheme = async (themeId, duration = "day") => {
-    const previousThemeId = resolveActivePortalTheme(bio);
-    setProcessing(true);
-    applyLocalTheme(themeId);
-    try {
-      const result = await rentPortalTheme(themeId, duration);
-      const data = result.data;
-      if (!result.ok) {
-        applyLocalTheme(previousThemeId);
-        showToast?.(
-          data.error || (result.networkUnavailable ? t("aura.toastNetworkError") : t("aura.toastRentFailed")),
-          "error",
-        );
-        setProcessing(false);
-        return;
-      }
-      setSuccess(true);
-      applyLocalTheme(themeId);
-      onBioUpdate?.(data.bio || { activePortalTheme: themeId, activeAuraTheme: themeId });
-      if (Number.isFinite(Number(data.balance))) setBalance(Number(data.balance));
-      showToast?.(t("aura.toastRentSuccess", {
-        name: t(auraThemeTranslationKey(themeId, "Name")),
-      }), "success");
-      window.setTimeout(() => {
-        setProcessing(false);
-        setSuccess(false);
-        setSelectedTheme(null);
-      }, 1800);
-    } catch {
-      applyLocalTheme(previousThemeId);
-      showToast?.(t("aura.toastNetworkError"), "error");
-      setProcessing(false);
-    }
-  };
-
   return (
-    <>
       <ThemeGallery
         activeThemeId={activeThemeId}
-        isThemeOwned={isThemeOwned}
-        getExpiryText={getExpiryText}
         onApply={applyTheme}
-        onRent={setSelectedTheme}
       />
-      <AuraReceiptModal
-        isOpen={Boolean(selectedTheme)}
-        theme={selectedTheme}
-        isProcessing={processing}
-        isSuccess={success}
-        onConfirm={rentTheme}
-        onCancel={() => !processing && !success && setSelectedTheme(null)}
-      />
-    </>
   );
 }

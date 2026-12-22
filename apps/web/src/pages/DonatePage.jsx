@@ -243,7 +243,7 @@ export default function DonatePage() {
         <p className="mt-6 text-center text-[13px] text-black/50">
           <a href="/terms" className="underline">{legalDoc("terms", lang).title}</a>
           {" · "}
-          <a href="/privacy-policy" className="underline">{legalDoc("privacy", lang).title}</a>
+          <a href="/privacy" className="underline">{legalDoc("privacy", lang).title}</a>
         </p>
       </main>
     </div>

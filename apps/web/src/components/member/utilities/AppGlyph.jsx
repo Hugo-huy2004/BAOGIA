@@ -166,22 +166,6 @@ const SCENES = {
     </>
   ),
 
-  // Ví JOY — ví và đồng xu
-  joy_wallet: (f) => (
-    <>
-      {/* Đồng xu nhô lên khỏi miệng ví. Viền sẫm để nó còn thấy được khi ô
-          nền cũng màu hổ phách — xu vàng trên nền vàng là biến mất. */}
-      <circle cx="30" cy="13" r="6.4" fill="#0f172a" opacity="0.25" />
-      <circle cx="30" cy="12.4" r="6.4" fill="#fde68a" />
-      <circle cx="30" cy="12.4" r="6.4" fill="none" stroke="#b45309" strokeWidth="1.2" opacity="0.55" />
-      <circle cx="28" cy="10.4" r="2" fill="#fff" opacity="0.75" />
-      <Slab x={9} y={17} w={30} h={19} r={5} fill={f} />
-      <rect x="9" y="17" width="30" height="6.5" rx="3.2" fill="#fff" opacity="0.45" />
-      <rect x="27" y="26" width="12" height="7" rx="3.5" fill="#0f172a" opacity="0.22" />
-      <circle cx="32.4" cy="29.5" r="2.1" fill="#fff" opacity="0.85" />
-    </>
-  ),
-
   // Chợ Hugo — túi mua sắm
   store: (f) => (
     <>

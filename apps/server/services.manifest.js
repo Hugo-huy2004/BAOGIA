@@ -48,9 +48,7 @@ export const SERVICES = Object.freeze([
   { id: "contact", prefix: "/api/contact", module: "./routes/contactRoutes.js" },
   { id: "data", prefix: "/api/data", module: "./routes/dataRoutes.js", cacheable: true },
   { id: "bios", prefix: "/api/bios", module: "./routes/bioRoutes.js", cacheable: true },
-  { id: "bookings", prefix: "/api/bookings", module: "./routes/bookingRoutes.js" },
   { id: "partners", prefix: "/api/partners", module: "./routes/partnerRoutes.js" },
-  { id: "packages", prefix: "/api/packages", module: "./routes/packageRoutes.js", cacheable: true },
   { id: "support", prefix: "/api/support", module: "./routes/supportRoutes.js" },
 
   // ── Quản trị ──────────────────────────────────────────────────────────────
@@ -71,20 +69,13 @@ export const SERVICES = Object.freeze([
   { id: "qr-key", prefix: "/api/qr-key", module: "./routes/qrKeyRoutes.js", public: true },
   // Proxy sang apps/ai. `requireAdultMember` chặn ở cổng vào, đừng bỏ.
 
-  // ── Thương mại ────────────────────────────────────────────────────────────
+  // ── Ủng hộ ────────────────────────────────────────────────────────────────
   { id: "payos", prefix: "/api/payos", module: "./routes/payosRoutes.js", public: true },
-  { id: "joy", prefix: "/api/joy", module: "./routes/joyRoutes.js" },
-  // Ba router cùng đứng trên /api/store, chia nhau các đường con. Chúng phải
-  // cùng `mode`: nginx chỉ trỏ được một prefix tới một nơi. check-gateway.mjs
-  // canh đúng chuyện này.
-  { id: "joy-gift-cards", prefix: "/api/joy-gift-cards", module: "./routes/joyGiftCardRoutes.js" },
-  // Quà chiến dịch hợp tác (partner.hugowishpax.studio). Đọc thông tin chiến
-  // dịch thì công khai; nhận quà đi qua requireMember trong router.
+
 
   // ── Ứng dụng thành viên ───────────────────────────────────────────────────
   { id: "notifications", prefix: "/api/notifications", module: "./routes/notificationRoutes.js" },
   { id: "inbox", prefix: "/api/inbox", module: "./routes/inboxRoutes.js" },
-  { id: "checkin", prefix: "/api/checkin", module: "./routes/checkinRoutes.js" },
   { id: "presence", prefix: "/api/presence", module: "./routes/presenceRoutes.js" },
   { id: "radio", prefix: "/api/radio", module: "./routes/radioRoutes.js" },
 
@@ -114,7 +105,7 @@ export const UNMOUNTED = Object.freeze({});
  * Tách realtime ra riêng thì đổi `mode`/`port` ở đây, y như SERVICES.
  */
 export const WS_CHANNELS = Object.freeze([
-  { id: "realtime", path: "/ws", note: "ví + thông báo, xác thực bằng member JWT trong query ?token=" },
+  { id: "realtime", path: "/ws", note: "thông báo, xác thực bằng member JWT trong query ?token=" },
 ]);
 
 /** Nơi mọi prefix chưa tách process trỏ về. */

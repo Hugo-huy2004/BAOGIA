@@ -33,7 +33,7 @@ export const validateMessageContent = (message, t, projectType) => {
       if (wordCount < 4 || message.trim().length < 15) {
         return {
           isValid: false,
-          errorMessage: t ? t("bookingPage.toast.tooShort", "Mô tả dự án quá ngắn. Vui lòng cung cấp thêm thông tin chi tiết và chuyên nghiệp hơn.") : "Mô tả dự án quá ngắn. Vui lòng cung cấp thêm thông tin chi tiết và chuyên nghiệp hơn.",
+          errorMessage: t ? t("contentFilter.tooShort", "Mô tả dự án quá ngắn. Vui lòng cung cấp thêm thông tin chi tiết và chuyên nghiệp hơn.") : "Mô tả dự án quá ngắn. Vui lòng cung cấp thêm thông tin chi tiết và chuyên nghiệp hơn.",
           fixedMessage: message
         };
       }
@@ -58,7 +58,7 @@ export const validateMessageContent = (message, t, projectType) => {
     if (teencodeRegex.test(textWithoutUrls)) {
       return {
         isValid: false,
-        errorMessage: t ? t("bookingPage.toast.unprofessional", "Vui lòng sử dụng ngôn ngữ chuyên nghiệp, không dùng từ viết tắt hoặc teencode trong văn bản công việc.") : "Vui lòng sử dụng ngôn ngữ chuyên nghiệp, không dùng từ viết tắt hoặc teencode trong văn bản công việc.",
+        errorMessage: t ? t("contentFilter.unprofessional", "Vui lòng sử dụng ngôn ngữ chuyên nghiệp, không dùng từ viết tắt hoặc teencode trong văn bản công việc.") : "Vui lòng sử dụng ngôn ngữ chuyên nghiệp, không dùng từ viết tắt hoặc teencode trong văn bản công việc.",
         fixedMessage
       };
     }
@@ -75,7 +75,7 @@ export const validateMessageContent = (message, t, projectType) => {
     if (bargainRegex.test(textWithoutUrls)) {
       return {
         isValid: false,
-        errorMessage: t ? t("bookingPage.toast.bargainError", "Nội dung chứa từ khóa không phù hợp với tiêu chí và tệp khách hàng của studio. Vui lòng điều chỉnh lại.") : "Nội dung chứa từ khóa không phù hợp với tiêu chí và tệp khách hàng của studio. Vui lòng điều chỉnh lại.",
+        errorMessage: t ? t("contentFilter.bargainError", "Nội dung chứa từ khóa không phù hợp với tiêu chí và tệp khách hàng của studio. Vui lòng điều chỉnh lại.") : "Nội dung chứa từ khóa không phù hợp với tiêu chí và tệp khách hàng của studio. Vui lòng điều chỉnh lại.",
         fixedMessage
       };
     }
@@ -100,7 +100,7 @@ export const validateMessageContent = (message, t, projectType) => {
   if (profanityRegex.test(textWithoutUrls)) {
     return {
       isValid: false,
-      errorMessage: t ? t("bookingPage.toast.profanityError", "Ngôn từ của bạn vi phạm tiêu chuẩn cộng đồng.") : "Ngôn từ của bạn vi phạm tiêu chuẩn cộng đồng.",
+      errorMessage: t ? t("contentFilter.profanityError", "Ngôn từ của bạn vi phạm tiêu chuẩn cộng đồng.") : "Ngôn từ của bạn vi phạm tiêu chuẩn cộng đồng.",
       fixedMessage
     };
   }
@@ -119,7 +119,7 @@ export const validateMessageContent = (message, t, projectType) => {
   if (lowEqRegex.test(textWithoutUrls) || isAllUpperCase || excessivePunctuation) {
     return {
       isValid: false,
-      errorMessage: t ? t("bookingPage.toast.lowEqError", "Thái độ và cách giao tiếp không phù hợp với văn hóa làm việc của chúng tôi.") : "Thái độ và cách giao tiếp không phù hợp với văn hóa làm việc của chúng tôi.",
+      errorMessage: t ? t("contentFilter.lowEqError", "Thái độ và cách giao tiếp không phù hợp với văn hóa làm việc của chúng tôi.") : "Thái độ và cách giao tiếp không phù hợp với văn hóa làm việc của chúng tôi.",
       fixedMessage
     };
   }
@@ -132,7 +132,7 @@ export const validateMessageContent = (message, t, projectType) => {
   if (hasNoSpaces || hasTooManyConsonants || excessiveRepetition) {
     return {
       isValid: false,
-      errorMessage: t ? t("bookingPage.toast.lowIqError", "Nội dung không hợp lệ hoặc chứa các ký tự vô nghĩa (Spam).") : "Nội dung không hợp lệ hoặc chứa các ký tự vô nghĩa (Spam).",
+      errorMessage: t ? t("contentFilter.lowIqError", "Nội dung không hợp lệ hoặc chứa các ký tự vô nghĩa (Spam).") : "Nội dung không hợp lệ hoặc chứa các ký tự vô nghĩa (Spam).",
       fixedMessage
     };
   }

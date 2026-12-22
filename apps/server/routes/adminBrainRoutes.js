@@ -14,7 +14,7 @@ router.use(requireAdmin);
 
 /**
  * GET /api/admin/brain/diagnose
- * Chẩn đoán tình hình an ninh, sức khỏe hệ thống & biến động JOY
+ * Chẩn đoán tình hình an ninh, sức khỏe hệ thống
  */
 router.get('/diagnose', async (req, res) => {
   try {

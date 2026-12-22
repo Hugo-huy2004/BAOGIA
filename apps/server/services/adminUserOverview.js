@@ -3,17 +3,8 @@ import crypto from 'node:crypto';
 /**
  * Hồ sơ 360° của MỘT người dùng — gom mọi thứ họ để lại trên hệ thống.
  *
- * Trước đây `/admin/users/:id/details` chỉ đọc 5 nguồn (Bio, JoyLedger,
- * SupportTicket, đếm SecurityEvent, UtilityOrder) trong khi phía Member có 18
- * app và hơn 60 model. Hậu quả: admin không nhìn thấy lịch hẹn dịch vụ, nợ JOY
- * Gối Đầu, đơn kháng nghị mở khoá, giao dịch bị giữ — toàn những thứ CẦN người
- * duyệt mới đi tiếp được.
- *
  * KHOÁ TRA CỨU KHÔNG ĐỒNG NHẤT, đây là chỗ dễ sai nhất:
  *   · phần lớn model khoá theo `email`
- *   · `JoyDefaultRecord` khoá theo `emailHash` (SHA-256) — sổ đen cố ý không
- *     lưu email thô
- *   · `PendingTransfer` có `fromEmail`/`toEmail`, phải tra cả hai chiều
  *   · `LearningEvidence` khoá theo `ownerMemberId`, KHÔNG phải email
  * Tra nhầm khoá thì truy vấn trả về rỗng mà không báo lỗi — admin tưởng người
  * dùng sạch sẽ trong khi thật ra là mình hỏi sai câu.
@@ -58,36 +49,20 @@ export async function buildUserOverview(email, memberId) {
   const byEmail = { email };
 
   const [
-    JoyLedger, PendingTransfer, JoyGiftCard,
-    Booking, SupportTicket,
+    SupportTicket,
     SecurityEvent, SecurityBlock, SecurityAppeal,
     NativePushDevice, NotificationSubscription, InAppNotification,
     ReadingSession, LearningEvidence,
-    StockPosition, StockTrade, CheckinRecord,
   ] = await Promise.all([
-    'JoyLedger', 'PendingTransfer', 'JoyGiftCard',
-    'Booking', 'SupportTicket',
+    'SupportTicket',
     'SecurityEvent', 'SecurityBlock', 'SecurityAppeal',
     'NativePushDevice', 'NotificationSubscription', 'InAppNotification',
     'ReadingSession', 'LearningEvidence',
-    'StockPosition', 'StockTrade', 'CheckinRecord',
   ].map(loadModel));
 
   const sections = await Promise.all([
-    // ── Ví ───────────────────────────────────────────────────
-    section('wallet', async () => ({
-      ledger: await recent(JoyLedger, byEmail, 30),
-      giftCards: await recent(JoyGiftCard, byEmail, 10),
-      // Giao dịch bị giữ: tra CẢ HAI chiều, người này có thể là bên nhận.
-      heldTransfers: PendingTransfer
-        ? await PendingTransfer.find({ $or: [{ fromEmail: email }, { toEmail: email }] })
-            .sort({ createdAt: -1 }).limit(20).lean()
-        : [],
-    })),
-
-    // ── Thương mại: lịch hẹn, dự án, đơn hàng, hỗ trợ ────────────────────
-    section('commerce', async () => ({
-      bookings: await recent(Booking, byEmail, 20),
+    // ── Hỗ trợ ────────────────────
+    section('support', async () => ({
       tickets: await recent(SupportTicket, byEmail, 20),
     })),
 
@@ -111,13 +86,6 @@ export async function buildUserOverview(email, memberId) {
         ? await LearningEvidence.find({ ownerMemberId: memberId }).sort({ createdAt: -1 }).limit(20).lean()
         : [],
       reading: await recent(ReadingSession, byEmail, 10),
-    })),
-
-    // ── Trò chơi và sàn ảo ───────────────────────────────────────────────
-    section('play', async () => ({
-      stockPositions: await recent(StockPosition, byEmail, 20),
-      stockTrades: await recent(StockTrade, byEmail, 20),
-      checkins: await recent(CheckinRecord, byEmail, 10),
     })),
 
   ]);

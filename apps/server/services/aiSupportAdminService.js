@@ -167,18 +167,13 @@ export async function getPendingBriefing() {
     const counts = {
       ticket_reply: 0,
       location_unlock: 0,
-      joy_refund: 0,
       flag_spam: 0,
       escalate: 0,
-      totalJoyRefunded: 0,
     };
 
     pendingLogs.forEach((item) => {
       if (counts[item.actionType] !== undefined) {
         counts[item.actionType]++;
-      }
-      if (item.joyAmount > 0) {
-        counts.totalJoyRefunded += item.joyAmount;
       }
     });
 

@@ -4,9 +4,15 @@ import { ball, box, merge, paint, star, tube } from "./models";
 
 const torus = (r, t, x, y, z, color, arcs = Math.PI * 2) => paint(new THREE.TorusGeometry(r, t, 8, 24, arcs).rotateX(Math.PI / 2).translate(x, y, z), color);
 const R = 0.34; // head
+/** A stocking cap in one piece: a round tube along a bent line that grows thinner towards its tip. */
+function sock(line, from, to, color, n = 26, m = 20) {
+  const path = new THREE.CatmullRomCurve3(line.map((p) => new THREE.Vector3(...p))), g = new THREE.TubeGeometry(path, n, 1, m), p = g.attributes.position, c = new THREE.Vector3(), v = new THREE.Vector3();
+  for (let i = 0; i <= n; i += 1) { path.getPointAt(i / n, c); const r = to + (from - to) * (1 - i / n) ** 1.2; for (let j = 0; j <= m; j += 1) { const k = i * (m + 1) + j; v.fromBufferAttribute(p, k).sub(c).multiplyScalar(r).add(c); p.setXYZ(k, v.x, v.y, v.z); } }
+  g.computeVertexNormals(); return paint(g, color);
+}
 const HATS = {
   beanie: (a, b) => [paint(new THREE.SphereGeometry(R + 0.03, 22, 12, 0, 7, 0, Math.PI * 0.45).translate(0, 0.06, -0.02), a), torus(R + 0.005, 0.07, 0, 0.12, -0.015, b), torus(R + 0.022, 0.014, 0, 0.2, -0.018, "#ffe0a3"), torus(R - 0.012, 0.013, 0, 0.27, -0.018, "#ffe0a3")],
-  santa: (a, b) => [paint(new THREE.SphereGeometry(R + 0.035, 20, 8, 0, Math.PI * 2, 0, Math.PI / 2).translate(0, 0.13, -0.015), a), paint(new THREE.ConeGeometry(R, 0.42, 20).translate(0, 0.36, -0.02), a), paint(new THREE.ConeGeometry(0.17, 0.42, 14).rotateZ(-1.15).translate(0.2, 0.5, -0.04), a), ball(0.1, 0.42, 0.42, -0.04, b), torus(R - 0.005, 0.085, 0, 0.14, -0.015, b)],
+  santa: (a, b) => [sock([[0, 0.08, -0.015], [0, 0.34, -0.035], [0.07, 0.56, -0.07], [0.27, 0.66, -0.11], [0.45, 0.52, -0.12], [0.5, 0.3, -0.1]], R + 0.04, 0.045, a), ball(0.105, 0.5, 0.23, -0.1, b), torus(R + 0.005, 0.095, 0, 0.13, -0.015, b)],
   muffs: (a, b) => [paint(new THREE.TorusGeometry(R + 0.045, 0.032, 8, 22, Math.PI).translate(0, 0.02, -0.02), b), ball(0.13, -R - 0.03, -0.02, -0.02, a), ball(0.13, R + 0.03, -0.02, -0.02, a)],
   hood: (a, b) => [paint(new THREE.SphereGeometry(R + 0.07, 22, 16).scale(1, 1.05, 0.95).translate(0, 0.02, -0.12), a), paint(new THREE.TorusGeometry(R + 0.03, 0.085, 9, 26).scale(1, 1.06, 1).translate(0, 0.02, 0.09), b)],
   top: (a, b) => [tube(0.24, 0.27, 0.42, 0, 0.42, -0.02, a, 20), tube(0.46, 0.46, 0.045, 0, 0.2, -0.02, a, 24), tube(0.275, 0.28, 0.09, 0, 0.28, -0.02, b, 20)],

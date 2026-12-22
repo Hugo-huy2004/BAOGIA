@@ -10,13 +10,14 @@ import { cleanupExpiredBirthdayNotifications } from '../../utils/birthdayAutomat
 import { ensureReferralCode } from '../../utils/referralService.js';
 import { checkPinAgainstAddress } from '../../utils/reverseGeocode.js';
 import { broadcastToEmail } from '../../utils/realtime.js';
-import InAppNotification from '../../models/InAppNotification.js';
+import InAppNotification, { RETIRED_CATEGORIES } from '../../models/InAppNotification.js';
 import { appInstallationPolicy } from '../../../../packages/shared/appInstallationPolicy.js';
 import slugIndex from '../../services/slugIndex.js';
 import { generateRaw } from '../../services/aiGateway.js';
 import { STUDENT_REWARD_TYPES, studentRewardSeason } from '../../utils/studentRewards.js';
 import { NEW_ACCOUNT_MS } from '../../utils/accountAccess.js';
 import { deleteMemberAccountPermanently } from '../../services/memberAccountLifecycle.js';
+import { isAuraThemeId } from '../../../../packages/shared/auraThemes.js';
 import { sanitizeBioOutput, checkLocationLimiter, phoneCheckLimiter, pinCheckLimiter, studentRewardLimiter, receiveStudentReward, detectedEvidenceMime, parseReviewResult, clearPublicBioCache, rejectBlacklistedPhone, normalizeSlug, createUniqueSlug, distanceKm } from './bioShared.js';
 
 const router = express.Router();
@@ -82,9 +83,6 @@ router.get('/me', requireMember, async (req, res) => {
       
       await bioDoc.save();
       slugIndex.addSlug(bioDoc.slug);
-      // NOTE: referralCode is intentionally NOT generated here — it's generated
-      // lazily after the onboarding modal has a chance to collect the phone
-      // number, so phone-derived codes are the common case (see ensureReferralCode).
     }
 
     if (bioDoc) {
@@ -108,6 +106,19 @@ router.get('/me', requireMember, async (req, res) => {
   }
 });
 
+// POST /me/theme — nền cá nhân của khu thành viên, giao diện nào cũng dùng được.
+router.post('/me/theme', requireMember, async (req, res) => {
+  try {
+    const { themeId } = req.body || {};
+    if (!isAuraThemeId(themeId)) return res.status(400).json({ code: 'INVALID_PORTAL_THEME', error: 'Giao diện không hợp lệ.' });
+    const { matchedCount } = await Bio.updateOne({ email: req.memberEmail }, { activePortalTheme: themeId, activeAuraTheme: themeId });
+    if (!matchedCount) return res.status(404).json({ error: 'Không tìm thấy hồ sơ người dùng.' });
+    return res.json({ success: true, bio: { activePortalTheme: themeId, activeAuraTheme: themeId } });
+  } catch (error) {
+    return res.status(500).json({ error: error.message });
+  }
+});
+
 // GET /me/bootstrap — Eager Load Consolidated User Context
 router.get('/me/bootstrap', requireMember, async (req, res) => {
   try {
@@ -118,8 +129,8 @@ router.get('/me/bootstrap', requireMember, async (req, res) => {
 
     const [bioDoc, unreadCount, recentNotifications] = await Promise.all([
       Bio.findOne({ $or: [{ email }, { contactEmail: email }] }),
-      InAppNotification.countDocuments({ email, read: false }).catch(() => 0),
-      InAppNotification.find({ email }).sort({ createdAt: -1 }).limit(5).lean().catch(() => [])
+      InAppNotification.countDocuments({ email, read: false, category: { $nin: RETIRED_CATEGORIES } }).catch(() => 0),
+      InAppNotification.find({ email, category: { $nin: RETIRED_CATEGORIES } }).sort({ createdAt: -1 }).limit(5).lean().catch(() => [])
     ]);
 
     if (!bioDoc) {
@@ -136,11 +147,7 @@ router.get('/me/bootstrap', requireMember, async (req, res) => {
       }));
     }
     // Hồ sơ còn thiếu gì — PHẢI có ở đây, không chỉ ở `GET /me`.
-    //
-    // Portal đọc đúng route bootstrap này, nên thiếu trường đó là màn onboarding
-    // không bao giờ bật lên: tài khoản chưa chọn đơn vị JOY vẫn vào thẳng app và
-    // mọi số tiền hiện bằng đơn vị mặc định — người dùng chưa hề được hỏi mà hệ
-    // thống đã tự quyết hộ. Bốn trên sáu tài khoản đang ở đúng tình trạng đó.
+    // Portal đọc đúng route này: thiếu trường đó là onboarding không bao giờ bật.
     bioObj.profileMissing = missingProfileFields(bioDoc).map(describeField);
     bioObj.installedUtilities = appInstallationPolicy.normalizeInstalled(bioObj.installedUtilities);
     bioObj.homeScreenUtilities = appInstallationPolicy.normalizeHomeScreen(
@@ -150,12 +157,6 @@ router.get('/me/bootstrap', requireMember, async (req, res) => {
 
     const payload = {
       bio: bioObj,
-      wallet: {
-        balance: bioDoc.joyBalance || 0,
-        currency: 'JOY',
-        hasPin: !!bioDoc.transactionPin,
-        referralCode: bioDoc.referralCode || ''
-      },
       workspace: {
         installedApps: appInstallationPolicy.normalizeInstalled(bioDoc.installedUtilities),
         homeScreenApps: appInstallationPolicy.normalizeHomeScreen(
@@ -175,7 +176,6 @@ router.get('/me/bootstrap', requireMember, async (req, res) => {
       updatedAt: bioDoc.updatedAt || bioDoc.createdAt,
       unreadCount,
       recentNotifications: recentNotifications.map(({ _id, read }) => [_id, read]),
-      balance: payload.wallet.balance,
       installedApps: payload.workspace.installedApps
     });
     const etag = `W/"${createHash('sha256').update(etagSeed).digest('base64url').slice(0, 32)}"`;
@@ -358,8 +358,7 @@ router.post('/me/onboarding', requireMember, async (req, res) => {
       bio.locationGeocode = pin.place?.label || '';
     }
 
-    // Mỗi số điện thoại chỉ thuộc một tài khoản (index unique `phone`, nền của
-    // "gửi JOY qua số điện thoại"). Kiểm TRƯỚC khi lưu để trả lời rõ ràng thay
+    // Mỗi số điện thoại chỉ thuộc một tài khoản (index unique `phone`). Kiểm TRƯỚC khi lưu để trả lời rõ ràng thay
     // vì để MongoDB ném E11000 thành lỗi 500.
     if (bio.isModified('phone') && await Bio.exists({ phone: bio.phone, _id: { $ne: bio._id } })) {
       return res.status(409).json(PHONE_TAKEN);
@@ -387,7 +386,6 @@ router.post('/me/onboarding', requireMember, async (req, res) => {
         birthDay: bio.birthDay || 0,
         birthMonth: bio.birthMonth || 0,
         birthYear: bio.birthYear || 0,
-        joyDenom: bio.joyDenom || '',
         countryCode: bio.countryCode || '',
         adminArea: bio.adminArea || '',
         locality: bio.locality || '',

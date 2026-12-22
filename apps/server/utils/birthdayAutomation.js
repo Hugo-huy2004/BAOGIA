@@ -1,5 +1,6 @@
 import Bio from '../models/Bio.js';
 import { sendPushNotification } from './pushNotifier.js';
+import { memberTier, BIRTHDAY_DAYS } from './memberTier.js';
 
 export const parseBirthday = (birthdayStr) => {
   if (!birthdayStr) return null;
@@ -67,11 +68,12 @@ export const runBirthdayAutomation = async () => {
         }
       }
 
-      // Trước đây chỗ này tự phát mã BDAY-xx (thêm 14 ngày, phải tự đi đổi ở
-      // trang Gói dịch vụ). Quà sinh nhật giờ nằm gọn trong lượt quay theo hạng
-      // Star (xem POST /api/joy/birthday-spin): cộng ngày và voucher ngay khi
-      // quay, không bắt người dùng nhớ mã. Phần đổi mã cũ trong packageRoutes
-      // vẫn giữ để những mã đã phát trước đó không chết.
+      // Quà sinh nhật: cộng thẳng ngày dùng tài khoản, mỗi năm một lần.
+      if (day === currentDay && month === currentMonth && bio.birthdayGiftYear !== currentYear) {
+        const from = Math.max(Date.now(), new Date(bio.expiresAt || 0).getTime());
+        bio.expiresAt = new Date(from + BIRTHDAY_DAYS[memberTier(bio)] * 86400000);
+        bio.birthdayGiftYear = currentYear;
+      }
 
       await bio.save();
     }

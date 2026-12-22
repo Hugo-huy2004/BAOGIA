@@ -3,7 +3,6 @@ export const ADMIN_PERMISSIONS = [
   "queue",
   "users",
   "support",
-  "projects",
   "commerce",
   "security",
   "system",
@@ -19,8 +18,8 @@ export const ADMIN_ROLES = {
   },
   operator: {
     label: "Điều hành",
-    description: "Vận hành thành viên, dự án, và hỗ trợ.",
-    permissions: ["overview", "queue", "users", "support", "projects", "commerce"],
+    description: "Vận hành thành viên và hỗ trợ.",
+    permissions: ["overview", "queue", "users", "support", "commerce"],
   },
   support: {
     label: "Hỗ trợ",
@@ -29,8 +28,8 @@ export const ADMIN_ROLES = {
   },
   finance: {
     label: "Tài chính",
-    description: "Theo dõi thành viên, dự án, cửa hàng và nghiệp vụ JOY.",
-    permissions: ["overview", "queue", "users", "projects", "commerce", "audit"],
+    description: "Theo dõi thành viên và các khoản ủng hộ.",
+    permissions: ["overview", "queue", "users", "commerce", "audit"],
   },
   security: {
     label: "An ninh",

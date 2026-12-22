@@ -53,19 +53,14 @@ const lazyRoute = (loader) =>
   lazy(() => Promise.all([retryOnce(loader), ensureTranslations()]).then(([mod]) => mod));
 
 const PortfolioRedirect = lazyRoute(() => import("./components/PortfolioRedirect"));
-const ProjectsPage = lazyRoute(() => import("./pages/public/ProjectsPage"));
 const ProjectDetailPage = lazyRoute(() => import("./pages/public/ProjectDetailPage"));
-const ServicesPage = lazyRoute(() => import("./pages/public/ServicesPage"));
-const ServiceDetailPage = lazyRoute(() => import("./pages/public/ServiceDetailPage"));
+const WebPage = lazyRoute(() => import("./pages/public/WebPage"));
 const LoginPage = lazyRoute(() => import("./pages/public/LoginPage"));
-const PWALoginPage = lazyRoute(() => import("./pages/public/PWALoginPage"));
 const MemberPortalPage = lazyRoute(() => import("./pages/member/MemberPortalPage"));
 const BioPublicPage = lazyRoute(() => import("./pages/public/BioPublicPage"));
 const AdminPanel = lazyRoute(() => import("./pages/admin/AdminPanel"));
 const PartnerBioPage = lazyRoute(() => import("./pages/member/PartnerBioPage"));
-const FAQPage = lazyRoute(() => import("./pages/public/FAQPage"));
-const PrivacyPolicyPage = lazyRoute(() => import("./pages/public/PrivacyPolicyPage"));
-const TermsPage = lazyRoute(() => import("./pages/public/TermsPage"));
+const LegalPage = lazyRoute(() => import("./pages/public/LegalPage"));
 const LivePreviewPage = lazyRoute(() => import("./pages/member/LivePreviewPage"));
 const SupportRequestPage = lazyRoute(() => import("./pages/public/SupportRequestPage"));
 const SecretLinkUnlock = lazyRoute(() => import("./pages/member/SecretLinkUnlock"));
@@ -79,6 +74,7 @@ const IntroPage = lazyRoute(() => import("./pages/public/village/VillagePage"));
 // Không cần cho khung hình đầu: chân trang nằm cuối, hộp ủng hộ chỉ mở khi bấm,
 // cổng cài app chỉ dành cho điện thoại chưa cài. Tách khỏi gói index (~15 KB gz).
 const Footer = lazy(() => import("./components/Footer"));
+const Welcome = lazy(() => import("./components/Welcome"));
 const NotFoundPage = lazy(() => import("./pages/NotFoundPage"));
 const MobileInstallGate = lazy(() => import("./components/ui/MobileInstallGate"));
 const DonationModal = lazy(() => import("./components/ui/DonationModal"));
@@ -87,6 +83,18 @@ const Cursor = lazy(() =>
   import("@hwagfu/cursor").then((module) => ({ default: module.CursorEffect })),
 );
 
+
+// Link cũ, phòng khi service worker trả trang trước khi vercel.json kịp chuyển hướng.
+const OLD_LINKS = [
+  ["/services/hugo-one", "/web/one"], ["/services/hugo-story", "/web/story"], ["/services/hugo-flow-plus", "/web/flow"], ["/services/*", "/#web"], ["/web", "/#web"],
+  ["/project", "/#works"], ["/faq", "/#faq"], ["/booking", "/#contact"], ["/student-benefits", "/"], ["/student-pricing", "/"], ["/templates", "/"], ["/radio/*", "/"], ["/aura/*", "/"],
+  ["/privacy-policy", "/privacy"], ["/support-request", "/support"], ["/user-guide", "/#faq"], ["/terms-and-guide", "/terms"], ["/joy", "/member/account"], ["/member/joy", "/member/account"],
+];
+/** /member/utilities/<app>/… → /member/<app>/…, giữ nguyên phần sau và tham số. */
+function OldAppLink() {
+  const { pathname, search } = useLocation();
+  return <Navigate to={`${pathname.replace(/^\/member\/utilities\/?/, "/member/").replace(/\/$/, "/apps")}${search}`} replace />;
+}
 
 function AppContent() {
   const location = useLocation();
@@ -157,8 +165,7 @@ function AppContent() {
   const isAdminOrLoginRoute = location.pathname.startsWith('/admin') || location.pathname.startsWith('/login') || location.pathname.startsWith('/oauth');
 
   const isSecretLinkRoute = location.pathname.startsWith("/s/");
-  const isPayRoute = location.pathname.startsWith("/pay/");
-  const isIdeRoute = location.pathname === "/member/ide";
+  const isPayRoute = location.pathname.startsWith("/pay/") || location.pathname === "/donate";
   const [bypassMobileGate, setBypassMobileGate] = useState(() => {
     try {
       if (sessionStorage.getItem("pwa_gate_dismissed") === "true") return true;
@@ -202,7 +209,7 @@ function AppContent() {
     return <Suspense fallback={null}><MobileInstallGate onBypass={() => setBypassMobileGate(true)} /></Suspense>;
   }
 
-  if (isMaintenanceMode && !isAdminOrLoginRoute && !isSecretLinkRoute && !isPayRoute && !isIdeRoute) {
+  if (isMaintenanceMode && !isAdminOrLoginRoute && !isSecretLinkRoute && !isPayRoute) {
     return <MaintenancePage />;
   }
 
@@ -214,7 +221,7 @@ function AppContent() {
     );
   }
 
-  if (isBioRoute || isPartnerBioRoute || isPreviewRoute || isSecretLinkRoute || isPayRoute || isIdeRoute) {
+  if (isBioRoute || isPartnerBioRoute || isPreviewRoute || isSecretLinkRoute || isPayRoute) {
     return (
       <Suspense fallback={<StatusScreen kind="loading" />}>
         <Routes>
@@ -223,22 +230,20 @@ function AppContent() {
           <Route path="/s/:slug/:linkId" element={<SecretLinkUnlock />} />
           <Route path="/partner/bio-editor" element={<PartnerBioPage />} />
           <Route path="/preview" element={<LivePreviewPage />} />
-          <Route path="/pay/donate" element={<DonatePage />} />
+          <Route path="/donate" element={<DonatePage />} />
+          <Route path="/pay/donate" element={<Navigate to="/donate" replace />} />
           <Route path="/pay/:id" element={<PaymentGatewayPage />} />
-          <Route path="/member/ide" element={<Navigate to="/member/utilities/ide" replace />} />
         </Routes>
       </Suspense>
     );
   }
 
   const isEmbed = new URLSearchParams(location.search).get("embed") === "true" || window.self !== window.top;
-  const isFullscreenUtility = location.pathname.startsWith("/member/utilities/ide");
   // In standalone PWA mode without an active session, show only the login screen —
   // no marketing navbar, no HBot, no footer. The native build is always in this
   // mode: the store app is the member app, never the marketing site.
   const showCustomCursor =
     !isPWA &&
-    !isFullscreenUtility &&
     !location.pathname.startsWith("/member") &&
     window.matchMedia("(min-width: 768px) and (hover: hover) and (pointer: fine)").matches;
   const isAuthenticated = isMemberAuthenticated();
@@ -247,7 +252,7 @@ function AppContent() {
   const isMemberRoute = location.pathname.startsWith("/member");
   // Admin có khung riêng (thanh bên + đầu trang); thanh menu trang công khai
   // trước đây đè lên đầu khu quản trị.
-  const hideNavbar = isEmbed || isFullscreenUtility || isPWA || isMemberRoute || location.pathname.startsWith('/oauth') || location.pathname.startsWith('/admin');
+  const hideNavbar = isEmbed || isPWA || location.pathname === '/login' || isMemberRoute || location.pathname.startsWith('/oauth') || location.pathname.startsWith('/admin');
 
   return (
     <div className="min-h-screen bg-background text-foreground transition-colors duration-300 flex flex-col justify-between">
@@ -287,27 +292,12 @@ function AppContent() {
                 ? <Navigate to="/login" replace />
                 : <PortfolioRedirect />
             } />
-            <Route path="/services" element={<ServicesPage />} />
-            <Route path="/services/:slug" element={<ServiceDetailPage />} />
-            {/* Trang gói lẻ đã gỡ: trang công khai chỉ giới thiệu, không niêm yết giá. */}
-            <Route path="/services/add-ons/:slug" element={<Navigate to="/services" replace />} />
-            <Route path="/project" element={<ProjectsPage />} />
+            <Route path="/web/:slug" element={<WebPage />} />
             <Route path="/project/:slug" element={<ProjectDetailPage />} />
-            {/* Ví JOY không còn là app riêng — số dư, ưu đãi và mọi thao tác
-                nằm trong trang Tài khoản. Hai đường cũ đều dẫn về đó. */}
-            <Route path="/joy" element={<Navigate to="/member/account" replace />} />
-            <Route path="/member/joy" element={<Navigate to="/member/account" replace />} />
-            {/* Quyền lợi HSSV + bảng giá HSSV đã gộp thành một trang. */}
-            <Route path="/student-benefits" element={<Navigate to="/services" replace />} />
-            <Route path="/student-pricing" element={<Navigate to="/services" replace />} />
-            <Route path="/templates" element={<Navigate to="/services" replace />} />
-            <Route path="/faq" element={<FAQPage />} />
-            <Route path="/booking" element={<Navigate to="/services#lien-he" replace />} />
-            {/* Installed PWA (standalone) gets the app-style, member-only Google
-                login; the web keeps the full 3-tab LoginPage. */}
-            <Route path="/login" element={isPWA ? <PWALoginPage /> : <LoginPage />} />
+            <Route path="/login" element={<LoginPage />} />
             <Route path="/oauth/authorize" element={<OAuthAuthorizePage />} />
             <Route path="/member" element={<Navigate to="/member/today" replace />} />
+            <Route path="/member/utilities/*" element={<OldAppLink />} />
             <Route path="/member/eco" element={
               isMemberAuthenticated() ? <EcoPortal /> : <Navigate to="/login" replace />
             } />
@@ -337,10 +327,8 @@ function AppContent() {
             <Route path="/b/:slug" element={<BioPublicPage />} />
             <Route path="/s/:slug/:linkId" element={<SecretLinkUnlock />} />
             <Route path="/partner/bio-editor" element={<PartnerBioPage />} />
-            <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
-            <Route path="/terms" element={<TermsPage />} />
-            <Route path="/user-guide" element={<Navigate to="/faq" replace />} />
-            <Route path="/terms-and-guide" element={<Navigate to="/terms" replace />} />
+            <Route path="/privacy" element={<LegalPage kind="privacy" />} />
+            <Route path="/terms" element={<LegalPage kind="terms" />} />
             {/* Địa chỉ bảng điều khiển đi theo ĐƯỜNG DẪN, không phải `?tab=`.
                 `/admin/queue`, `/admin/users`… — mỗi màn hình
                 một địa chỉ, chia sẻ được, mở tab mới được, nút Lùi chạy đúng. */}
@@ -353,17 +341,16 @@ function AppContent() {
                 </AdminProtectedRoute>
               } />
             ))}
-            <Route path="/support-request" element={<SupportRequestPage />} />
-            {/* Radio và Aura không còn trang công khai (22/12/2026), chỉ còn trong app thành viên. */}
-            {["/radio/*", "/aura/*"].map((path) => <Route key={path} path={path} element={<Navigate to="/" replace />} />)}
+            <Route path="/support" element={<SupportRequestPage />} />
             
+            {OLD_LINKS.map(([path, to]) => <Route key={path} path={path} element={<Navigate to={to} replace />} />)}
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </Suspense>
       </main>
 
       {/* Global Brand footer bar */}
-      {!isEmbed && showFooter && <Suspense fallback={null}><Footer /></Suspense>}
+      {!isEmbed && showFooter && <Suspense fallback={null}><Footer />{!isPWA && <Welcome />}</Suspense>}
 
     </div>
   );
@@ -453,7 +440,7 @@ export default function App() {
         <DataProvider>
           <BrowserRouter basename={langPrefix || undefined} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
             <TooltipProvider>
-              {/* Ví JOY/thông báo thời gian thực. */}
+              {/* Thông báo thời gian thực. */}
               <Suspense fallback={null}><PWARealtimeBridge /></Suspense>
               <RouteSeoPolicy />
               <NativeShell />

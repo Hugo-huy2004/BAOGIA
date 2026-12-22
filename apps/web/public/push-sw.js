@@ -87,13 +87,11 @@ self.addEventListener('push', function (event) {
       data: {
         url: payload.url || FALLBACK_URL
       },
-      // Ví JOY nay nằm trong trang Tài khoản; `/member/joy` là đường cũ nhưng
-      // thông báo đã đẩy đi từ trước vẫn mang nó, nên gộp cả hai vào một tag.
-      tag: payload.tag || (['/member/account', '/member/joy'].includes(payload.url) ? 'hugo-joy-wallet' : undefined)
+      tag: payload.tag
     };
     // Chrome bắt buộc renotify phải đi kèm tag khác rỗng
     if (options.tag) options.renotify = true;
-    // Thông báo hệ thống (biến động JOY) nằm lại trên màn hình tới khi được chạm.
+    // Thông báo hệ thống nằm lại trên màn hình tới khi được chạm.
     if (payload.requireInteraction) options.requireInteraction = true;
 
     event.waitUntil(

@@ -147,7 +147,7 @@ export default defineConfig(({ mode }) => {
     isNative ? null : VitePWA({
       // 'prompt': bản mới CHỜ tới khi người dùng bấm "Cập nhật" hoặc rời app
       // (components/ui/PWAUpdatePrompt.jsx). autoUpdate + skipWaiting từng tải
-      // lại trang ngay giữa lúc đang gõ hay đang chuyển JOY.
+      // lại trang ngay giữa lúc đang gõ .
       registerType: 'prompt',
       // Workbox selects the shell assets below; no separate static includes.
       includeAssets: [],

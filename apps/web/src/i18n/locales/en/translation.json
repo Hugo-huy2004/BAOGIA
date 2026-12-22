@@ -28,52 +28,21 @@
     "weatherOn": "Blended with your theme",
     "weatherOff": "Weather layer is off",
     "filterLabel": "Filter the theme gallery",
-    "badgeFree": "FREE",
     "badgeStudio": "HUGO COLLECTION",
     "badgeAura": "PREMIUM",
     "badgeRainbow": "RAINBOW",
     "applying": "Applying…",
     "themeUsed": "In Use",
     "themeApply": "Apply",
-    "themeRentCost": "{{price, joy}}",
     "presetWarning": "Please pause the timer before changing the duration preset.",
     "toastFocusCompleted": "Congratulations! You have completed {{minutes}} minutes of deep focus!",
-    "toastJoyReceived": "Successfully received +{{amount, joy}} in your wallet!",
-    "toastJoyFailed": "Failed to award JOY points.",
     "toastBreakCompleted": "Break is over! Time to start a new work session.",
-    "toastRentSuccess": "Successfully rented theme {{name}}!",
-    "toastRentFailed": "Transaction failed.",
     "toastSelectSuccess": "Applied theme {{name}}!",
-    "toastNetworkError": "Connection error occurred.",
     "toastSavedLocally": "Theme applied on this device. It will sync when the connection is stable.",
-    "remainingHoursMinutes": "{{hours}}h {{minutes}}m left",
-    "remainingMinutes": "{{minutes}}m left",
-    "receipt": {
-      "paymentSuccessful": "Payment successful",
-      "rentalSuccessful": "The theme has been added to your account",
-      "title": "Personal theme rental receipt",
-      "date": "DATE",
-      "time": "TIME",
-      "transaction": "TRANSACTION",
-      "oneDay": "1 day",
-      "thirtyDays": "30 days",
-      "systemTheme": "Colours and materials across the Member Portal",
-      "originalPattern": "The theme's own animated pattern",
-      "duration": "Duration: {{duration}}",
-      "creativeFee": "Creative fee (9%)",
-      "creativeFeeDescription": "Platform maintenance and feature development",
-      "total": "TOTAL",
-      "paid": "PAID",
-      "processing": "Processing transaction…",
-      "cancel": "Cancel",
-      "pay": "Pay"
-    }
+    "minutes": "{{count}} min"
   },
   "navbar": {
-    "services": "Services",
     "faq": "FAQ",
-    "account": "Account",
-    "hello": "Hello",
     "mainMenu": "Main Menu",
     "login": "Log In",
     "chooseLanguage": "Choose language",
@@ -81,19 +50,19 @@
     "closeMenu": "Close menu"
   },
   "footer": {
-    "tagline": "A considered digital space for learners, individuals and small enterprises seeking a distinctive online presence.",
+    "tagline": "A small village: websites, a few free tools and one shared account.",
     "introduction": "Introduction",
     "privacyPolicy": "Privacy Policy",
     "supportServer": "Support Server",
     "terms": "Terms of Use"
   },
   "donationUI": {
-    "title": "Buy Hugo a Coffee & Sponsor",
+    "title": "Support Hugo Studio",
     "subTitle": "Global Patron & Open-Source Studio",
     "open": "Buy a coffee & sponsor studio",
     "hide": "Hide donation button",
     "close": "Close donation panel",
-    "intro": "Hugo Wishpax Studio operates as an independent open-source laboratory. Your generous patronage helps us sustain free developer tools and public web innovations.",
+    "intro": "Hugo Studio is a personal, nonprofit project. A coffee helps pay for servers and domain names.",
     "quickTreats": "Pick a sweet treat for Hugo",
     "channelsTitle": "Global Patron Channels",
     "treats": {
@@ -110,204 +79,18 @@
     "githubDesc": "Official monthly or one-off open-source sponsorship",
     "paypalTitle": "PayPal Checkout",
     "paypalDesc": "Instant worldwide payment via credit card or PayPal balance",
-    "secureNotice": "256-bit SSL Direct Connection · Zero Card Storage · 100% Secure",
-    "disclaimer": "All contributions are voluntary gifts to sustain server operations and research. No commercial e-commerce goods or services are sold in Vietnam."
-  },
-  "intro": {
-    "slide9": {
-      "title": "Connect with Hugo"
-    },
-    "discoveries": {
-      "hint": "✦ Hover over the planets to explore each utility"
-    },
-    "transition": {
-      "title": "From words to action"
-    },
-    "cine": {
-      "heroTitle1": "I'm Hugo.",
-      "heroTitle2": "I build web products from interface to deployment.",
-      "heroDesc": "I am a final-year Information Technology student, software engineer and freelance web developer. I build responsive, maintainable products for teams, clients and real users.",
-      "education": {
-        "highSchool": {
-          "label": "Secondary education"
-        },
-        "university": {
-          "label": "University"
-        }
-      },
-      "work": {
-        "title": "Websites and digital products I build directly.",
-        "desc": "Selected freelance work spanning digital identity, product systems and interactive web experiences. Each project is built around a real, focused need."
-      },
-      "meta": {
-        "title": "Hugo Wishpax — Software Engineer & Product Builder",
-        "description": "Portfolio of Hugo Wishpax, a software engineer and freelance web developer building reliable web products, from responsive interfaces to deployment.",
-        "keywords": "Hugo Wishpax, software engineer portfolio, freelance web developer, React developer, product builder, junior software engineer"
-      }
-    },
-    "apple": {
-      "meta": {
-        "title": "Hugo Wishpax — Software Engineer & Product Builder",
-        "description": "Hugo Wishpax is a final-year Information Technology student and software engineer building and operating web products with React, Node.js and Cloudflare."
-      },
-      "highlights": {
-        "title": "The highlights."
-      },
-      "craft": {
-        "title": "Working first. Beautiful second."
-      },
-      "skills": {
-        "title": "Deep enough to fix it myself.",
-        "frontend": {
-          "title": "Interface."
-        },
-        "backend": {
-          "title": "Server."
-        },
-        "data": {
-          "title": "Data."
-        },
-        "ship": {
-          "title": "Shipping."
-        }
-      },
-      "education": {
-        "title": "Taught at school. Built at home.",
-        "highSchool": {
-          "label": "High school"
-        },
-        "university": {
-          "label": "University"
-        }
-      },
-      "offhours": {
-        "title": "I do leave the keyboard."
-      },
-      "wall": {
-        "title": "Swipe through what I built.",
-        "portal": {
-          "title": "Hugo Portal.",
-          "role": "I built the shared app shell, the navigation and the data layer that survives a dropped connection."
-        },
-        "bio": {
-          "title": "Hugo Bio .edu.",
-          "role": "I built the editor, the responsive layout and the .edu email verification flow."
-        },
-        "joy": {
-          "title": "JOY.",
-          "role": "I built the balance ledger, the transaction history and server-signed QR codes that block forged data."
-        },
-        "arcade": {
-          "title": "Hugo Arcade.",
-          "role": "I built the real-time game loop, the touch controls and the chess engine."
-        }
-      },
-      "values": {
-        "title": "My approach."
-      },
-      "commitments": {
-        "title": "You bring the goal. I hold to three things.",
-        "p1": {
-          "title": "Understand before building."
-        },
-        "p2": {
-          "title": "Beauty has to work."
-        },
-        "p3": {
-          "title": "Hand over real ownership."
-        }
-      },
-      "contact": {
-        "title": "Tell me about it."
-      },
-      "supporters": {
-        "title": "The people supporting Hugo Studio"
-      },
-      "works": {
-        "minhoi": {
-          "title": "Minh Oi Media"
-        },
-        "hwj": {
-          "title": "HWJ"
-        },
-        "more": {
-          "title": "See every project"
-        }
-      }
-    },
-    "film": {
-      "label": "Hugo Studio · How I work"
-    },
-    "story": {
-      "hero": {
-        "title": "Turning hard questions into",
-        "lede": "I'm {{name}}, a final-year Information Technology student. I design, build and operate web products — from the first interface to systems running in production."
-      },
-      "work": {
-        "label": "Projects",
-        "viewAll": "See all projects"
-      },
-      "services": {
-        "label": "Services",
-        "chapter1": {
-          "title": "One website. Everything you want to say.",
-          "description": "About, services, work and contact. Each page has one job. All of them keep the same beat."
-        },
-        "chapter2": {
-          "title": "One page. All it takes.",
-          "description": "Message, image and call to action land exactly where they should. Views become customers."
-        },
-        "chapter3": {
-          "title": "From 0 to 100. Then further.",
-          "description": "Lighter pages. Cleaner structure. Google can read it, and people can find it."
-        }
-      },
-      "profile": {
-        "summary": "I like building things people open every day. Interface, API, database — three layers, one person. And once something is live, keeping it running is my job too.",
-        "school1": {
-          "description": "My foundation was shaped at a school whose history dates to 1879, formerly Collège de Mytho. More than a century of commitment to learning in My Tho provided the setting in which I developed discipline, a habit of working through difficult problems and a collaborative approach."
-        },
-        "school2": {
-          "description": "Information Technology · University of Greenwich (UK) - Ho Chi Minh Campus · expected graduation 08/2027."
-        },
-        "techNote": "Every one of these has run in a real project.",
-        "promise1": {
-          "title": "Free consultation."
-        },
-        "promise2": {
-          "title": "See the mockup before you decide."
-        },
-        "promise3": {
-          "title": "Bugs fixed for life."
-        }
-      },
-      "contact": {
-        "namePlaceholder": "Jane Doe"
-      }
-    }
-  },
-  "servicesPage": {
-    "meta": {
-      "title": "Website and Landing Page Design Services | Hugo Studio",
-      "description": "Three ways Hugo Studio builds websites: Hugo One, a single page; Hugo Story, several pages; Hugo Flow+, with bookings and an admin panel. Hand-written code you own.",
-      "keywords": "website design, landing page design, small business website, booking website, freelance web developer, Hugo Studio, Hugo Wishpax"
-    }
+    "secureNotice": "Payment happens on each service's own page. Hugo Studio never receives card details.",
+    "disclaimer": "Donations are voluntary and buy no goods, services or benefits."
   },
   "faqPage": {
-    "header": {
-      "badge": "Questions",
-      "title1": "Answering",
-      "title2": "your questions",
-      "desc": "Short answers to what people often ask. If yours isn't here, send me a message."
-    },
     "faqs": [
       {
         "question": "What is Hugo Studio?",
-        "answer": "Hugo Studio is a personal, nonprofit project by Hugo Wishpax in Saigon. It offers hand-coded website design and three free tools: Education, QR Hugo and Kairo."
+        "answer": "Hugo Studio is a personal, nonprofit project by Hugo Wishpax in Saigon: a place that makes websites and keeps three free tools open, Education, QR Hugo and Kairo."
       },
       {
-        "question": "What kinds of websites does Hugo Studio build?",
-        "answer": "There are three ways. Hugo One is a single page for a single goal. Hugo Story is a four-page website for people, cafés and small businesses. Hugo Flow+ adds bookings or orders and an admin panel of your own."
+        "question": "What kinds of websites does Hugo Studio make?",
+        "answer": "There are three. Hugo One is a single page. Hugo Story has four. Hugo Flow+ adds one feature, such as appointments, and an admin page of its own."
       },
       {
         "question": "What are Education, QR Hugo and Kairo for?",
@@ -325,255 +108,32 @@
         "question": "When will I get a reply?",
         "answer": "Write whenever you like. I work directly with you and usually reply within 1 to 2 working days. During long holidays I post a note on the homepage."
       }
-    ],
-    "contact": {
-      "title": "Still wondering?",
-      "desc": "Message me directly and I'll answer when I can.",
-      "chatBtn": "Message on Zalo"
-    },
-    "meta": {
-      "title": "Frequently Asked Questions About Hugo Studio",
-      "description": "What Hugo Studio is, who makes it, which services and free tools it has, and how one account works across them. Short, clear answers, and a way to write.",
-      "keywords": "what is Hugo Studio, Hugo Wishpax, website design service, Education, QR Hugo, Kairo"
-    }
-  },
-  "bookingPage": {
-    "meta": {
-      "title": "Hire a Freelance Web Developer | Hugo Wishpax",
-      "description": "Tell Hugo about your website or digital-product project. We will clarify the scope, timeline and best next step before any work begins."
-    },
-    "toast": {
-      "captcha": "Please complete the anti-spam check.",
-      "success": "Your enquiry has been received. I shall respond within one business day.",
-      "error": "Your enquiry could not be sent. Please check your connection and try again.",
-      "chooseProject": "Please choose the option that most closely reflects your needs.",
-      "chooseAge": "Please select your age group first.",
-      "underAge": "Hugo Studio accepts enquiries only from those aged 14 and above."
-    },
-    "header": {
-      "title": "Tell me what you need. I’ll help define the rest."
-    },
-    "expectations": {
-      "brief": {
-        "title": "No elaborate brief required"
-      },
-      "scope": {
-        "title": "Scope precedes quotation"
-      },
-      "reply": {
-        "title": "A reply within one business day"
-      }
-    },
-    "progress": {
-      "label": "Step {{step}} of {{total}}",
-      "complete": "Complete"
-    },
-    "steps": {
-      "age": {
-        "title": "How old are you?",
-        "hint": "Hugo Studio accepts enquiries only from those aged 14 and above."
-      },
-      "project": {
-        "title": "What may I help with?",
-        "hint": "Choose the nearest fit; nothing is settled yet."
-      },
-      "warranty": {
-        "title": "Support and Warranty",
-        "hint": "Determine the level of post-launch assistance."
-      },
-      "budget": {
-        "title": "How much are you planning to invest?",
-        "hint": "This number commits you to nothing. It only helps me set the order — what is worth doing first, and what can wait."
-      },
-      "timeline": {
-        "title": "When do you need it?",
-        "hint": "A timeframe makes the schedule realistic."
-      },
-      "details": {
-        "title": "The outcome you have in mind",
-        "hint": "A few sentences suffice; no formal brief required."
-      },
-      "contact": {
-        "title": "How should I reply?",
-        "hint": "Used solely to answer your enquiry, never published."
-      },
-      "review": {
-        "title": "Review and send your enquiry",
-        "hint": "One last look before it reaches Hugo."
-      }
-    },
-    "projectTypes": {
-      "newWebsite": {
-        "title": "A new website",
-        "desc": "For an individual, brand, café or small enterprise."
-      },
-      "portfolio": {
-        "title": "Portfolio / Bio",
-        "desc": "A considered home for your work, résumé and professional identity."
-      },
-      "improve": {
-        "title": "Improve an existing site",
-        "desc": "Refine its interface, mobile experience, performance or functionality."
-      },
-      "student": {
-        "title": "A student project",
-        "desc": "Portfolio, coursework or guided debugging support."
-      },
-      "unsure": {
-        "title": "I am not yet certain",
-        "desc": "Describe the outcome; Hugo will help determine a proportionate approach."
-      }
-    },
-    "warranties": {
-      "noSupport": {
-        "title": "Self-managed (No Support)"
-      },
-      "standard": {
-        "title": "Standard (3 Months)"
-      },
-      "extended": {
-        "title": "Extended (1 Year)"
-      },
-      "comprehensive": {
-        "title": "Comprehensive (Monthly)"
-      }
-    },
-    "sections": {
-      "warranty": "Support & Warranty Policy"
-    },
-    "form": {
-      "nameLabel": "Your name",
-      "namePlaceholder": "For example, Minh Anh",
-      "emailLabel": "Email for the reply",
-      "phoneLabel": "Telephone / Zalo",
-      "phonePlaceholder": "For example, 09xx xxx xxx",
-      "messagePlaceholder": "For example, I sell handmade goods and need a website where customers can browse the collection...",
-      "disclaimer": "These details are used solely to respond to your enquiry and discuss the project. Your telephone number is never displayed publicly."
-    },
-    "actions": {
-      "continue": "Continue",
-      "back": "Back",
-      "submit": "Send my enquiry",
-      "sending": "Sending..."
-    },
-    "summary": {
-      "title": "Enquiry summary",
-      "project": "Requirement",
-      "warranty": "Warranty",
-      "notes": "Notes",
-      "age": "Age group"
-    },
-    "success": {
-      "title": "Your enquiry is safely with me.",
-      "desc": "Hugo will review it and respond by email or Zalo within one business day. No further documentation is required at this stage.",
-      "another": "Send another enquiry"
-    },
-    "prefill": {
-      "general": "I am a student and would like to discuss an appropriate form of support for my academic project.",
-      "bug": "I am a student seeking guided help to identify, understand and rectify errors in my coursework.",
-      "bento": "I would like to discuss a Bento CV / Portfolio for a student profile.",
-      "courseworkHtml": "I would like to discuss a Web App coursework project using HTML, CSS and JavaScript.",
-      "courseworkPhp": "I would like to discuss a Web App coursework project using PHP and MySQL.",
-      "courseworkReact": "I would like to discuss a Web App coursework project using React and Node.js."
-    },
-    "age": {
-      "hint": "This determines how Hugo Studio handles and protects your data. No documents required — simply answer honestly.",
-      "teenContactNote": "As you are under 18, these details are used solely to reply to you and are shared with no other user. Use a contact your parent or guardian knows of."
-    },
-    "ageBands": {
-      "adult": {
-        "title": "18 and above",
-        "desc": "You may discuss and agree terms directly, without a guardian."
-      },
-      "teen": {
-        "title": "14 to under 18",
-        "desc": "Support is available, with supervision and limits on personal data."
-      },
-      "under14": {
-        "title": "Under 14",
-        "desc": "Not eligible to use Hugo Studio's services."
-      }
-    }
-  },
-  "templatesPage": {
-    "typography": {
-      "title": "Typography Choice"
-    },
-    "souls": {
-      "title": "Cosmic Souls"
-    },
-    "archive": {
-      "title": "Project Archive"
-    }
+    ]
   },
   "loginPage": {
+    "title": "Sign in",
+    "lede": "One free account for all of Hugo Studio.",
+    "google": "Continue with Google",
+    "finger": "Fingerprint / Face ID",
+    "loading": "Loading the Google button",
+    "failed": "The Google button did not load.",
+    "retry": "Reload",
+    "back": "Back to the village",
+    "agree": "By continuing you agree to the",
     "toast": {
-      "noGoogle": "Could not retrieve Google profile info",
-      "useGoogleBtn": "Please click the 'Continue with Google' button below",
-      "adminNetworkError": "Could not connect to the server, please check your network and try again",
-      "locationAnomaly": "We detected a sign-in from a location over 50km away from your usual area. Please sign in again to verify it's really you."
-    },
-    "biometric": {
-      "btn": "Sign in with Fingerprint/Face ID ({{email}})",
-      "verifying": "Verifying...",
-      "notEnabled": "Fingerprint sign-in isn't enabled for this email on this device.",
-      "failed": "Couldn't sign in with Fingerprint/Face ID. Please use Google.",
-      "or": "or"
-    },
-    "header": {
-      "titleMember": "Activate Student Bio",
-      "descMember": "Create an exclusive Bio Link completely free"
-    },
-    "customerForm": {
-      "title": "Access Project Management"
-    },
-    "memberForm": {
-      "title": "Google Workspace Authentication",
-      "missingClientId": "Missing VITE_GOOGLE_CLIENT_ID in configuration file.",
-      "gisReady": "Automatically activate 1 Bio Link / 12 months with educational email.",
-      "gisLoading": "Loading Google component...",
-      "reqTitle": "Educational Email Requirement (.edu)",
-      "reqDesc": "The system automatically checks and only accepts accounts using a school educational email."
-    }
-  },
-  "customerPortal": {
-    "profile": {
-      "title": "Personal Information"
-    },
-    "service": {
-      "title": "Project Overview",
-      "summary": "Project Summary"
-    },
-    "contract": {
-      "zip": "Delivered source code"
-    }
-  },
-  "adminProjects": {
-    "page": {
-      "title": "Project Management"
-    }
-  },
-  "adminProjectDetail": {
-    "modal": {
-      "title": "Update Status"
+      "noGoogle": "Google sign-in did not work. Please try again.",
+      "network": "Could not reach the server. Check your connection and try again.",
+      "oldApp": "This app version is too old. Please install the new one.",
+      "fingerOff": "Fingerprint is not turned on for that account on this device.",
+      "fingerFailed": "Fingerprint or Face ID did not work. Please use Google.",
+      "supportLogin": "Please sign in to send a support request.",
+      "locationAnomaly": "This sign-in is far from your usual place. Please sign in again to confirm."
     }
   },
   "adminTabs": {
-    "users": {
-      "title": "All Members",
-      "role": "Role:"
-    },
     "settings": {
-      "seo": "System-wide SEO Configuration",
       "adUpload": "Upload Image (JPEG/PNG)"
-    },
-    "bookings": {
-      "title": "Booking Management",
-      "empty": "No bookings yet"
     }
-  },
-  "adminSupport": {
-    "title": "1:1 Support"
   },
   "memberPortal": {
     "navigation": {
@@ -585,7 +145,6 @@
       "todayGreeting": "Hello, {{name}}",
       "memberFallback": "there",
       "todayDescription": "Everything that matters today, in one calm place.",
-      "joyBalance": "JOY balance",
       "newActivity": "New activity",
       "quickActions": "Quick actions",
       "recentActivity": "Recent activity",
@@ -601,19 +160,13 @@
           "title": "Apps",
           "description": "Open your tools"
         },
-        "wallet": {
-          "title": "JOY Wallet",
-          "description": "Balance and transactions"
-        },
         "profile": {
           "title": "Profile",
           "description": "Information and appearance"
         }
-      },
-      "wallet": "JOY Wallet"
+      }
     },
     "today": {
-      "description": "News, research, and opportunities that help you learn better and connect responsibly.",
       "loading": "Loading new stories",
       "tryAgain": "Try again",
       "backToFeed": "Briefing",
@@ -628,17 +181,16 @@
       "markAllRead": "Read all",
       "markingAllRead": "Updating",
       "markAllReadError": "Could not mark notifications as read. Please try again.",
-      "balance": "Balance {{value, joy}}",
       "dismiss": "Dismiss notification: {{title}}",
       "emptyTitle": "No activity yet",
-      "emptyDescription": "JOY transfers, purchases, account updates, and important notices will appear here.",
-      "openWallet": "Open JOY Wallet",
+      "emptyDescription": "Account updates, security alerts and important notices will appear here.",
       "days": {
         "today": "Today",
         "yesterday": "Yesterday",
         "thisWeek": "This week",
         "earlier": "Earlier"
-      }
+      },
+      "openAccount": "Open account"
     },
     "bioPreview": {
       "title": "Bio Page",
@@ -695,14 +247,6 @@
       "systemLanguage": "System Language"
     },
     "settings": {
-      "title": "Settings",
-      "account": {
-        "summary": "Account information, payments, and settings",
-        "bioTitle": "Hugo Bio profile",
-        "bioDescription": "Customize your appearance, card, and social links",
-        "publicBio": "Public Bio page",
-        "publicBioDescription": "Open your public Bio page"
-      },
       "pushEnabledToast": "Notifications are on now!",
       "pushDisabledToast": "Notifications are off now.",
       "pushErrorToast": "Oops, that didn't work. Try again?",
@@ -738,59 +282,6 @@
     "accountHub": {
       "done": "Done",
       "opening": "Opening…",
-      "perksLoadError": "Could not load your perks.",
-      "title": "Account",
-      "missionCopy": {
-        "claimedJoy": "Claimed {{amount, joy}}.",
-        "claimedAll": "Claimed {{total, joy}} from {{count}} missions.",
-        "claiming": "Claiming…",
-        "claimAll": "Claim all · {{amount, joy}}",
-        "heading": "Today's missions ({{completed}}/{{total}})",
-        "loading": "Loading missions…",
-        "empty": "No new missions today.",
-        "rewardClaimed": "Reward claimed",
-        "rewardReady": "+{{amount, joy}} reward",
-        "claim": "Claim",
-        "goTo": "Open {{app}}",
-        "goOverview": "Check in on the Overview tab"
-      },
-      "redeemCopy": {
-        "giftError": "This code cannot be redeemed.",
-        "giftSuccess": "Added {{amount, joy}} to your wallet."
-      },
-      "historyCopy": {
-        "loadError": "Could not load wallet history.",
-        "today": "Today",
-        "yesterday": "Yesterday",
-        "last30Days": "Last 30 days",
-        "received": "Received",
-        "spent": "Spent",
-        "net": "Net",
-        "topSources": "Top JOY sources",
-        "loading": "Loading wallet history…",
-        "empty": "No transactions yet.",
-        "noMatch": "No transactions match this filter.",
-        "balanceAfter": "{{balance}} left",
-        "filters": {
-          "all": "All",
-          "in": "Received",
-          "out": "Spent"
-        },
-        "groups": {
-          "activity": "Useful activity",
-          "investment": "Virtual investment",
-          "checkin": "Check-ins",
-          "friends": "Friends",
-          "entertainment": "Entertainment",
-          "learning": "Learning",
-          "shopping": "Shopping",
-          "promotions": "Promotions",
-          "other": "Other"
-        }
-      },
-      "notificationCopy": {
-        "title": "Notifications"
-      },
       "radioCopy": {
         "open": "Open radio — now playing {{station}}",
         "connecting": "Connecting…",
@@ -799,41 +290,10 @@
         "pause": "Pause",
         "play": "Play",
         "stop": "Stop playback"
-      },
-      "perksCopy": {
-        "noExpiry": "No expiry",
-        "codeCopied": "Code copied.",
-        "discount": "{{percent}}% off",
-        "perk": "Perk",
-        "usedOn": "Used on {{date}}",
-        "expiresOn": "Expires: {{date}}",
-        "loading": "Loading perks…",
-        "retry": "Try again",
-        "luckySpin": "Lucky spin",
-        "spunThisYear": "Spun this year · received {{amount, joy}}",
-        "opensInBirthMonth": "Opens in {{month}}, your birthday month.",
-        "addBirthday": "Complete your date of birth to unlock the birthday spin.",
-        "spinNow": "Spin now",
-        "pastVouchers": "Used and expired ({{count}})"
-      },
-      "documents": {
-        "rightsTitle": "Rights and access",
-        "privilegesTitle": "Member privileges",
-        "conditionsTitle": "Member rights and responsibilities"
       }
     },
-    "package": {
-      "title": "Your Service Package",
-      "features": "BENEFITS & FEATURES",
-      "noDetails": "This package does not come with a detailed benefits list."
-    },
-    "design": {
-      "title": "INTERFACE STYLE (STYLE TEMPLATE)"
-    },
     "links": {
-      "title": "SOCIAL MEDIA LINKS",
       "empty": "No social links yet.",
-      "label": "Link Label",
       "url": "URL Address",
       "addLink": "Add Link"
     },
@@ -846,11 +306,9 @@
       "placeholderSkills": "Example: Photoshop, React, Figma..."
     },
     "physical": {
-      "title": "PHYSICAL & LOCATION",
       "placeholderLocation": "Example: District 1, HCMC..."
     },
     "other": {
-      "title": "OTHER INFO",
       "hobbies": "Hobbies",
       "placeholderHobbies": "Comma separated: Programming, Drawing...",
       "placeholderDesc": "Write a few lines to introduce yourself...",
@@ -869,7 +327,7 @@
       "cancel": "CANCEL",
       "confirm": "CONFIRM",
       "deletePartner": "Confirm completely deleting the current Partner Bio design?",
-      "deletePersonal": "Permanently delete your account and all its data (Bio, JOY, history)? This cannot be undone."
+      "deletePersonal": "Permanently delete your account and all its data? This cannot be undone."
     },
     "guest": {
       "headline": "BENTO STYLE BIO DESIGN",
@@ -899,55 +357,7 @@
       "deletePersonalError": "Unable to delete your account.",
       "copySuccess": "Public link copied."
     },
-    "utilitiesPage": {
-      "title": "DIGITAL UTILITIES ECOSYSTEM",
-      "nfc": {
-        "title": "Smart QR Generator"
-      },
-      "vcard": {
-        "title": "Smart Contacts (vCard)"
-      },
-      "signature": {
-        "title": "Brand Email Signature"
-      },
-      "techbadges": {
-        "title": "Tech Stack Badges"
-      },
-      "githubstats": {
-        "title": "GitHub Profile Cards"
-      }
-    },
-    "packages": {
-      "signature": {
-        "name": "Signature Portfolio",
-        "benefit1": "12-Month Duration: Use bio link completely free for 1 year from activation.",
-        "benefit2": "Unique Portfolio Design: Express professional identity through clean Portfolio layout.",
-        "benefit3": "Optimal UX/UI Layout: Engage partners and customers with easy-to-read designs.",
-        "benefit4": "Ultra-Fast Speed: Instant load times optimized via clean code and modern media optimization."
-      },
-      "ultimate": {
-        "name": "Ultimate Web App",
-        "benefit1": "12-Month Duration: Use bio link completely free for 1 year from activation.",
-        "benefit2": "Superior Web App Experience: Transform your Bio Link into a premium, smooth web app.",
-        "benefit3": "Optimal UX/UI Layout: Engage partners and customers with easy-to-read designs.",
-        "benefit4": "Ultra-Fast Speed: Instant load times optimized via clean code and modern media optimization."
-      },
-      "student": {
-        "name": "Student Bio",
-        "benefit1": "12-Month Duration: Use bio link completely free for 1 year from activation.",
-        "benefit2": "3 Unique Themes: Choose from elegant Classic, bold Brutalism, or colorful Flat layouts.",
-        "benefit3": "Ultra-Fast Speed: Instant load times optimized via clean code and modern media optimization.",
-        "benefit4": "Unlimited Connections: Share up to 5 main social links to reach customers effectively."
-      },
-      "free": {
-        "name": "Free Bio",
-        "benefit1": "12-Month Duration: Use bio link completely free for 1 year from activation.",
-        "benefit2": "Classic Profile Layout: Traditional, clean, and distraction-free Bio Link layout.",
-        "benefit3": "No Spam Ads: Zero advertisements for clean, reader-friendly, and optimal interface."
-      }
-    },
     "onboarding": {
-      "title": "Welcome! 🎉",
       "completeRequired": "Please complete all required fields.",
       "invalidFields": "Some information is not valid. Please review it and try again.",
       "genericError": "Your information could not be saved. Please try again.",
@@ -974,15 +384,11 @@
         },
         "phone": {
           "label": "Phone number or Zalo",
-          "hint": "Used when contact is needed and to create your referral code."
+          "hint": "Used only when we need to reach you."
         },
         "language": {
           "label": "Main language",
           "hint": "The interface switches to this language."
-        },
-        "joyDenom": {
-          "label": "JOY unit",
-          "hint": "Pick once, then it is fixed. Changing the interface language later does NOT change this unit, so the conversion fee on transfers cannot be dodged."
         }
       },
       "next": "Continue",
@@ -990,37 +396,18 @@
       "errors": {
         "PHONE_TAKEN": "This phone number is already used by another Hugo Studio account. Please enter a different number.",
         "PHONE_INVALID": "This phone number is not valid."
-      }
+      },
+      "back": "Back"
     },
     "birthdaySurprise": {
       "monthTitle": "Your birthday month!",
       "dayTitle": "Happy birthday!",
       "monthGreeting": "Welcome to your birthday month, {{name}}!",
       "dayGreeting": "Happy birthday, {{name}}!",
-      "monthMessage": "Hugo Studio wishes you a bright month. A reward is waiting in the next spin.",
+      "monthMessage": "Hugo Studio wishes you a bright month. On your birthday, extra days are added to your account.",
       "dayMessage": "Hugo Studio wishes you a joyful, healthy year filled with memorable milestones.",
       "openGift": "Open birthday-month gift",
       "acceptWish": "Continue"
-    },
-    "birthdayWheel": {
-      "spinError": "The wheel is unavailable right now. Please try again later.",
-      "kicker": "Birthday-month reward",
-      "congratulations": "Congratulations!",
-      "title": "One spin for you",
-      "addedToWallet": "JOY has been added to your wallet.",
-      "description": "One spin each year, with an equal chance for every segment.",
-      "wheelAria": "Wheel with {{count}} reward segments",
-      "youReceived": "You received",
-      "accountDays": "+{{count}} days of account access",
-      "voucherExpiry": "Valid through {{date}} · share this code when discussing your project",
-      "spinning": "Spinning…",
-      "done": "Done",
-      "spinNow": "Spin now",
-      "later": "Later"
-    },
-    "ageProtection": {
-      "title": "Available only to people aged 14 or older",
-      "description": "A person under 14 may view public content but is not eligible to create or use a Hugo Studio member account."
     },
     "locationAnomaly": {
       "title": "Unusual sign-in location detected",
@@ -1032,10 +419,10 @@
     "permissions": {
       "eyebrow": "One-time setup",
       "title": "Stay connected to what matters",
-      "description": "Hugo Studio sends JOY activity and security alerts through app notifications (required). Offer emails and location are optional.",
+      "description": "Hugo Studio sends security and account alerts through app notifications (required). Location is optional.",
       "pushTitle": "Important notifications",
-      "pushDescription": "Receive verification, JOY, security, and account updates even after closing the app.",
-      "requiredHint": "App notifications are required for security alerts and JOY activity. Turn them on to continue.",
+      "pushDescription": "Receive security and account updates even after closing the app.",
+      "requiredHint": "App notifications are required for security alerts. Turn them on to continue.",
       "locationTitle": "Local experience",
       "locationDescription": "Used for local news and unusual sign-in alerts.",
       "privacyTitle": "Your privacy stays in your control",
@@ -1049,227 +436,6 @@
       "browserSettingsHint": "This permission is blocked. Re-enable it in your browser or device settings.",
       "pushError": "Push registration could not be completed. Check your connection and try again.",
       "locationError": "Hugo could not access location. Check your browser permission."
-    },
-    "joy": {
-      "particle": {
-        "title": "Hugo Studio - Intelligent Connection",
-        "qrTitle": "JOY QR Code",
-        "internalCode": "Internal code for sending JOY",
-        "share": "Share",
-        "profile": "Profile",
-        "sendTo": "Send",
-        "confirm": "Confirm",
-        "sending": "Processing...",
-        "success": "Success!",
-        "tabSearch": "Search",
-        "tabMyQr": "My Code",
-        "tabScanQr": "Scan QR",
-        "searchPlaceholder": "Name, Phone, Referral code...",
-        "searchResults": "Search Results",
-        "noUserFound": "No user found",
-        "recent": "Recent",
-        "searchHint": "Search by name, phone or referral code",
-        "openingCamera": "Opening camera...",
-        "verifying": "Verifying code...",
-        "recipientLabel": "Recipient",
-        "changeBtn": "Change",
-        "amountTitle": "JOY Amount",
-        "amountPlaceholder": "Minimum {{amount, joy}}",
-        "fee": "Creator fee",
-        "total": "Total",
-        "noteTitle": "Message (optional)",
-        "notePlaceholder": "Enter message...",
-        "chipThanks": "Thank you!",
-        "chipGift": "A gift for you",
-        "next": "Next",
-        "totalDeduction": "Total Deduction",
-        "warning": "JOY transactions are non-refundable — please review carefully before confirming",
-        "back": "Back",
-        "sendNow": "Send Now",
-        "scanCloudCode": "Scan Particle Cloud Code",
-        "cameraUnsupported": "Camera not supported",
-        "cameraError": "Camera error",
-        "invalidQr": "This JOY code is invalid or expired. Please scan a newer code.",
-        "cameraHintInline": "Point camera at someone else's Particle Cloud Code to connect.",
-        "cameraHint": "Point camera at Particle Cloud Code",
-        "tabNfc": "Tap NFC",
-        "nfcWriteBtn": "Write NFC",
-        "nfcWrite": "Writing NFC...",
-        "nfcWriteSuccess": "NFC written successfully!",
-        "nfcWriteHint": "Hold a physical NFC tag against the back of your phone to write the code",
-        "nfcScanTitle": "Looking for NFC tag...",
-        "nfcScanHint": "Place NFC tag on the back of your phone",
-        "nfcStartScan": "Start NFC Scan",
-        "nfcTapHint": "Tap the recipient's NFC tag to start sending JOY",
-        "nfcReadError": "Could not read NFC tag",
-        "cancel": "Cancel",
-        "modeSendLabel": "Transfer JOY",
-        "modeSendTitle": "Transfer JOY",
-        "modeSendDesc": "Find the right recipient, check the details, then transfer safely.",
-        "modeReceiveLabel": "Receive",
-        "modeReceiveTitle": "Receive JOY",
-        "modeReceiveDesc": "Show this dynamic code to the sender or share it directly.",
-        "modeScanLabel": "Scan",
-        "modeScanTitle": "Scan barcode",
-        "modeScanDesc": "The camera recognises and verifies the recipient before any transfer.",
-        "openSeal": "Open JOY Seal",
-        "shareInvite": "Send me JOY!\nCode: {{code}}",
-        "shareInviteNamed": "Send JOY to {{name}} with this JOY code:\n{{code}}",
-        "me": "me",
-        "intentEmpty": "Enter a name, phone number or referral code",
-        "intentCode": "Searching by code or account",
-        "intentPhone": "Searching by phone number",
-        "intentName": "Searching by display name",
-        "sharePanelOpened": "Share sheet opened",
-        "codeCopied": "Code copied",
-        "shareFailed": "Could not share. Try copying instead.",
-        "pinMismatch": "The confirmation PIN does not match. Please set it again.",
-        "pinSetupFailed": "Could not set the PIN.",
-        "pinTitle": "Transaction PIN",
-        "pinSetupTitle": "Set up a PIN",
-        "connectMode": "JOY Connect mode",
-        "noUserFoundHint": "Check the phone number again, or enter the exact referral code.",
-        "tapToSelect": "Tap to select",
-        "pickFirstRecipient": "Choose your first recipient",
-        "dynamicCode": "DYNAMIC CODE",
-        "openFullscreen": "Open the JOY code full screen",
-        "fullscreenHint": "Tap the code to open it full screen · refreshes itself securely",
-        "shareCode": "Share code",
-        "receiveCodeCopied": "JOY receive code copied",
-        "copyFailed": "Could not copy the code",
-        "copy": "Copy",
-        "autoVerifyTitle": "Scan membership-card barcode",
-        "autoVerifyDesc": "Only CODE128 barcodes on member cards are read; the app stores no images.",
-        "holdStill": "Please keep this screen open for a moment.",
-        "cameraUnsupportedHint": "This device has no camera support. Find the recipient manually.",
-        "cameraErrorHint": "Could not open the camera. Grant camera permission and try again.",
-        "findManually": "Find manually",
-        "useNfcBtn": "Use NFC",
-        "insufficientBalance": "Balance is not enough for the total",
-        "balanceAfter": "Balance after transfer",
-        "pinSetupHeading": "Set up a transaction PIN",
-        "pinConfirmHeading": "Confirm the transaction PIN",
-        "pinSetupBody": "To protect your balance, enter a new 6-digit transaction PIN.",
-        "pinConfirmBody": "Re-enter the 6-digit PIN you just created to finish.",
-        "transferring": "Transferring JOY…",
-        "dontClose": "Please do not close this window",
-        "transferSuccess": "JOY transferred successfully!",
-        "receiptId": "Txn ID",
-        "receiptFee": "Creative fee",
-        "receiptNote": "Note",
-        "cameraHintWide": "Put the code anywhere in view — no need to centre it.",
-        "conversionFee": "{{from}} → {{to}} conversion ({{percent}}%)",
-        "close": "Close",
-        "pinHint": "Enter your 6-digit PIN to send {{amount, joy}} to {{name}}",
-        "caps": "Up to {{daily}} JOY/day · {{monthly}} JOY/month",
-        "cardCodeLabel": "Code on the membership card",
-        "cardCodeFind": "Find recipient",
-        "cardCodeScan": "Scan barcode",
-        "cardCodeNoScanner": "This browser cannot scan barcodes — please type the code",
-        "cardCodeNotFound": "No member found with that code.",
-        "useFaceId": "Use Face ID / fingerprint"
-      },
-      "redeem": {
-        "title": "Redeem a JOY gift code"
-      },
-      "applyReferral": {
-        "title": "Enter a referral code",
-        "hint": "If someone referred you, enter their code here so you both get JOY. Each account can only do this once."
-      },
-      "send": {
-        "title": "Send JOY"
-      },
-      "missions": {
-        "title": "Today's missions"
-      }
-    },
-    "checkin": {
-      "title": "Daily Check-in for JOY"
-    },
-    "versionAd": {
-      "eyebrow": "Version 2.0 · Just launched",
-      "title": "Hugo Studio just grew up a level",
-      "body": "Not just more features — 2.0 rewrites the foundation: how you sign in, how your data is kept, and how every app talks to the rest.",
-      "features": {
-        "security": "Security rebuilt",
-        "store": "Its own app store",
-        "arcade": "8 games, own identity",
-        "cards": "5-tier card set"
-      },
-      "reward": "Read the whole upgrade — get {{amount, joy}}",
-      "cta": "See what's new",
-      "later": "Later",
-      "optOut": "Don't show again"
-    },
-    "infoVersion": {
-      "title": "Info & Version",
-      "features": {
-        "bio": {
-          "title": "Personal Bio page"
-        },
-        "ide": {
-          "title": "Study with Hugo"
-        },
-        "radio": {
-          "title": "HugoRadio"
-        },
-        "arcade": {
-          "title": "HugoArcade"
-        },
-        "aura": {
-          "title": "HugoAura"
-        }
-      },
-      "guide": {
-        "step1": {
-          "title": "Complete your Bio profile"
-        },
-        "step2": {
-          "title": "Explore the Utilities"
-        },
-        "step3": {
-          "title": "Earn JOY every day"
-        },
-        "step4": {
-          "title": "Share your Bio page"
-        }
-      },
-      "highlights": {
-        "security": {
-          "title": "Security rebuilt from the ground"
-        },
-        "store": {
-          "title": "A real app store"
-        },
-        "ai": {
-          "title": "One AI gateway"
-        },
-        "arcade": {
-          "title": "HugoArcade, 8 games"
-        },
-        "offline": {
-          "title": "Works offline"
-        },
-        "wallet": {
-          "title": "Real-time JOY wallet"
-        }
-      },
-      "semver": {
-        "major": {
-          "title": "First number — major change"
-        },
-        "minor": {
-          "title": "Second number — new features"
-        },
-        "patch": {
-          "title": "Third number — fixes"
-        }
-      }
-    },
-    "team": {
-      "rules": {
-        "title": "Working rules"
-      }
     },
     "partnerBio": {
       "dangXacThucQuyen": "Verifying partner access...",
@@ -1308,39 +474,6 @@
       "tyLePhongTo": "TỶ LỆ PHÓNG TO",
       "huy": "Cancel",
       "luuVungCat": "Save crop"
-    },
-    "walletApp": {
-      "title": "JOY Wallet",
-      "tabOverview": "Overview",
-      "tabMissions": "Missions",
-      "tabHistory": "History",
-      "seeAll": "See all",
-      "more": "More",
-      "tree": {
-        "seed": "A seed",
-        "sprout": "Sprouting",
-        "sapling": "A sapling",
-        "young": "A young tree",
-        "mature": "A grown tree",
-        "ancient": "An ancient tree",
-        "progress": "{{claimed}}/{{total}} missions claimed",
-        "keepGoing": "{{count}} more missions and the tree is fully grown — {{amount, joy}} bonus",
-        "claimBonus": "Claim {{amount, joy}} bonus",
-        "bonusTaken": "Today's {{amount, joy}} tree bonus is claimed"
-      },
-      "recent": "Recent activity",
-      "filter": "Filter transactions",
-      "filterAll": "All",
-      "filterIn": "Received",
-      "filterOut": "Spent",
-      "noTx": "No transactions yet. Earn JOY from missions or daily check-in to get started.",
-      "noTxInFilter": "No transactions in this filter.",
-      "loadingPanel": "Loading…",
-      "syncing": "Syncing…",
-      "online": "Online"
-    },
-    "joyTree": {
-      "complete": "Tree fully grown"
     },
     "threads": {
       "title": "Today",
@@ -1427,8 +560,7 @@
       "failed": "Couldn't confirm. Please try again.",
       "privacy": "Hugo Studio never receives or stores your face or fingerprint — the check happens on your device.",
       "cancel": "Not now",
-      "reasonPeriodic": "Every so often we ask you to unlock once, so only you can use this account.",
-      "reasonMoney": "This transfer needs you to confirm with Face ID, fingerprint or Google."
+      "reasonPeriodic": "Every so often we ask you to unlock once, so only you can use this account."
     },
     "security": {
       "passkeyAdded": "Face ID / fingerprint is on for this device.",
@@ -1443,17 +575,11 @@
         "passkey": "Face ID / fingerprint"
       },
       "rowDesc": {
-        "passkey": "Unlock and confirm transfers right on your device",
-        "money2fa": "PIN + Face ID or Google for large JOY transfers"
+        "passkey": "Sign in and unlock right on your device"
       },
       "rowAction": {
         "passkey": "Tap to turn on for this device"
-      },
-      "holdsTitle": "Transfers on safety hold",
-      "holdReady": "Waiting period is over — confirm to send",
-      "holdWait": "You can confirm from {{time}}",
-      "holdConfirm": "Confirm",
-      "holdReleased": "JOY sent."
+      }
     }
   },
   "memberTabs": {
@@ -1466,26 +592,6 @@
       "project": "Project",
       "service": "Service",
       "empty": "No achievements yet — tap \"Add new\" to start."
-    },
-    "services": {
-      "toastEmpty": "Please enter name, description and price of the service.",
-      "toastAddedTemp": "Added temporary service (click Save Info to update).",
-      "toastAddedTempInfo": "Added temporary service. Click Update to save to database.",
-      "toastDeleted": "Service deleted.",
-      "title": "QUOTED SERVICES",
-      "desc": "Declare the services you are providing along with quotes. This data will be saved directly (Embedded) to your profile to avoid database bloating (performance optimization).",
-      "addNew": "ADD NEW SERVICE",
-      "nameLabel": "Service Name *",
-      "namePlaceholder": "Ex: Website Design",
-      "priceLabel": "Price *",
-      "pricePlaceholder": "Ex: Contact / 500,000VND",
-      "descLabel": "Short Description *",
-      "descPlaceholder": "Quick introduction about this service...",
-      "iconLabel": "ICON",
-      "addButton": "ADD SERVICE",
-      "listTitle": "SERVICE LIST",
-      "emptyList": "No services yet.",
-      "deleteBtn": "Delete service"
     },
     "projects": {
       "toastEmpty": "Please enter project name and description.",
@@ -1507,95 +613,23 @@
       "viewBtn": "View project",
       "deleteBtn": "Delete project"
     },
-    "partner": {
-      "title": "Partner Linked Services",
-      "desc": "Use partner services directly from your dashboard",
-      "emptyTitle": "No Active Partner Services",
-      "emptyDesc": "Currently we have not set up or linked any partner services. Please check back later.",
-      "searchPlaceholder": "Search for partners..."
-    },
-    "manage": {
-      "giftTitle": "GIFT CODE / VOUCHER",
-      "giftDesc": "Enter gift code or voucher to receive additional duration or special benefits.",
-      "applyCode": "Apply code",
-      "placeholderGift": "Enter gift code...",
-      "ownedPackagesTitle": "OWNED SERVICE PACKAGES",
-      "ownedPackagesDesc": "View activation durations and click on each card to check detailed benefits.",
-      "removeBioTitle": "REMOVE BIO SERVICE",
-      "removeBioDesc": "This action will completely remove your Bio data and cannot be recovered.",
-      "removeBtn": "Delete Data",
-      "benefitsTitle": "Service Package Benefits",
-      "redeemBtn": "Claim Package",
-      "publicLinkTitle": "RELEASED BIO LINK",
-      "publicLinkDesc": "Officially distributed through Hugo Studio servers.",
-      "viewLiveBtn": "View Live Page",
-      "copied": "Copied",
-      "copyLink": "Copy Link",
-      "notActivatedDesc": "You have not activated your Bio design yet. Please complete setup in the Personal tab to activate.",
-      "lifetime": "Lifetime"
-    },
-    "history": {
-      "labels": {
-        "welcome": "Welcome",
-        "bio_link": "Bio Link",
-        "system": "System",
-        "package_received": "Package Received",
-        "package_removed": "Package Removed",
-        "profile_updated": "Profile Updated",
-        "link_added": "Link Added",
-        "link_removed": "Link Removed",
-        "birthday": "Birthday",
-        "gift": "Gift"
-      },
-      "time": {
-        "just_now": "Just now",
-        "minutes_ago": "minutes ago",
-        "hours_ago": "hours ago",
-        "days_ago": "days ago"
-      },
-      "days": {
-        "today": "Today",
-        "yesterday": "Yesterday",
-        "this_week": "This week",
-        "earlier": "Earlier"
-      },
-      "filter": {
-        "all": "All",
-        "joy": "JOY Wallet",
-        "system": "System",
-        "account": "Account",
-        "package": "Packages",
-        "gift": "Gifts"
-      },
-      "refreshed": "Notifications refreshed",
-      "inbox_title": "Notifications",
-      "inbox_description": "Important updates from your account and apps.",
-      "read_all": "Read all",
-      "mark_all_read": "Mark all as read",
-      "refresh": "Refresh notifications",
-      "mark_read": "Mark as read",
-      "collapse": "Collapse",
-      "expand": "View more",
-      "dismiss": "Dismiss notification",
-      "transaction_short": "TX",
-      "balance_short": "Balance",
-      "title": "Notifications from Hugo Studio",
-      "collection": "The ongoing collection",
-      "curated_description": "A living archive of meaningful changes, moments, and signals throughout your journey.",
-      "archive": "Artifacts",
-      "unread_pieces": "{{count}} unseen pieces",
-      "events_recorded": "new notifications",
-      "no_events": "No notifications yet",
-      "newest_first": "Newest first",
-      "empty_title": "No notifications yet",
-      "empty_desc": "Important announcements and special birthday vouchers for you will be displayed here.",
-      "footer_note": "Notifications store a maximum of 50 recent items to optimize performance.",
-      "birthday_voucher_title": "Birthday Gift Voucher Code",
-      "claimed": "Redeemed",
-      "copy": "Copy",
-      "copied": "Copied",
-      "copy_success_msg": "Gift code copied! Please redeem it in the \"Service Package\" tab to receive your gift.",
-      "notification_count": "{{count}} notifications"
+    "services": {
+      "toastEmpty": "Please enter name, description and price of the service.",
+      "toastAddedTemp": "Added temporary service (click Save Info to update).",
+      "toastAddedTempInfo": "Added temporary service. Click Update to save to database.",
+      "toastDeleted": "Service deleted.",
+      "addNew": "ADD NEW SERVICE",
+      "nameLabel": "Service Name *",
+      "namePlaceholder": "Ex: Website Design",
+      "priceLabel": "Price *",
+      "pricePlaceholder": "Ex: Contact / 500,000VND",
+      "descLabel": "Short Description *",
+      "descPlaceholder": "Quick introduction about this service...",
+      "iconLabel": "ICON",
+      "addButton": "ADD SERVICE",
+      "listTitle": "SERVICE LIST",
+      "emptyList": "No services yet.",
+      "deleteBtn": "Delete service"
     }
   },
   "admin": {
@@ -1639,12 +673,6 @@
       "txt_137": "Copied! 📋",
       "txt_139": "Please enter admin password.",
       "txt_142": "Connection error to server.",
-      "txt_147": "Marked as contacted! 📞",
-      "txt_148": "Unmarked as contacted.",
-      "txt_150": "Connection error.",
-      "txt_151": "Are you sure you want to permanently delete this booking request?",
-      "txt_152": "Booking request deleted! 🗑️",
-      "txt_154": "Connection error.",
       "txt_155": "Support request resolved! ✅",
       "txt_157": "Server connection error.",
       "txt_226": "Confirm Action",
@@ -1717,16 +745,6 @@
       "openApp": "Open app",
       "installApp": "Install app",
       "createShortcut": "Create Home Screen shortcut",
-      "featured": {
-        "ide": {
-          "title": "AI Learning Workspace",
-          "description": "A multilingual code editor for visual learning, algorithm testing, and hands-on programming."
-        },
-        "arcade": {
-          "title": "HugoArcade",
-          "description": "Play 2048, chess, and space games, earn JOY, and climb the leaderboard."
-        }
-      },
       "widget": {
         "onlineCompiler": "Online compiler",
         "runCode": "Run code",
@@ -1752,105 +770,9 @@
         "title": "Bio Page",
         "description": "Personal profile and Bio link"
       },
-      "library": {
-        "title": "Hugo Library",
-        "description": "The app library for the Hugo ecosystem"
-      },
-      "study": {
-        "title": "Study with Hugo",
-        "description": "Web Development, Digital Productivity, and AI",
-        "fullDescription": "One guided learning system with practice, assessment, and clear outcomes for every Hugo Studio path."
-      },
-      "ide": {
-        "title": "Study with Hugo",
-        "description": "Professional Web Development Collection"
-      },
-      "hugoso": {
-        "title": "Study with Hugo",
-        "description": "Digital Productivity and AI Collection",
-        "fullDescription": "Hugo Study Office Skills — step-by-step Calendar, Docs, Sheets, and Gemini courses with guided video, hands-on practice, and in-lesson skill checks."
-      },
-      "team": {
-        "title": "Hugo Team",
-        "description": "Student roles and collaborative projects"
-      },
-      "supporter": {
-        "title": "Supporter AI",
-        "description": "24/7 AI Support Assistant"
-      },
-      "radio": {
-        "title": "HugoRadio",
-        "description": "News and focus music"
-      },
-      "arcade": {
-        "title": "HugoArcade",
-        "description": "Games that reward JOY"
-      },
-      "cinema": {
-        "title": "Chill Premium",
-        "description": "Public-domain cinema: classics, animation, sci-fi and documentaries",
-        "fullDescription": "Watch 3D short films, sci-fi movies, and classic cinema managed by Admin."
-      },
       "aura": {
         "title": "HugoAura",
         "description": "Pomodoro focus and ambient sound"
-      },
-      "info": {
-        "title": "Info and Version",
-        "description": "System information and release notes"
-      },
-      "joy_wallet": {
-        "title": "JOY Wallet",
-        "description": "Balance and quick transfers"
-      },
-      "store": {
-        "title": "Hugo Store",
-        "description": "Apps, tokens and services shop"
-      },
-      "arcade_chess": {
-        "title": "AI Chess",
-        "description": "Challenge a high-level AI"
-      },
-      "arcade_2048": {
-        "title": "2048 Fusion",
-        "description": "An expanded number-merging game"
-      },
-      "arcade_caro": {
-        "title": "Caro Master",
-        "description": "Multi-level five-in-a-row"
-      },
-      "arcade_snake": {
-        "title": "Snake 3D Pro",
-        "description": "The classic snake game"
-      },
-      "arcade_survivor": {
-        "title": "Space Survivor",
-        "description": "Survive deep space"
-      },
-      "profile": {
-        "title": "Profile",
-        "description": "A verified record of your work, attached to your Bio"
-      }
-    },
-    "dashboard": {
-      "title": "Member Utilities",
-      "nfc": {
-        "title": "HugoNFC"
-      },
-      "vcard": {
-        "title": "HugoVCard"
-      },
-      "signature": {
-        "title": "HugoSMail"
-      },
-      "secretLink": {
-        "title": "HugoOcculta"
-      },
-      "fileTools": {
-        "title": "HugoTractare"
-      },
-      "ide": {
-        "title": "Study with Hugo"
       }
     },
     "radio": {
@@ -1898,69 +820,8 @@
         "sleepDone": "Sleep timer: HugoRadio has stopped. Sleep well!"
       },
       "legal": {
-        "title": "Sources and copyright",
         "body": "HugoRadio is only a player: it opens the live stream each broadcaster publishes itself. Nothing is downloaded, cached or recorded. Programme rights belong to the broadcaster.",
         "source": "Station directory from the open Radio Browser database."
-      },
-      "token": {
-        "title": "Listening tokens"
-      },
-      "store": {
-        "title": "Buy listening tokens"
-      }
-    },
-    "store": {
-      "expiring": {
-        "title": "Still running",
-        "hint": "When it ends, access locks — no JOY is charged"
-      },
-      "packs": {
-        "radio_time": {
-          "title": "More listening time"
-        },
-        "system_validity": {
-          "title": "Extend the system"
-        },
-        "general": {
-          "title": "Other items"
-        }
-      },
-      "gift": {
-        "title": "Gift {{app}}",
-        "message": "Message"
-      },
-      "cart": {
-        "checkout": "Checkout"
-      }
-    },
-    "vcard": {
-      "title": "Smart vCard Contacts",
-      "fields": {
-        "title": "TITLE / ROLE"
-      },
-      "placeholders": {
-        "title": "Ex: Creative Developer..."
-      }
-    },
-    "signature": {
-      "title": "Branded Email Signature"
-    },
-    "secretLink": {
-      "title": "Lock Secure Links",
-      "fields": {
-        "title": "Label Name (Internal)"
-      },
-      "placeholders": {
-        "title": "Ex: Backstage Photo Album"
-      }
-    },
-    "fileTools": {
-      "title": "File Tools",
-      "extract": {
-        "label": "Select ZIP File (Max 50MB)"
-      },
-      "compress": {
-        "label": "Select Video (Max 50MB)"
       }
     },
     "profile": {
@@ -1974,131 +835,7 @@
       "tasksDoneShort": "{{count}} tasks signed off"
     }
   },
-  "adminDashboard": {
-    "recentUsers": {
-      "title": "Newest Members"
-    },
-    "distribution": {
-      "title": "User Distribution"
-    },
-    "health": {
-      "title": "System Health"
-    },
-    "aiInsight": {
-      "title": "AI Admin Insight"
-    },
-    "activity": {
-      "title": "Recent Activity"
-    }
-  },
-  "adminAICenter": {
-    "header": {
-      "title": "AI Admin Center"
-    },
-    "userDeepDive": {
-      "title": "User Profile Analysis"
-    },
-    "broadcast": {
-      "title": "Send Broadcast Notification"
-    },
-    "actionLog": {
-      "title": "AI Action Log"
-    }
-  },
-  "hugoCoderLearning": {
-    "tabs": {
-      "label": "Study with Hugo navigation"
-    },
-    "hero": {
-      "title": "Learn programming in small steps.",
-      "description": "Each lesson is a short session with concepts, practice, and instant feedback. Complete lessons in order to unlock the next stage."
-    },
-    "stats": {
-      "label": "Learning statistics"
-    },
-    "progress": {
-      "title": "Course progress"
-    },
-    "path": {
-      "title": "Your journey",
-      "description": "Learn in order, practice immediately, and unlock each milestone."
-    },
-    "sync": {
-      "label": "Learn and pass workflow",
-      "title": "Learn, practise, and pass as one connected flow."
-    },
-    "quality": {
-      "title": "Quality is more than a promise.",
-      "description": "Study with Hugo checks the real structure of every lesson: learning goals, linked practice, and assessment rules. The figures below are calculated from the live curriculum.",
-      "points": {
-        "goal": {
-          "title": "Goals that can be verified",
-          "description": "Every lesson states what learners should understand and be able to build."
-        },
-        "sync": {
-          "title": "Lessons and assignments share one topic",
-          "description": "Practice comes directly from the lesson, without unrelated or out-of-scope questions."
-        },
-        "feedback": {
-          "title": "Feedback immediately after practice",
-          "description": "The system checks code, answers, or submitted work so learners can improve straight away."
-        },
-        "evidence": {
-          "title": "Progress is recorded after requirements are met",
-          "description": "A lesson is completed only when its own assessment conditions are satisfied."
-        }
-      }
-    },
-    "resources": {
-      "title": "Learning resources",
-      "description": "Videos and academic references organized by learning stage."
-    },
-    "treasure": {
-      "title": "Your expedition",
-      "description": "Every lesson is a step. Cross a land and a treasure chest opens."
-    }
-  },
-  "arcadeIntro": {
-    "games": {
-      "2048": {
-        "title": "Jelly Merge Party",
-        "description": "Cute and colorful jelly monster universe. Swipe to merge jelly cubes, melt frozen tiles, and conquer the Ultimate Tier!",
-        "hint": ""
-      },
-      "chess": {
-        "title": "BOT or two players. Start instantly.",
-        "description": "Challenge Hugo BOT or place the phone between two players like a real chessboard — no lobby and no connection required.",
-        "hint": "Local mode keeps the board fixed; Black plays from the top end of the phone."
-      },
-      "survivor": {
-        "title": "Defend cosmic peace and galactic security.",
-        "description": "Engage in vast 3D deep-space combat across uncharted star maps. Battle evil forces warping across space and time: Imperial TIE Interceptors, Twin-Pod Plasma Skimmers, and colossal Hyperspace Ring Dreadnoughts. Mount advanced laser cannons from Dual Pulse to Quantum Overdrive Super Lasers!",
-        "hint": "Steer through heavy laser barrages, collect Laser Cores to mount advanced cannons, and unleash Overdrive Super Lasers to defend the galaxy!"
-      },
-      "caro": {
-        "title": "Five stones win the board.",
-        "description": "A 10 × 10 gomoku board against Hugo AI at three levels: it blocks open threes and looks ahead at your reply.",
-        "hint": "Build two open threats at once — the opponent can only block one."
-      },
-      "snake": {
-        "title": "Baby Snake 3D. Fruit Kingdom Adventure.",
-        "description": "Vibrant cartoon 3D graphics with smooth third-person chase camera. Journey through 5 story chapters, savor juicy Kiwis, Magnetic Strawberries, Giant Donuts, and unleash Invincible Fever Mode!",
-        "hint": "Use Joystick or steer buttons to collect fruits; hold Boost to surge ahead; snatch Golden Star Fruits to become invincible and smash candy bombs!"
-      },
-      "pinball": {
-        "title": "Precision Launch. Bumper Score Combo.",
-        "description": "Experience Retro Neon 3D Pinball Machine with layered 3D bumpers, multiplier portals, and real-time JOY reward bonuses.",
-        "hint": "Hold the LAUNCH button (or Spacebar) to charge power, press A/D or touch controls to trigger flippers!"
-      }
-    }
-  },
   "common": {
-    "regionVietnamOnly": {
-      "title": "Available in Vietnam only."
-    },
-    "vietnameseContentOnly": {
-      "title": "Vietnamese content."
-    },
     "back": "Back",
     "close": "Close"
   },
@@ -2232,22 +969,6 @@
     "account": {
       "theThanhVien": "Membership card",
       "thanhVienHugo": "Thành viên Hugo",
-      "chuaLayDuocSo": "Could not load your balance. Reopen the page to try again.",
-      "viJoy": "Ví JOY",
-      "diemDanhNhanJoy": "Check in for JOY",
-      "homNayChuaDiem": "Not checked in today",
-      "homNayDaDiem": "Checked in today",
-      "chuoiLienTiep": "Streak:",
-      "ngay": "ngày",
-      "diemDanhKhongThanh": "Check-in failed.",
-      "diemDanh": "Check in",
-      "lichSuGiaoDich": "Transaction history",
-      "chuaCoGiaoDich": "No transactions yet.",
-      "chuyenJoy": "Send JOY",
-      "soDienThoaiNguoi": "Recipient's phone number",
-      "soJoy": "JOY amount",
-      "maPinGiaoDich": "Transaction PIN",
-      "dangChuyen": "Sending…",
       "thongTinCaNhan": "Thông tin cá nhân",
       "tenHienThi": "Display name",
       "soDienThoai": "Phone number",
@@ -2260,532 +981,127 @@
       "batTatVaMuc": "The switch and the “automatic” level live in the Green tab. Turned off in this mode: the AI assistant, maps,\n          the store, the app library, animated backgrounds and every repeating server poll."
     }
   },
-  "cinema": {
-    "source": {
-      "title": "Source & licence"
-    },
-    "empty": {
-      "title": "The shelf is empty"
-    },
-    "videoFailed": {
-      "title": "Could not load the film"
-    }
-  },
-  "joyRate": {
-    "empty": {
-      "title": "Not enough data yet"
-    }
-  },
-  "walletApp": {
-    "investCard": {
-      "title": "Assets & Stocks"
-    }
-  },
   "os": {
     "lazyFailed": "This section could not load. Check your connection and reload.",
     "reload": "Reload page",
     "goBack": "Go back"
   },
-  "support": {
-    "tagline": "Find a ready answer, or send a request and an administrator will get back to you."
-  },
-  "kit": {
-    "password": {
-      "title": "Password generator"
-    },
-    "text": {
-      "title": "Text tools"
-    },
-    "image": {
-      "title": "Image converter"
-    },
-    "scan": {
-      "title": "Scan a QR code",
-      "hint": "Point the camera at a QR code."
-    }
-  },
   "servicePkg": {
-    "compare": {
-      "kicker": "Compare",
-      "title": "Three packages, side by side.",
-      "lede": "Not a feature list. This is what you actually take away.",
-      "current": "You are here",
-      "yes": "Included",
-      "no": "Not included",
-      "labels": {
-        "time": "How soon it is live",
-        "pages": "How many pages you get",
-        "found": "People finding you on Google",
-        "contact": "How customers reach you",
-        "selling": "Customers buying and paying on the site",
-        "selfEdit": "Changing text and images later",
-        "warranty": "Who fixes it when it breaks",
-        "live": "How your site goes live on your domain"
-      },
-      "cells": {
-        "time": {
-          "hugo-one": "7 – 10 days",
-          "hugo-story": "2 – 3 weeks",
-          "hugo-flow-plus": "3 – 5 weeks"
-        },
-        "pages": {
-          "hugo-one": "1 page, up to 7 sections",
-          "hugo-story": "4 pages, up to 6",
-          "hugo-flow-plus": "4 pages + 1 feature"
-        },
-        "found": {
-          "hugo-one": "Looks right on Google and when shared",
-          "hugo-story": "Every page shows up on Google on its own",
-          "hugo-flow-plus": "Every page shows up on Google on its own"
-        },
-        "contact": {
-          "hugo-one": "A form straight to your inbox",
-          "hugo-story": "Form, map, call and chat buttons",
-          "hugo-flow-plus": "Bookings or orders, into your admin panel and email"
-        },
-        "selling": {
-          "hugo-flow-plus": "Customers order on the site and pay by QR or payment link"
-        },
-        "selfEdit": {
-          "hugo-one": "Message me, or edit the source yourself",
-          "hugo-story": "Message me, or edit the source yourself",
-          "hugo-flow-plus": "Products, prices, slots: edit in your admin panel"
-        },
-        "warranty": {
-          "hugo-one": "Lifetime bug fixes · 7 days of copy changes",
-          "hugo-story": "Lifetime bug fixes · 14 days of copy changes",
-          "hugo-flow-plus": "Lifetime bug fixes · 30 days of copy changes"
-        },
-        "live": {
-          "hugo-one": "Source code .ZIP, ready to publish",
-          "hugo-story": "Included: connected during the build, live link delivered",
-          "hugo-flow-plus": "Included: connected during the build, live link delivered"
-        }
-      }
-    },
-    "stats": {
-      "time": "Delivery",
-      "pages": "Pages",
-      "warranty": "Warranty",
-      "warrantyValue": {
-        "hugo-one": "Lifetime",
-        "hugo-story": "Lifetime",
-        "hugo-flow-plus": "Lifetime"
-      }
-    },
-    "handCoded": {
-      "title": "Hand-written code. Light and fast.",
-      "body": "No bought themes, no drag-and-drop builders. Pages open fast and fit every screen, from phone to desktop."
-    },
-    "excludes": [
-      {
-        "title": "Domain name.",
-        "body": "You buy it in your name and renew it yearly with the registrar. I don't resell or hold it for you."
-      },
-      {
-        "title": "Hosting and database.",
-        "body": "Rented in your name. Static sites like Hugo One and Story cost very little; Flow+ and the admin panel also need a database, and many providers have a free tier to start."
-      },
-      {
-        "title": "Email on your domain.",
-        "body": "An address like hello@yourname.com uses Google Workspace or similar, paid monthly to the provider."
-      },
-      {
-        "title": "Email service for the form.",
-        "body": "An account in your name so the form can deliver to your inbox. Usually free."
-      },
-      {
-        "title": "Payment accounts.",
-        "body": "Bank and payment provider in your name. Transaction fees are charged by the provider."
-      },
-      {
-        "title": "Text, photos and logo.",
-        "body": "You provide them. I lightly edit the text you send; I don't take on full copywriting, logo design or photography."
-      },
-      {
-        "title": "Paid fonts, stock photos, ads.",
-        "body": "You pay the provider directly."
-      },
-      {
-        "title": "Privacy policy and terms.",
-        "body": "A site with a form or orders collects personal data. You provide and are responsible for the policy text; I build the page that shows it."
-      },
-      {
-        "title": "Anything not listed.",
-        "body": "Everything outside What you get. I tell you clearly before I start."
-      }
-    ],
+    "gets": "What is in it",
+    "back": "Back to the village",
+    "more": "See another kind",
+    "note": "This page introduces how the work is done. Nothing is sold, ordered or paid for here.",
     "items": {
       "hugo-one": {
-        "title": "One page. One purpose.",
-        "lede": "A static page that loads fast, reads in one pass and ends on a single action. For when you have one thing to say, and you want it said clearly.",
-        "audience": [
-          "An ad campaign that needs somewhere to send people.",
-          "A portfolio or online CV that needs its own address.",
-          "One service, one course or one event to launch cleanly."
-        ],
+        "title": "One page, read in one go.",
+        "lede": "For when there is a single thing to say.",
         "includes": [
           {
-            "title": "One page, seven sections.",
-            "body": "Header, intro, services, proof, FAQ, contact. One reading flow, ending on one action."
+            "title": "One page, up to seven parts",
+            "body": "Opening, introduction, main content, questions, contact."
           },
           {
-            "title": "Styled to your brand.",
-            "body": "Your colours, fonts and images, built on a Hugo framework already running in real projects."
+            "title": "Colours, type and images of its owner",
+            "body": "A layout built around the pictures already there."
           },
           {
-            "title": "Contact form.",
-            "body": "Straight to your inbox, with spam protection."
+            "title": "A contact form",
+            "body": "Messages go to the owner's email."
           },
           {
-            "title": "Ready to go live.",
-            "body": "Optimised source code (.ZIP) that runs right away on the hosting you choose."
+            "title": "Fits phones and computers"
+          },
+          {
+            "title": "The complete source code",
+            "body": "One .ZIP file with a guide to putting it online."
           }
-        ],
-        "warranty": [
-          {
-            "title": "Lifetime bug fixes.",
-            "body": "Bugs caused by my work are fixed free, however long it has been."
-          },
-          {
-            "title": "7 days of copy and image changes.",
-            "body": "Wording, photos and phone numbers after handover."
-          }
-        ],
-        "faq": [
-          {
-            "question": "Can I run ads to Hugo One?",
-            "answer": "Yes. That is exactly what it is for: one product, one service or one campaign, leading to one action."
-          },
-          {
-            "question": "What if I don't have the copy yet?",
-            "answer": "Send me the key points and I shape them into a page with light editing, free. I don't do full copywriting, so please have your text ready before we start."
-          },
-          {
-            "question": "Can I edit it myself later?",
-            "answer": "You get the full source code to edit yourself or hand to someone else. There is no admin panel, so for small text changes, messaging me is fastest."
-          }
-        ],
-        "features": [
-          "One page, seven sections",
-          "Styled to your brand",
-          "Contact form to your inbox",
-          "Source code .ZIP ready to go live",
-          "Lifetime bug fixes"
         ],
         "seo": {
-          "title": "Hand-Coded One-Page Landing Page Design | Hugo One",
-          "description": "Hugo One is a one-page, seven-section landing page, coded by hand and quick to load. For campaigns, events and portfolios. Source code handed over in 7–10 days.",
-          "keywords": "landing page design, hand coded landing page, one page website, portfolio website, Hugo One"
+          "title": "One-Page Website | Hugo One",
+          "description": "Hugo One is a one-page website by Hugo Studio. See what is in it: up to seven parts, its own look, a contact form, the source code and a guide.",
+          "keywords": "one-page website, landing page, personal page, Hugo One"
         }
       },
       "hugo-story": {
-        "title": "Room for everything you have to say.",
-        "lede": "A multi-page site for individuals, small venues and small businesses. Each page holds one role, and all of them lead to the same decision.",
-        "audience": [
-          "A small business that needs to show its full range and credentials.",
-          "A restaurant, café, clinic or studio needing menu, prices, photos and a map.",
-          "Anyone using Facebook as a shopfront who wants an address of their own."
-        ],
+        "title": "Four pages, a story on each.",
+        "lede": "For a person, a café or a small group with more to tell.",
         "includes": [
           {
-            "title": "Four pages.",
-            "body": "Usually home, about, services and contact. Agreed before work starts, extendable to six."
+            "title": "Four pages",
+            "body": "Usually home, about, main content and contact."
           },
           {
-            "title": "Styled to your brand.",
-            "body": "Your colours, fonts and images, built on a Hugo framework already running in real projects."
+            "title": "A menu that leads through them"
           },
           {
-            "title": "Clear menus, clear paths.",
-            "body": "Every page ends with a button to the next step."
+            "title": "Colours, type and images of its owner",
+            "body": "A layout built around the pictures already there."
           },
           {
-            "title": "One-tap contact.",
-            "body": "Form to your inbox, map with directions, call and chat buttons."
+            "title": "Contact form, map and call button"
           },
           {
-            "title": "Every page on Google.",
-            "body": "Its own name, description and preview image for each page."
+            "title": "A name and description for every page",
+            "body": "So search engines can read the content."
           },
           {
-            "title": "Linked during the build.",
-            "body": "Domain and hosting stay in your name; I connect them during the build. You get the source code (.ZIP) and the live website link."
+            "title": "The complete source code",
+            "body": "One .ZIP file with a guide, and a link to the running site."
           }
-        ],
-        "warranty": [
-          {
-            "title": "Lifetime bug fixes.",
-            "body": "Bugs caused by my work are fixed free, however long it has been."
-          },
-          {
-            "title": "14 days of copy and image changes.",
-            "body": "Wording, photos and opening hours on the delivered pages."
-          }
-        ],
-        "faq": [
-          {
-            "question": "Can I publish articles myself?",
-            "answer": "No. Hugo Story has no admin panel. For new posts or text changes after handover, message me or edit the source code yourself."
-          },
-          {
-            "question": "Can you move my old website over?",
-            "answer": "I don't migrate data from old sites. Send the text and images you want to keep and I'll build them into the new site as a normal project."
-          },
-          {
-            "question": "Are domain and hosting included?",
-            "answer": "No, they stay in your name so you keep ownership. I help you choose and connect them during the build."
-          }
-        ],
-        "features": [
-          "4 pages, up to 6",
-          "Menus & page paths",
-          "Form, map, call & chat buttons",
-          "Every page on Google",
-          "Published for you",
-          "Lifetime bug fixes"
         ],
         "seo": {
-          "title": "4-Page Website Design for Small Businesses | Hugo Story",
-          "description": "Hugo Story is a four-page website for people, cafés and small businesses: menus, map, call and chat buttons, and each page listed on Google. Built in 2–3 weeks.",
-          "keywords": "small business website design, website for cafe, website for shop, brochure website, Hugo Story"
+          "title": "Four-Page Website | Hugo Story",
+          "description": "Hugo Story is a four-page website by Hugo Studio. See what is in it: a menu, a map, a contact form, a description for every page and the source code.",
+          "keywords": "multi-page website, introduction website, small café website, Hugo Story"
         }
       },
       "hugo-flow-plus": {
-        "title": "Customers book right on your site.",
-        "lede": "A website with one working feature: bookings, orders or a product list with an order button. You manage orders in your own admin panel, and payments go straight to your account.",
-        "audience": [
-          "Salons, studios and classes that want customers to book themselves.",
-          "Small shops taking orders over chat that want an order page in their own name.",
-          "Services that want every order in one place instead of scattered across messages."
-        ],
+        "title": "Four pages, and one job the site does itself.",
+        "lede": "For places that take appointments or bookings.",
         "includes": [
           {
-            "title": "Everything in Hugo Story.",
-            "body": "Four pages, menus, one-tap contact, on Google, linked during the build."
+            "title": "Everything in Hugo Story"
           },
           {
-            "title": "One working feature.",
-            "body": "Pick one: bookings, orders, or a product list with an order button."
+            "title": "One feature",
+            "body": "Choose one: appointments, a request form, or a catalogue with a request button."
           },
           {
-            "title": "Your own admin panel.",
-            "body": "Log in to see orders and update their status. Every new order sends you an email."
+            "title": "A private admin page",
+            "body": "See new requests and update their status."
           },
           {
-            "title": "Payment by QR or payment link.",
-            "body": "Your own QR code or link appears right after the customer orders. Money goes straight to you."
+            "title": "An email for each new request"
           },
           {
-            "title": "Edit products, prices, slots yourself.",
-            "body": "Right in the admin panel, and the site follows."
+            "title": "Edit it yourself",
+            "body": "Change text, pictures and free hours in the admin page."
+          },
+          {
+            "title": "Video guides",
+            "body": "Recorded step by step, there to watch again."
           }
-        ],
-        "warranty": [
-          {
-            "title": "Lifetime bug fixes.",
-            "body": "Anything in the booking or order flow is handled first."
-          },
-          {
-            "title": "30 days of copy and image changes.",
-            "body": "Whatever the admin panel can't edit, I change for you in the first 30 days."
-          },
-          {
-            "title": "Recorded walkthrough videos.",
-            "body": "Step by step order management, to rewatch any time."
-          }
-        ],
-        "faq": [
-          {
-            "question": "Do you do automatic payments and carts?",
-            "answer": "Not in this package. I work alone, so I choose what runs reliably: orders in the admin panel, payment by your own QR code or link. If you need more we can talk, and I'll tell you straight if it's too much for one person."
-          },
-          {
-            "question": "What do I need to prepare?",
-            "answer": "Your products or services with prices and photos, and the account or payment link that receives the money."
-          },
-          {
-            "question": "Can features be added after launch?",
-            "answer": "Yes, depending on the feature. We talk it through and I treat it as new work. Bugs in accepted work are still covered by the warranty."
-          }
-        ],
-        "features": [
-          "Everything in Hugo Story",
-          "One feature: bookings or orders",
-          "Your own order admin panel",
-          "Payment by QR or payment link",
-          "Edit products, prices, slots",
-          "Lifetime bug fixes"
         ],
         "seo": {
-          "title": "Booking and Order Website with Admin Panel | Hugo Flow+",
-          "description": "Hugo Flow+ is a website with one working feature: bookings, orders or a product list, plus an admin panel of your own. Built in 3–5 weeks.",
-          "keywords": "booking website design, online ordering website, website with admin panel, appointment website, Hugo Flow+"
+          "title": "Website with Appointments and Admin Page | Hugo Flow+",
+          "description": "Hugo Flow+ is a four-page website with one feature: appointments, a request form or a catalogue. See what is in it, from the admin page to video guides.",
+          "keywords": "appointment website, website with admin page, booking website, Hugo Flow+"
         }
       }
     },
-    "detail": {
-      "backToAll": "All services",
-      "discussCta": "Discuss your project",
-      "navLabel": "Sections on this page",
-      "nav": {
-        "audience": "Who it fits",
-        "includes": "Included",
-        "excludes": "Not included",
-        "warranty": "Warranty",
-        "compare": "Compare"
-      },
-      "audienceKicker": "Who it is for",
-      "audienceTitle": "Who this package fits.",
-      "includesKicker": "What's included",
-      "includesTitle": "What you get.",
-      "includesLede": "All of it is in the package.",
-      "excludesTitle": "What you bring.",
-      "warrantyKicker": "Warranty",
-      "warrantyTitle": "Lifetime bug fixes. Clear conditions.",
-      "faqKicker": "Frequently asked",
-      "faqTitle": "Ask first, save time later.",
-      "closingKicker": "Next step",
-      "closingTitle": "Tell me what you need.",
-      "closingTitleQuiet": "I listen first, then draw.",
-      "closingCta": "Message on Zalo",
-      "nextPackage": "See",
-      "sampleAlt": "Sample of",
-      "metaFallback": "Services | Hugo Studio",
-      "excludesKicker": "Not included",
-      "excludesLede": "In your name, so you keep ownership."
-    },
     "page": {
-      "heroKicker": "Independent freelance web development",
-      "heroEyebrow": "Independent digital studio · Saigon",
-      "artCards": [
-        "Beauty is when nothing is left to remove.",
-        "Color is emotion with a shape.",
-        "White space speaks too.",
-        "Every pixel has a reason.",
-        "Motion tells the rest of the story.",
-        "Good type is felt before it is read.",
-        "Good ideas outlive trends.",
-        "Design begins with listening.",
-        "Art begins with curiosity."
-      ],
-      "aboutTitle1": "Designed with intent.",
-      "aboutTitle2": "Coded all the way through.",
-      "socialTitle1": "Hugo Studio",
-      "socialTitle2": "on social media.",
-      "heroLine1": "Website and",
-      "heroLine2": "landing page design,",
-      "heroLine3": "written by hand.",
-      "heroCta": "Send me a message",
-      "heroCtaAlt": "See the work",
-      "scrollHint": "Scroll through the packages",
-      "proofTitle": "Proof, not promises.",
-      "proof": [
-        {
-          "value": "{{projects}} real projects",
-          "label": "Delivered, open them on a live link — not a screenshot."
-        },
-        {
-          "value": "{{tools}} apps running",
-          "label": "Built and run by Hugo Studio, including the page you are reading."
-        },
-        {
-          "value": "Custom-built code",
-          "label": "No bought theme or page builder. Project-specific source code is handed over under the agreed licence."
-        }
-      ],
-      "filmLabel": "Services",
-      "filmHeading": "Independent work. One standard.",
-      "filmCta": "Tell me what you need",
-      "detailCta": "See the package",
-      "landingKicker": "Landing page",
-      "landingTitle1": "You don't have to say everything.",
-      "landingTitle2": "Just the right thing.",
-      "landingLede": "Your product, service or campaign, told briefly. From the ad to the submit button, all on one line of thought.",
-      "landingPoints": [
-        "The main message lands in the first screen.",
-        "Proof arrives exactly when the visitor starts weighing it up.",
-        "Every section leads back to one clear action."
-      ],
-      "processKicker": "End to end",
-      "stepLabel": "Step {{n}}",
-      "processTitle": "You always know where the project stands.",
-      "process": [
-        {
-          "title": "Start from the goal.",
-          "body": "Who your customer is, where your advantage sits, what you want them to do. Those three first, then the design."
-        },
-        {
-          "title": "Build the story.",
-          "body": "Message, proof and content arranged into one reading line, with nowhere for a visitor to stall on a doubt."
-        },
-        {
-          "title": "Design and build.",
-          "body": "The story becomes a live interface: right on every screen, motion where it helps, and code the next person can read."
-        },
-        {
-          "title": "Hand over, then keep going.",
-          "body": "The site goes live and every main flow is checked. Once there is data, the tuning continues."
-        }
-      ],
-      "closingKicker": "Your next project",
-      "closingTitle1": "You bring the goal.",
-      "closingTitle2": "I build the way there.",
-      "closingLede": "This page is only an introduction. If you have an idea, message me and we'll look at which way suits it.",
-      "closingCta": "Message on Zalo",
-      "closingCtaAlt": "See every project",
-      "catalogName": "Hugo Studio service packages",
-      "catalogIncludes": "Includes",
-      "schemaName": "Landing page, brochure website and dynamic website design",
-      "studioIntro": "From brochure sites to full application systems, Hugo Studio designs, builds and ships each project. Every project has a live demo you can open and try.",
       "socialLinks": "Hugo Studio social links",
       "socialTikTok": "TikTok",
       "socialGroupChat": "Group chat",
       "socialInstagram": "Instagram",
-      "socialFacebook": "Facebook",
-      "recommended": "Best fit for shops and small businesses",
-      "mailCta": "Send an email",
-      "navPackages": "See the three packages"
-    },
-    "warrantyTerms": {
-      "title": "Warranty conditions",
-      "lines": [
-        "Lifetime means for as long as the site runs the exact code I handed over.",
-        "At handover I keep a ZIP. When you report a bug, I compare against it.",
-        "Report bugs in writing, with a screenshot, your device and browser. I reply within 1 to 2 working days."
-      ]
-    },
-    "includesTail": [
-      {
-        "title": "Two design revisions.",
-        "body": "You approve a mock-up before I write code. Each revision is one complete list of feedback."
-      },
-      {
-        "title": "The source code is yours.",
-        "body": "Full source code and instructions at handover. I keep a ZIP to check against for warranty claims."
-      }
-    ],
-    "warrantyExclusions": {
-      "title": "Not covered",
-      "lines": [
-        "Code modified compared with the ZIP. The warranty ends for that site.",
-        "Changes by third parties: Google, payment providers, hosting providers, browsers.",
-        "Expired domain or hosting; passwords leaked on your side.",
-        "Text, images or code added by you or someone else.",
-        "Design changes or new features. That is new work, not a bug.",
-        "Browsers no longer updated, such as Internet Explorer."
-      ]
-    },
-    "trademarkNote": "Google, Google Maps, Facebook, TikTok, Zalo, PayOS, Stripe, PayPal and other names on this page are trademarks of their respective owners. Hugo Studio names them only to describe compatible services and is not their partner or agent."
+      "socialFacebook": "Facebook"
+    }
   },
   "projectsPage": {
     "navLabel": "Projects",
     "backLink": "Back to the introduction",
     "backToSource": "Back to previous page",
     "kicker": "Work",
-    "title": "Every project.",
-    "lede": "Laid out along a timeline, from the first project to now. Each stop has a page of its own: the context, the decisions made, and screenshots from the running build.",
-    "metaTitle": "Work — Hugo Studio",
     "allProjects": "All projects",
     "viewDetail": "See the project",
     "kinds": {
@@ -2799,7 +1115,7 @@
         "tagline": "A single doorway to everything I build, installed like an app.",
         "role": "Product owner · Design & full-stack development · Operations",
         "summary": "It started with a nagging question: why does every tool I need insist on a new account? Hugo Studio is the answer — one way in, one sign-in, installed on the device like an app.",
-        "techNote": "The browser side is React with Vite and Tailwind. The server is Node.js with MongoDB, plus WebSocket for the wallet and instant notifications. Capacitor packages it when a native build is needed. Nothing sits on a ready-made platform — everything shares one identity layer, and that layer has to be mine to control.",
+        "techNote": "The browser side is React with Vite and Tailwind. The server is Node.js with MongoDB, plus WebSocket for instant notifications. Capacitor packages it when a native build is needed. Nothing sits on a ready-made platform — everything shares one identity layer, and that layer has to be mine to control.",
         "highlights": [
           {
             "title": "It started as an irritation",
@@ -2807,7 +1123,7 @@
           },
           {
             "title": "So the frame came first",
-            "body": "Instead of shipping more standalone products, the thing built first was the frame: one identity layer, one points wallet, one real-time notification channel, one shared interface shell. From then on a new app is content poured into the frame, not another foundation dug."
+            "body": "Instead of shipping more standalone products, the thing built first was the frame: one identity layer, one real-time notification channel, one shared interface shell. From then on a new app is content poured into the frame, not another foundation dug."
           },
           {
             "title": "Installed, not fetched from a store",
@@ -2820,9 +1136,10 @@
         ],
         "shots": {
           "study": "Learning — a staged path, graded on work you actually submit.",
-          "arcade": "Games — hand-written, open and play, nothing to install.",
+          "arcade": "Games: open and play, nothing to install.",
           "services": "The services page — pricing and the booking flow.",
-          "portfolio": "The personal portfolio page."
+          "portfolio": "The personal portfolio page.",
+          "tasks": "Daily tasks in an earlier version."
         },
         "closing": "It grows every week. The part that matters most isn't what's on screen; it's the frame underneath — the reason the tenth app costs less effort than the first."
       },
@@ -2991,7 +1308,6 @@
     "shotsTitle": "Screens from the running build.",
     "nextProject": "Next project",
     "more": "More to come. This timeline is still growing.",
-    "metaDescription": "Laid out along a timeline, from the first project to now: the context, the decisions made, and screenshots from the running build.",
     "openRepo": "View the source on GitHub"
   },
   "pwa": {
@@ -3037,8 +1353,7 @@
       "unlinkTitle": "Disconnect custom domain?",
       "dnsTitle": "DNS setup",
       "dnsA": "Point host @ to the Hugo Studio server IP (for root domains).",
-      "dnsAfter": "Once DNS points here, the domain activates with HTTPS automatically.",
-      "packagesTitle": "Your plans"
+      "dnsAfter": "Once DNS points here, the domain activates with HTTPS automatically."
     }
   },
   "system": {
@@ -3090,5 +1405,13 @@
       "later": "Later",
       "done": "Updated to version {{version}}"
     }
+  },
+  "contentFilter": {
+    "tooShort": "That is a little short. Please add a few more words.",
+    "unprofessional": "Please say what you need so we can help.",
+    "bargainError": "This channel is for support requests only.",
+    "profanityError": "Some words are not allowed here. Please rephrase.",
+    "lowEqError": "Please phrase it more politely.",
+    "lowIqError": "That is unclear. Please describe it in more detail."
   }
 }

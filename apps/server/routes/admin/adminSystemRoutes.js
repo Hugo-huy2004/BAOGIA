@@ -30,53 +30,6 @@ router.get('/queue', requireAdmin, async (req, res) => {
   }
 });
 
-// GET /admin/brain/auto-moderator/scan - AI Quét tự động rủi ro an ninh & biến động JOY
-router.get('/brain/auto-moderator/scan', requireAdmin, async (req, res) => {
-  try {
-    const { runAutoModerationScan } = await import('../../services/adminBrainService.js');
-    const result = await runAutoModerationScan();
-    res.json({ success: true, ...result });
-  } catch (err) {
-    console.error('Error running auto moderation scan:', err);
-    res.status(500).json({ error: err.message });
-  }
-});
-
-// POST /admin/brain/auto-moderator/resolve - Xử lý / Giải quyết rủi ro an ninh AI
-router.post('/brain/auto-moderator/resolve', requireAdmin, async (req, res) => {
-  try {
-    const { userId, freezeWallet = false, action = 'DISMISS' } = req.body;
-    const Bio = (await import('../../models/Bio.js')).default;
-    const bio = await Bio.findById(userId);
-    if (!bio) return res.status(404).json({ error: 'Không tìm thấy người dùng' });
-
-    if (freezeWallet) {
-      bio.isJoyWalletFrozen = true;
-      bio.history.push({
-        type: 'security',
-        icon: 'ac_unit',
-        title: 'Ví JOY bị đóng băng bởi AI Auto-Moderator',
-        detail: 'Hệ thống AI đã đóng băng Ví khẩn cấp để ngăn chặn gian lận.',
-        timestamp: new Date()
-      });
-    } else if (action === 'UNFREEZE') {
-      bio.isJoyWalletFrozen = false;
-    }
-
-    await bio.save();
-
-    logAdminAuditAction(req, 'RESOLVE_AI_RISK', bio._id, bio.email, `Xử lý cảnh báo AI risk: ${action} (Freeze: ${freezeWallet})`);
-
-    res.json({
-      success: true,
-      message: `Đã xử lý cảnh báo rủi ro an ninh cho ${bio.displayName}`
-    });
-  } catch (err) {
-    console.error('Error resolving auto moderation risk:', err);
-    res.status(500).json({ error: err.message });
-  }
-});
-
 // GET /api/admin/ai-support/briefing - Báo cáo chủ động các việc AI Support Admin đã tự động làm
 router.get('/ai-support/briefing', requireAdmin, async (req, res) => {
   try {

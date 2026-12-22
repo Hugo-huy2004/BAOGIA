@@ -64,7 +64,7 @@ export default function AdminCommandPalette({ isOpen, onOpen, onClose, onNavigat
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Nhập lệnh AI hoặc tìm người dùng (Ví dụ: nạp 1000 joy, dọn log, tên user)..."
+            placeholder="Nhập lệnh AI hoặc tìm người dùng (Ví dụ: dọn log, tên user)..."
             className="w-full bg-transparent text-sm text-white placeholder-slate-400 focus:outline-none font-semibold"
           />
           <kbd className="hidden sm:inline-block px-2.5 py-1 text-[10px] font-mono font-black text-slate-400 bg-white/10 rounded-xl border border-white/10 shadow-sm">

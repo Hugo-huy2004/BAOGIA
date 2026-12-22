@@ -14,6 +14,11 @@ import rateLimit, { ipKeyGenerator } from 'express-rate-limit';
 import { accountOrIpKey } from '../../config/limiter.js';
 import { findActiveSecurityBlock, sendSecurityBlockResponse } from '../../services/securityEnforcement.js';
 
+const RETIRED_FIELDS = [
+  'joyBalance', 'joyDenom', 'isJoyWalletFrozen', 'transactionPin', 'packages', 'serviceVouchers', 'serviceLabel',
+  'joySentDate', 'joySentToday', 'joySentMonth', 'joySentMonthTotal', 'birthdayVoucherCode', 'rentedThemes',
+];
+
 export function sanitizeBioOutput(bioObj) {
   if (!bioObj || typeof bioObj !== 'object') return bioObj;
   for (const [key, val] of Object.entries(bioObj)) {
@@ -25,6 +30,8 @@ export function sanitizeBioOutput(bioObj) {
       }
     }
   }
+  // Trường của tính năng đã gỡ (JOY, gói) còn nằm trong DB, không gửi ra ngoài.
+  for (const key of RETIRED_FIELDS) delete bioObj[key];
   return bioObj;
 }
 
@@ -211,7 +218,7 @@ export function distanceKm(lat1, lng1, lat2, lng2) {
 }
 
 // Trang Bio công khai chỉ được nhận đúng những trường mà giao diện render.
-// Trước đây route này trả nguyên document: kèm cả email, joyBalance, PIN, vị
+// Trước đây route này trả nguyên document: kèm cả email, vị
 // trí tin cậy, danh bạ sao lưu và verificationRequest (tên thật, tên trường,
 // mã học sinh, số Zalo) — đã giải mã sẵn bởi hook post('init').
 export const PUBLIC_BIO_FIELDS = [

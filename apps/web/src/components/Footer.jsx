@@ -14,11 +14,11 @@ import "./footer.css";
 // thương hiệu + bốn cột liên kết, dòng bản quyền và chữ "HUGO STUDIO" chìm.
 // Băng logo "chứng nhận" cũ đã bỏ: phần lớn không phải chứng nhận thật.
 const COPY = {
-  vi: { packages: "Gói dịch vụ", contact: "Liên hệ", support: "Ủng hộ", about: "Giới thiệu", all: "Xem tất cả dịch vụ", tools: "Tiện ích",
+  vi: { web: "Website", contact: "Liên hệ", support: "Ủng hộ", about: "Giới thiệu", tools: "Tiện ích", cookies: "Lựa chọn cookie",
     rights: "Dự án cá nhân, phi lợi nhuận." },
-  en: { packages: "Packages", contact: "Contact", support: "Support", about: "About", all: "See all services", tools: "Tools",
+  en: { web: "Websites", contact: "Contact", support: "Support", about: "About", tools: "Tools", cookies: "Cookie choices",
     rights: "A personal, nonprofit project." },
-  zh: { packages: "服务套餐", contact: "联系", support: "支持", about: "关于", all: "查看全部服务", tools: "工具",
+  zh: { web: "网站", contact: "联系", support: "支持", about: "关于", tools: "工具", cookies: "Cookie 选择",
     rights: "个人非营利项目。" },
 };
 
@@ -49,10 +49,9 @@ export default function Footer() {
           </div>
 
           <div className="hs-footer__col">
-            <h4>{c.packages}</h4>
+            <h4>{c.web}</h4>
             <ul>
-              {servicePackages.map((pkg) => <li key={pkg.id}><Link to={`/services/${pkg.slug}`} translate="no">{pkg.name}</Link></li>)}
-              <li><Link to="/services">{c.all}</Link></li>
+              {servicePackages.map((pkg) => <li key={pkg.id}><Link to={`/web/${pkg.slug}`} translate="no">{pkg.name}</Link></li>)}
             </ul>
           </div>
 
@@ -88,10 +87,11 @@ export default function Footer() {
             <h4>{c.about}</h4>
             <ul>
               <li><a href="https://portfolio.hugowishpax.studio/">{t("footer.introduction", "Giới thiệu")}</a></li>
-              <li><Link to="/project">{t("projectsPage.navLabel", "Dự án")}</Link></li>
-              <li><Link to="/faq">{t("navbar.faq", "Hỏi đáp")}</Link></li>
+              <li><Link to="/#works">{t("projectsPage.navLabel", "Dự án")}</Link></li>
+              <li><Link to="/#faq">{t("navbar.faq", "Hỏi đáp")}</Link></li>
               <li><Link to="/terms">{t("footer.terms", "Điều khoản sử dụng")}</Link></li>
-              <li><Link to="/privacy-policy">{t("footer.privacyPolicy", "Chính sách bảo mật")}</Link></li>
+              <li><Link to="/privacy">{t("footer.privacyPolicy", "Chính sách bảo mật")}</Link></li>
+              <li><button type="button" onClick={() => window.dispatchEvent(new CustomEvent("hugo:welcome"))}>{c.cookies}</button></li>
               <li><Link to="/login">{t("navbar.login", "Đăng nhập")}</Link></li>
             </ul>
           </div>

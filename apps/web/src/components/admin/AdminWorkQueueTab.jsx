@@ -6,13 +6,10 @@ import { notify } from "../../lib/notify";
  * Hàng đợi việc chờ người duyệt — toàn hệ thống.
  *
  * Vì sao màn này tồn tại: hồ sơ 360° chỉ trả lời "người NÀY đang chờ gì", mà
- * admin không ngồi mở từng hồ sơ để dò. Trước đó đơn kháng nghị mở khoá và
- * giao dịch JOY bị giữ nằm chờ vô thời hạn chỉ vì không màn hình nào liệt kê.
+ * admin không ngồi mở từng hồ sơ để dò. Trước đó đơn kháng nghị mở khoá nằm chờ vô thời hạn chỉ vì không màn hình nào liệt kê.
  *
  * Xếp CŨ TRƯỚC và hiện rõ số ngày đã chờ: thứ treo lâu nhất là thứ đáng lo
  * nhất, không phải thứ mới nhất.
- *
- * CỐ Ý CHƯA CÓ lịch hẹn và dự án khách hàng — hai phần đó sắp đổi hẳn cấu trúc.
  */
 
 const daysWaiting = (iso) => {
@@ -70,8 +67,6 @@ export default function AdminWorkQueueTab({ onOpenUser }) {
   // Bộ quét gian lận đã có đủ backend + audit từ lâu nhưng CHƯA TỪNG được nối
   // vào màn hình nào, nên chưa ai bấm lần nào. Nó nằm ở đây vì kết quả quét là
   // một dạng việc chờ người quyết, đúng chỗ của hàng đợi.
-  const [risks, setRisks] = useState(null);
-  const [scanning, setScanning] = useState(false);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -97,19 +92,6 @@ export default function AdminWorkQueueTab({ onOpenUser }) {
       notify.error(error.message);
     } finally {
       setBusy("");
-    }
-  };
-
-  const runScan = async () => {
-    setScanning(true);
-    try {
-      const result = await adminBrainApi.runAutoModerationScan();
-      setRisks(result?.flags || result?.risks || []);
-      notify.success(`Quét xong: ${(result?.flags || result?.risks || []).length} dấu hiệu.`);
-    } catch (error) {
-      notify.error(error.message);
-    } finally {
-      setScanning(false);
     }
   };
 
@@ -173,73 +155,6 @@ export default function AdminWorkQueueTab({ onOpenUser }) {
           </Card>
         ))}
       </Section>
-
-      <Section icon="account_balance_wallet" title="Giao dịch JOY bị giữ" items={queue.heldTransfers}
-               empty="Không có giao dịch nào bị giữ.">
-        {queue.heldTransfers.map((tx) => (
-          <Card key={tx._id}
-                title={`${Number(tx.numAmount || 0).toLocaleString("vi-VN")} JOY · ${tx.fromEmail || "?"} → ${tx.toEmail || "?"}`}
-                subtitle={`Mã ${tx.txCode || "—"}${tx.feeAmount ? ` · phí ${Number(tx.feeAmount).toLocaleString("vi-VN")}` : ""}`}
-                since={tx.createdAt}>
-            <button type="button" disabled={!tx.userId || busy === tx._id} className={solid}
-              onClick={() => act(tx._id,
-                () => adminBrainApi.reviewHeldTransfer(tx.userId, tx._id, "release"),
-                `Thả giao dịch ${tx.txCode} cho đi tiếp?`)}>
-              Thả giao dịch
-            </button>
-            <button type="button" disabled={!tx.userId || busy === tx._id} className={ghost}
-              onClick={() => act(tx._id,
-                () => adminBrainApi.reviewHeldTransfer(tx.userId, tx._id, "block"),
-                `Chặn hẳn giao dịch ${tx.txCode}?`, true)}>
-              Chặn
-            </button>
-            {tx.userId ? (
-              <button type="button" className={ghost} onClick={() => onOpenUser?.(tx.userId)}>Mở hồ sơ người gửi</button>
-            ) : null}
-          </Card>
-        ))}
-      </Section>
-
-      <section>
-        <h3 className="mb-3 flex items-center gap-2.5 text-sm font-semibold">
-          <span aria-hidden className="material-symbols-outlined grid size-9 place-items-center rounded-full bg-muted text-[20px] text-foreground">
-            radar
-          </span>
-          Quét rủi ro gian lận
-          <button type="button" onClick={runScan} disabled={scanning}
-            className={`${ghost} ml-auto`}>{scanning ? "Đang quét…" : "Chạy quét"}</button>
-        </h3>
-        {risks === null ? (
-          <p className="text-sm text-muted-foreground">
-            Quét biến động ví và dấu hiệu an ninh bất thường. Chạy khi cần, không tự chạy nền.
-          </p>
-        ) : risks.length === 0 ? (
-          <p className="text-sm text-muted-foreground">Không thấy dấu hiệu bất thường nào.</p>
-        ) : (
-          <div className="space-y-3">
-            {risks.map((r, i) => (
-              <Card key={r.userId || r._id || i} title={r.displayName || r.email || "(không rõ)"}
-                    subtitle={r.reason || r.detail || r.note} since={r.createdAt}>
-                <button type="button" disabled={!r.userId || busy === r.userId} className={ghost}
-                  onClick={() => act(r.userId,
-                    () => adminBrainApi.resolveRiskFlag(r.userId, true, "FREEZE"),
-                    `Đóng băng ví JOY của ${r.email || "người này"}?`, true)}>
-                  Đóng băng ví
-                </button>
-                <button type="button" disabled={!r.userId || busy === r.userId} className={solid}
-                  onClick={() => act(r.userId,
-                    () => adminBrainApi.resolveRiskFlag(r.userId, false, "DISMISS"),
-                    "Bỏ qua cảnh báo này?")}>
-                  Bỏ qua
-                </button>
-                {r.userId ? (
-                  <button type="button" className={ghost} onClick={() => onOpenUser?.(r.userId)}>Mở hồ sơ</button>
-                ) : null}
-              </Card>
-            ))}
-          </div>
-        )}
-      </section>
 
       <Section icon="support_agent" title="Phiếu hỗ trợ đang mở" items={queue.tickets}
                empty="Không có phiếu hỗ trợ nào đang mở.">

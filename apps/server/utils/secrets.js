@@ -20,7 +20,6 @@ function requireSecret(name, devFallback) {
 }
 
 export const JWT_SECRET = requireSecret('JWT_SECRET', 'dev-only-jwt-secret-do-not-deploy');
-export const JOY_QR_SECRET = requireSecret('JOY_QR_SECRET', 'dev-insecure-joy-qr-secret-change-me');
 
 // Google OAuth client id used to validate the `aud` claim of Google ID tokens.
 // Not secret (it ships in the frontend bundle), but must match the frontend's

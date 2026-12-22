@@ -1,6 +1,6 @@
 # Hugo Wishpax Portal
 
-Nền tảng Biolink + chăm sóc sức khỏe tinh thần cho học sinh sinh viên: Bio cá nhân, ví JOY, HugoArcade (game + cờ vua realtime), Companion AI "Bạn Học Đường", cửa hàng tiện ích, thanh toán PayOS, PWA đầy đủ.
+Trang giới thiệu dạng làng Giáng Sinh, một tài khoản dùng chung cho hệ sinh thái Hugo Studio, và các ứng dụng miễn phí cho thành viên. Dự án cá nhân, phi lợi nhuận.
 
 ## Kiến trúc
 
@@ -38,7 +38,7 @@ npm run dev            # Vite (3000) + Node (8099) cùng lúc — chỉ mở loc
 ## Biến môi trường
 
 - `apps/web/.env` — frontend (`VITE_API_URL`, `VITE_GOOGLE_CLIENT_ID`, …). Xem [apps/web/.env.example](apps/web/.env.example).
-- `apps/server/.env` — backend. Xem [apps/server/.env.example](apps/server/.env.example). **Bắt buộc ở production**: `JWT_SECRET`, `JOY_QR_SECRET`, `GOOGLE_CLIENT_ID` — server từ chối khởi động nếu thiếu (xem [apps/server/utils/secrets.js](apps/server/utils/secrets.js)).
+- `apps/server/.env` — backend. Xem [apps/server/.env.example](apps/server/.env.example). **Bắt buộc ở production**: `JWT_SECRET`, `GOOGLE_CLIENT_ID` — server từ chối khởi động nếu thiếu (xem [apps/server/utils/secrets.js](apps/server/utils/secrets.js)).
 - Admin đầu tiên: đặt `ADMIN_SEED_USERNAME` / `ADMIN_SEED_PASSWORD`, khởi động server một lần, rồi xóa khỏi env.
 
 ## Xác thực

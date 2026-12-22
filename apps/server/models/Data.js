@@ -104,7 +104,6 @@ const DataSchema = new mongoose.Schema(
       enableHBot: { type: Boolean, default: true },
       vacationMode: { type: Boolean, default: false },
       allowRegistration: { type: Boolean, default: true },
-      allowBooking: { type: Boolean, default: true },
       primaryColor: { type: String, default: '#3B82F6' },
       alertCrisis: { type: Boolean, default: true },
       autoLockInactive: { type: Boolean, default: false },
@@ -117,9 +116,9 @@ const DataSchema = new mongoose.Schema(
         lastError: { type: String, default: '' },
       },
       globalSeo: {
-        title: { type: String, default: 'Hugo Studio - Professional Bio & Booking Platform' },
-        description: { type: String, default: 'Nền tảng quản lý bio, booking và portfolio chuyên nghiệp cho influencer, freelancer và entrepreneur.' },
-        keywords: { type: String, default: 'Hugo Studio, Tạo bio, Bio page, Booking platform' },
+        title: { type: String, default: 'Hugo Studio - Trang cá nhân và công cụ miễn phí' },
+        description: { type: String, default: 'Dự án cá nhân, phi lợi nhuận: trang giới thiệu bản thân, tiện ích miễn phí và các web nhỏ.' },
+        keywords: { type: String, default: 'Hugo Studio, trang cá nhân, tiện ích miễn phí' },
       }
     }
   },

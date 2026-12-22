@@ -3,7 +3,7 @@
  *
  * Hồ sơ 360° (`adminUserOverview.js`) chỉ trả lời được câu "người NÀY đang chờ
  * gì". Nhưng admin không ngồi mở từng hồ sơ để dò: việc cần một chỗ tự nổi lên.
- * Trước đó đơn kháng nghị mở khoá và giao dịch JOY bị giữ nằm chờ vô thời hạn
+ * Trước đó đơn kháng nghị mở khoá nằm chờ vô thời hạn
  * đơn giản vì không màn hình nào liệt kê chúng.
  *
  * Mỗi mục đều kèm `userId` giải sẵn từ email → Bio, để giao diện gọi thẳng các
@@ -11,10 +11,6 @@
  * Email không còn hồ sơ Bio thì `userId` là null và giao diện chỉ hiện, không
  * cho bấm — thà mất một nút còn hơn bấm nhầm vào người khác.
  *
- * CỐ Ý CHƯA CÓ: lịch hẹn (`Booking`).
- * Chủ dự án sẽ đổi hẳn cấu trúc hai phần đó (chốt 2026-09-23), nên dựng hàng
- * đợi trên schema sắp bỏ là làm công cốc. Thêm lại = thêm một `section()` ở
- * dưới và một khối trong `AdminWorkQueueTab.jsx`.
  */
 
 const loadModel = async (name) => {
@@ -48,19 +44,13 @@ const withUser = (rows, idByEmail, emailField = 'email') =>
   }));
 
 export async function buildWorkQueue({ limit = 50 } = {}) {
-  const [Bio, SecurityAppeal, PendingTransfer, SupportTicket] =
-    await Promise.all(['Bio', 'SecurityAppeal', 'PendingTransfer', 'SupportTicket'].map(loadModel));
+  const [Bio, SecurityAppeal, SupportTicket] =
+    await Promise.all(['Bio', 'SecurityAppeal', 'SupportTicket'].map(loadModel));
 
   const raw = await Promise.all([
     // Kháng nghị mở khoá: người dùng đã gửi ảnh và vị trí, đang chờ một câu trả lời.
     section('appeals', () => (SecurityAppeal
       ? SecurityAppeal.find({ $or: [{ status: 'pending' }, { status: { $exists: false } }] })
-          .sort({ createdAt: 1 }).limit(limit).lean()
-      : [])),
-
-    // Giao dịch JOY bị ví giữ lại. Xếp CŨ TRƯỚC: tiền của người ta đang treo.
-    section('heldTransfers', () => (PendingTransfer
-      ? PendingTransfer.find({ status: { $in: ['pending', 'held', 'review'] } })
           .sort({ createdAt: 1 }).limit(limit).lean()
       : [])),
 
@@ -71,12 +61,11 @@ export async function buildWorkQueue({ limit = 50 } = {}) {
   ]);
 
   const byName = Object.fromEntries(raw.map((r) => [r.name, r]));
-  const emails = raw.flatMap((r) => r.items.flatMap((i) => [i.email, i.fromEmail]));
+  const emails = raw.flatMap((r) => r.items.flatMap((i) => [i.email]));
   const idByEmail = await resolveUserIds(Bio, emails);
 
   const queue = {
     appeals: withUser(byName.appeals.items, idByEmail),
-    heldTransfers: withUser(byName.heldTransfers.items, idByEmail, 'fromEmail'),
     tickets: withUser(byName.tickets.items, idByEmail),
   };
 

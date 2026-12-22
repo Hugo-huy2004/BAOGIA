@@ -3,9 +3,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
-const isPortfolio = process.env.SITE_TARGET === "portfolio";
-const DIST = path.join(ROOT, isPortfolio ? "apps/web/dist-portfolio" : "apps/web/dist");
-const ORIGIN = isPortfolio ? "https://portfolio.hugowishpax.studio" : "https://www.hugowishpax.studio";
+const DIST = path.join(ROOT, "apps/web/dist");
+const ORIGIN = "https://www.hugowishpax.studio";
 const errors = [];
 
 const read = (file) => fs.readFileSync(file, "utf8");
@@ -109,7 +108,7 @@ if (
   errors.push("robots.txt phải khai báo đúng một sitemap trên tên miền www.");
 }
 
-const vercel = JSON.parse(read(path.join(ROOT, isPortfolio ? "apps/web/deploy/portfolio.vercel.json" : "vercel.json")));
+const vercel = JSON.parse(read(path.join(ROOT, "vercel.json")));
 const rewrites = new Map(
   (vercel.rewrites || []).map(({ source, destination }) => [source, destination]),
 );

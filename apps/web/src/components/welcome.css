@@ -1,0 +1,9 @@
+.wl { width: min(400px, calc(100vw - 1.6rem)); margin: auto; padding: 1.7rem 1.6rem 1.5rem; border: 0; border-radius: 26px; background: #fff; color: #1a2150; font-family: "Nunito", "Be Vietnam Pro", system-ui, sans-serif; line-height: 1.55; box-shadow: 0 30px 90px rgb(8 11 40 / .45); }
+.dark .wl { background: #1c2450; color: #fff4dc; }
+.wl[open] { animation: wl-in .45s cubic-bezier(.16, 1, .3, 1); } .wl::backdrop { background: rgb(8 11 40 / .55); } @keyframes wl-in { from { opacity: 0; transform: translateY(18px) scale(.98); } }
+.wl h2 { margin: 0 0 1rem; font: 800 2rem/1.1 "Bricolage Grotesque", "Nunito", sans-serif; letter-spacing: -.02em; } .wl p { margin: 0 0 1.2rem; } .wl a { font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
+.wl button { min-height: 50px; border-radius: 15px; font-weight: 800; transition: background .2s; } .wl :is(a, button):focus-visible { outline: 3px solid #ffb52e; outline-offset: 2px; }
+.wl-langs { display: grid; gap: .5rem; } .wl-langs button { display: flex; align-items: center; justify-content: space-between; padding: 0 1.1rem; font-size: 1.08rem; } .wl :is(.wl-langs, .wl-pair) button { background: #e9ecfa; } .wl :is(.wl-langs, .wl-pair) button:hover { background: #dbe0f7; } .dark .wl :is(.wl-langs, .wl-pair) button { background: #2c3670; } .dark .wl :is(.wl-langs, .wl-pair) button:hover { background: #37428a; }
+.wl-pair { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; } .wl .wl-back { display: inline-flex; align-items: center; gap: .15rem; min-height: 44px; margin: -.7rem 0 0 -.3rem; font-size: .95rem; opacity: .8; }
+@media (max-width: 560px) { .wl { margin-bottom: calc(.8rem + env(safe-area-inset-bottom, 0px)); } }
+@media (prefers-reduced-motion: reduce) { .wl[open] { animation: none; } }

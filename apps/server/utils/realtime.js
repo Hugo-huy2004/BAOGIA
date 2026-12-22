@@ -1,5 +1,5 @@
 // Đẩy một payload JSON tới mọi WebSocket mà một thành viên đang mở.
-// Dùng để trạng thái portal (số dư JOY, duyệt xác minh…) đổi ngay trên màn hình
+// Dùng để trạng thái portal (duyệt xác minh, thông báo…) đổi ngay trên màn hình
 // mà không phải tải lại trang.
 //
 // ponytail: chỉ gửi tại chỗ — Render free chạy một tiến trình nên mọi socket ở

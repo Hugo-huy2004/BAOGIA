@@ -2,8 +2,7 @@
 //
 // Chỉ model trong RESOURCES mới ra được ngoài, và chỉ các trường được kể tên:
 // danh sách trắng chứ không phải danh sách đen, thêm trường mới vào schema
-// không tự lộ. Tiền (joyBalance, sổ JOY) chỉ xem — mọi thay đổi số dư phải đi
-// qua joyService. Ghi bằng doc.save() để hook mã hoá của model (Bio) vẫn chạy.
+// không tự lộ. Ghi bằng doc.save() để hook mã hoá của model (Bio) vẫn chạy.
 import express from 'express';
 import mongoose from 'mongoose';
 import { readdir } from 'node:fs/promises';
@@ -14,29 +13,12 @@ import { logAdminAuditAction } from './adminShared.js';
 const RESOURCES = {
   bios: {
     model: 'Bio', label: 'Thành viên', permission: 'users', ops: 'ru', search: ['email', 'displayName', 'phone'],
-    list: ['email', 'displayName', 'phone', 'joyBalance', 'createdAt'],
-    edit: ['displayName', 'phone', 'headline', 'status', 'starVip', 'isJoyWalletFrozen', 'profilePublic', 'expiresAt'],
+    list: ['email', 'displayName', 'phone', 'createdAt'],
+    edit: ['displayName', 'phone', 'headline', 'status', 'starVip', 'profilePublic', 'expiresAt'],
   },
   'support-tickets': {
     model: 'SupportTicket', label: 'Yêu cầu hỗ trợ', permission: 'support', ops: 'rud', search: ['email', 'fullName', 'issue'],
     list: ['fullName', 'email', 'status', 'createdAt'], edit: ['status', 'adminReply'], show: ['phone', 'issue', 'resolvedAt'],
-  },
-  bookings: {
-    model: 'Booking', label: 'Đặt lịch tư vấn', permission: 'support', ops: 'rud', search: ['email', 'fullName', 'phone'],
-    list: ['fullName', 'email', 'projectType', 'contacted', 'createdAt'], edit: ['contacted', 'notes'],
-    show: ['phone', 'message', 'budget', 'timeline', 'voucherCode'],
-  },
-  packages: {
-    model: 'Package', label: 'Gói dịch vụ', permission: 'commerce', ops: 'crud', search: ['name'],
-    list: ['name', 'duration', 'durationUnit', 'giftCode'], edit: ['name', 'duration', 'durationUnit', 'color', 'giftCode'],
-  },
-  'gift-cards': {
-    model: 'JoyGiftCard', label: 'Thẻ quà JOY', permission: 'commerce', ops: 'r', search: ['code', 'redeemedBy'],
-    list: ['code', 'amount', 'redeemed', 'redeemedBy', 'expiresAt'], show: ['note', 'createdBy', 'redeemedAt'],
-  },
-  'joy-ledger': {
-    model: 'JoyLedger', label: 'Sổ JOY', permission: 'commerce', ops: 'r', search: ['email', 'refId'],
-    list: ['email', 'amount', 'balanceAfter', 'source', 'createdAt'], show: ['description', 'refId'],
   },
   'today-posts': {
     model: 'TodayPost', label: 'Bài Today', permission: 'security', ops: 'rd', search: ['authorEmail', 'text'],
@@ -73,10 +55,10 @@ const models = {};
 const modelOf = async (name) => (models[name] ||= (await import(`../../models/${name}.js`)).default);
 
 // Chủ hệ thống: mọi model còn lại tự thành bảng, cột suy từ schema. Trường bí
-// mật không bao giờ ra ngoài; sổ tiền chỉ xem (đổi số dư phải qua joyService);
+// mật không bao giờ ra ngoài;
 // trò chuyện trị liệu không mở cho ai đọc.
 const HIDDEN_MODELS = new Set(['OAuthToken', 'OAuthAuthorizationCode', 'OAuthClient', 'TelegramState', 'Counter', 'Data']);
-const MONEY_MODELS = new Set(['PendingTransfer', 'StockPosition', 'StockTrade', 'PaymentLink']);
+const MONEY_MODELS = new Set(['PaymentLink']);
 const SECRET_FIELD = /pass|secret|token|hash|otp|pin|cipher|encrypt|salt|(^|\.)iv$|key$|(^|\.)keys?(\.|$)|auth$|account(number|holder)|bank/i;
 const SCALAR = new Set(['String', 'Number', 'Boolean', 'Date', 'ObjectId']);
 

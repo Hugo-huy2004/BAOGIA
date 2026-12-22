@@ -3,7 +3,6 @@ import express from 'express';
 import { buildUserOverview } from '../../services/adminUserOverview.js';
 import crypto from 'crypto';
 import { requireAdmin, invalidateMemberGate } from '../../middleware/authMiddleware.js';
-import { awardJoy } from '../../utils/joyService.js';
 import Bio from '../../models/Bio.js';
 import { logAdminAuditAction } from './adminShared.js';
 
@@ -23,7 +22,7 @@ router.get('/users/search', requireAdmin, async (req, res) => {
         { displayName: searchRegex },
         { phone: searchRegex }
       ]
-    }).select('email displayName avatarUrl joyBalance phone packages').limit(10).lean();
+    }).select('email displayName avatarUrl phone').limit(10).lean();
 
     res.json({ success: true, data: users });
   } catch (error) {
@@ -38,7 +37,6 @@ router.get('/users/search', requireAdmin, async (req, res) => {
 router.get('/users/:id/details', requireAdmin, async (req, res) => {
   try {
     const Bio = (await import('../../models/Bio.js')).default;
-    const JoyLedger = (await import('../../models/JoyLedger.js')).default;
     const SecurityEvent = (await import('../../models/SecurityEvent.js')).default;
     const SupportTicket = (await import('../../models/SupportTicket.js')).default;
 
@@ -48,8 +46,7 @@ router.get('/users/:id/details', requireAdmin, async (req, res) => {
     }
     const bio = bioDoc.toObject({ getters: true });
 
-    const [joyLedger, tickets, securityCount] = await Promise.all([
-      JoyLedger.find({ email: bio.email }).sort({ createdAt: -1 }).limit(20).lean(),
+    const [tickets, securityCount] = await Promise.all([
       SupportTicket.find({ email: bio.email }).sort({ createdAt: -1 }).limit(10).lean(),
       SecurityEvent.countDocuments({ emailHash: crypto.createHash('sha256').update(bio.email).digest('hex') })
     ]);
@@ -57,7 +54,6 @@ router.get('/users/:id/details', requireAdmin, async (req, res) => {
     res.json({
       success: true,
       bio,
-      joyLedger,
       tickets,
       securityCount
     });
@@ -123,38 +119,11 @@ router.post('/users/:id/appeal/:appealId', requireAdmin, async (req, res) => {
   }
 });
 
-// POST /admin/users/:id/held-transfer/:txId — thả hoặc chặn một giao dịch bị giữ.
-// Ví giữ giao dịch đáng ngờ lại chờ người duyệt, nhưng chưa có ai duyệt được.
-router.post('/users/:id/held-transfer/:txId', requireAdmin, async (req, res) => {
-  try {
-    const { decision, note } = req.body || {};
-    if (!['release', 'block'].includes(decision)) {
-      return res.status(400).json({ error: 'decision phải là release hoặc block' });
-    }
-    // Trước 31/10/2026 nhánh này ghi trạng thái ngoài enum (released/blocked) nên
-    // luôn 500, và "release" chưa từng chuyển tiền. Giờ đi chung một cửa với
-    // Telegram và chính chủ (services/transferHold.js).
-    const { decideHeldTransfer } = await import('../../services/transferHold.js');
-    const result = await decideHeldTransfer({ _id: req.params.txId }, {
-      approve: decision === 'release', decidedBy: req.admin?.username || req.admin?.email || 'admin',
-    });
-    if (!result.ok) return res.status(409).json({ error: result.error });
-    const tx = result.pending;
-
-    await logAdminAuditAction(req, `held_transfer_${decision}`, null, tx.fromEmail,
-      `Giao dịch bị giữ: ${decision}`, { txCode: tx.txCode, amount: tx.numAmount, note });
-    res.json({ success: true, status: tx.status });
-  } catch (err) {
-    console.error('[admin] held transfer:', err);
-    res.status(500).json({ error: err.message });
-  }
-});
-
 // PUT /admin/users/:id/update-profile - Chỉnh sửa thông tin hồ sơ & Gia hạn ngày hết hạn (expiresAt)
 router.put('/users/:id/update-profile', requireAdmin, async (req, res) => {
   try {
     const {
-      displayName, headline, phone, address, jobTitle, education, expiresAt, addDays, joyDenom,
+      displayName, headline, phone, address, jobTitle, education, expiresAt, addDays,
       countryCode, adminArea, locality, exactAddress, verifiedLatitude, verifiedLongitude,
       locationVerifiedAt,
       birthDay, birthMonth, birthYear, birthday, language, contactEmail, bio: bioText, avatarUrl,
@@ -184,7 +153,6 @@ router.put('/users/:id/update-profile', requireAdmin, async (req, res) => {
       bio.locationAccuracy = 0;
       bio.locationGeocode = '';
     }
-    if (joyDenom !== undefined) bio.joyDenom = joyDenom;
     // Ảnh đại diện: data:image → tải lên Cloudinary (thay ảnh cũ), '' → xoá.
     // Admin được vượt khoá chống giả mạo (antiDeepfakeLock) — khoá đó chặn kẻ
     // chiếm tài khoản đổi ảnh, không chặn người kiểm duyệt gỡ ảnh vi phạm.
@@ -231,7 +199,7 @@ router.put('/users/:id/update-profile', requireAdmin, async (req, res) => {
     if (bio.isModified('phone') && bio.phone && await Bio.exists({ phone: bio.phone, _id: { $ne: bio._id } })) {
       return res.status(409).json({ error: 'Số điện thoại này đã thuộc một tài khoản khác.' });
     }
-    const memberGateChanged = [joyDenom, countryCode, adminArea, locality, exactAddress, verifiedLatitude, verifiedLongitude, locationVerifiedAt, birthDay, birthMonth, birthYear, language].some((value) => value !== undefined);
+    const memberGateChanged = [countryCode, adminArea, locality, exactAddress, verifiedLatitude, verifiedLongitude, locationVerifiedAt, birthDay, birthMonth, birthYear, language].some((value) => value !== undefined);
 
     // Gia hạn là quyền của admin (04/11/2026): cổng thành viên chỉ đọc expiresAt.
     const setAccessUntil = (date) => { bio.expiresAt = date; };
@@ -277,183 +245,6 @@ router.put('/users/:id/update-profile', requireAdmin, async (req, res) => {
     });
   } catch (err) {
     console.error('Error updating user profile & expiration:', err);
-    res.status(500).json({ error: err.message });
-  }
-});
-
-// POST /admin/users/:id/adjust-joy - Điều chỉnh số dư JOY (Cộng/Trừ) trực tiếp theo đơn vị
-router.post('/users/:id/adjust-joy', requireAdmin, async (req, res) => {
-  try {
-    const { amount, description, unit = 'JOY' } = req.body;
-    const rawNum = Number(amount);
-    if (!rawNum || isNaN(rawNum)) {
-      return res.status(400).json({ error: 'Số lượng JOY không hợp lệ' });
-    }
-
-    let multiplier = 1;
-    if (unit === 'kJOY') multiplier = 1000;
-    if (unit === 'MJOY') multiplier = 1000000;
-
-    const baseJoyAmount = Math.round(rawNum * multiplier);
-    if (!baseJoyAmount) {
-      return res.status(400).json({ error: 'Số lượng quy đổi bằng 0' });
-    }
-
-    const Bio = (await import('../../models/Bio.js')).default;
-    const bio = await Bio.findById(req.params.id);
-    if (!bio) {
-      return res.status(404).json({ error: 'Không tìm thấy người dùng' });
-    }
-
-    const unitTag = unit !== 'JOY' ? ` (${rawNum > 0 ? '+' : ''}${rawNum} ${unit})` : '';
-    const desc = description ? `${description}${unitTag}` : `Admin điều chỉnh số dư JOY${unitTag}`;
-    const updatedBio = await awardJoy(bio.email, baseJoyAmount, 'admin_adjustment', desc);
-
-    bio.history.push({
-      type: 'info',
-      icon: 'account_balance_wallet',
-      title: 'Số dư JOY thay đổi bởi Admin',
-      detail: `${baseJoyAmount > 0 ? '+' : ''}${baseJoyAmount.toLocaleString()} JOY (${desc})`,
-      timestamp: new Date()
-    });
-    if (bio.history.length > 50) bio.history = bio.history.slice(bio.history.length - 50);
-    await bio.save();
-
-    logAdminAuditAction(req, 'ADJUST_JOY', bio._id, bio.email, desc, {
-      rawNum,
-      unit,
-      baseJoyAmount,
-      newBalance: updatedBio.joyBalance
-    });
-
-    res.json({
-      success: true,
-      message: `Đã ${baseJoyAmount > 0 ? 'cộng' : 'trừ'} ${Math.abs(baseJoyAmount).toLocaleString()} JOY cho ${bio.displayName}`,
-      newBalance: updatedBio.joyBalance,
-      baseJoyAmount
-    });
-  } catch (err) {
-    console.error('Error adjusting user JOY:', err);
-    res.status(500).json({ error: err.message || 'Lỗi khi điều chỉnh JOY' });
-  }
-});
-
-// GET /admin/users/:id/joy-reconciliation - Kiểm tra đối soát số dư JOY với tổng sổ cái JoyLedger
-router.get('/users/:id/joy-reconciliation', requireAdmin, async (req, res) => {
-  try {
-    const Bio = (await import('../../models/Bio.js')).default;
-    const { reconcileJoyBalance } = await import('../../utils/joyService.js');
-    const bio = await Bio.findById(req.params.id).lean();
-    if (!bio) return res.status(404).json({ error: 'Không tìm thấy người dùng' });
-
-    const recon = await reconcileJoyBalance(bio.email, false);
-    res.json({ success: true, reconciliation: recon });
-  } catch (err) {
-    console.error('Error checking JOY reconciliation:', err);
-    res.status(500).json({ error: err.message });
-  }
-});
-
-// POST /admin/users/:id/reconcile-joy - Khôi phục & Đồng bộ hóa chuẩn số dư Ví JOY theo Sổ cái
-router.post('/users/:id/reconcile-joy', requireAdmin, async (req, res) => {
-  try {
-    const Bio = (await import('../../models/Bio.js')).default;
-    const { reconcileJoyBalance } = await import('../../utils/joyService.js');
-    const bio = await Bio.findById(req.params.id);
-    if (!bio) return res.status(404).json({ error: 'Không tìm thấy người dùng' });
-
-    const userEmail = bio.email || bio.contactEmail || bio._id;
-    const recon = await reconcileJoyBalance(userEmail, true);
-
-    logAdminAuditAction(req, 'RECONCILE_JOY', bio._id, bio.email, `Đồng bộ chuẩn hóa Ví JOY từ ${recon.currentBalance} thành ${recon.totalLedgerSum} JOY`, {
-      oldBalance: recon.currentBalance,
-      newBalance: recon.totalLedgerSum,
-      drift: recon.drift
-    });
-
-    res.json({
-      success: true,
-      message: `Đã đối soát và đồng bộ chuẩn hóa số dư ${recon.totalLedgerSum.toLocaleString()} JOY cho ${bio.displayName}`,
-      reconciliation: recon
-    });
-  } catch (err) {
-    console.error('Error executing JOY reconciliation:', err);
-    res.status(500).json({ error: err.message });
-  }
-});
-
-// POST /admin/users/:id/send-voucher - Gửi tặng Voucher / JOY quà tặng kèm Tự động dịch sang ngôn ngữ thành viên
-router.post('/users/:id/send-voucher', requireAdmin, async (req, res) => {
-  try {
-    const { voucherCode, joyReward, message } = req.body;
-    const Bio = (await import('../../models/Bio.js')).default;
-    const { awardJoy } = await import('../../utils/joyService.js');
-    const { sendAdminLetter, escapeHtml } = await import('../../services/emailService.js');
-
-    const bio = await Bio.findById(req.params.id);
-    if (!bio) return res.status(404).json({ error: 'Không tìm thấy người dùng' });
-
-    let giftJoy = Number(joyReward) || 0;
-    if (giftJoy > 0) {
-      await awardJoy(bio.email, giftJoy, 'admin_voucher', `Nhận Voucher Quà Tặng Admin (${voucherCode || 'GIFT-VOUCHER'})`);
-    }
-
-    const lang = (bio.preferredLanguage || bio.countryCode || 'vi').toLowerCase();
-    
-    // Auto-translation dictionary for voucher notification emails
-    const translations = {
-      en: {
-        subject: `🎁 You've Received a Special JOY Voucher (${voucherCode || 'GIFT-VOUCHER'})`,
-        greeting: `Hello ${bio.displayName || 'Member'},`,
-        body: `You have received a special voucher/gift from Hugo Studio Admin!`,
-        giftText: giftJoy > 0 ? `Gift JOY Awarded: +${giftJoy.toLocaleString()} JOY` : '',
-        msgLabel: `Message from Admin:`
-      },
-      ja: {
-        subject: `🎁 特別なJOYバウチャーを受け取りました (${voucherCode || 'GIFT-VOUCHER'})`,
-        greeting: `こんにちは ${bio.displayName || '会員様'},`,
-        body: `Hugo Studio Adminより特別なバウチャー/ギフトが贈られました！`,
-        giftText: giftJoy > 0 ? `付与されたJOY: +${giftJoy.toLocaleString()} JOY` : '',
-        msgLabel: `管理者からのメッセージ:`
-      },
-      ko: {
-        subject: `🎁 특별한 JOY 바우처를 받으셨습니다 (${voucherCode || 'GIFT-VOUCHER'})`,
-        greeting: `안녕하세요 ${bio.displayName || '회원님'},`,
-        body: `Hugo Studio Admin으로부터 특별한 바우처/선물을 받으셨습니다!`,
-        giftText: giftJoy > 0 ? `지급된 JOY: +${giftJoy.toLocaleString()} JOY` : '',
-        msgLabel: `관리자 메시지:`
-      },
-      vi: {
-        subject: `Bạn đã nhận được Voucher JOY Đặc biệt (${voucherCode || 'GIFT-VOUCHER'})`,
-        greeting: `Chào ${bio.displayName || 'Thành viên'},`,
-        body: `Bạn đã nhận được voucher/quà tặng đặc biệt từ Ban Quản Trị Hugo Studio!`,
-        giftText: giftJoy > 0 ? `JOY Tặng kèm: +${giftJoy.toLocaleString()} JOY` : '',
-        msgLabel: `Thông điệp từ Admin:`
-      }
-    };
-
-    const t = translations[lang] || translations.vi;
-    const finalSubject = t.subject;
-    const emailHtml = `
-        <p style="margin:0;">${escapeHtml(t.greeting)}</p>
-        <p>${escapeHtml(t.body)}</p>
-        ${giftJoy > 0 ? `<p style="margin:16px 0;padding:14px 16px;background:#f1f6ff;border:1px solid #cfe0ff;border-radius:12px;font-size:17px;font-weight:800;color:#0b1220;">${escapeHtml(t.giftText)}</p>` : ''}
-        ${message ? `<p style="padding:14px 16px;background:#f6f7f9;border-radius:10px;"><strong>${escapeHtml(t.msgLabel)}</strong><br>${escapeHtml(message)}</p>` : ''}`;
-
-    const mail = await sendAdminLetter(bio.email, finalSubject, emailHtml);
-
-    logAdminAuditAction(req, 'SEND_VOUCHER', bio._id, bio.email, `Gửi Voucher "${voucherCode || 'GIFT'}" (+${giftJoy} JOY) cho ${bio.displayName} (Tự động dịch: ${lang.toUpperCase()})`);
-
-    // JOY đã cộng ở trên; email hỏng thì vẫn báo rõ để admin biết người nhận chưa có thư.
-    res.json({
-      success: true,
-      emailSent: Boolean(mail?.success),
-      message: mail?.success
-        ? `Đã gửi voucher và ${giftJoy > 0 ? `tặng +${giftJoy.toLocaleString()} JOY` : ''} cho ${bio.displayName} (Đã dịch tự động sang ${lang.toUpperCase()})`
-        : `${giftJoy > 0 ? `Đã tặng +${giftJoy.toLocaleString()} JOY cho ${bio.displayName}, nhưng ` : ''}email voucher CHƯA gửi được: ${mail?.error || 'không rõ lỗi'}`,
-    });
-  } catch (err) {
-    console.error('Error sending voucher to user:', err);
     res.status(500).json({ error: err.message });
   }
 });
@@ -515,37 +306,6 @@ router.post('/users/:id/send-email', requireAdmin, async (req, res) => {
     });
   } catch (err) {
     console.error('Error sending direct email to user:', err);
-    res.status(500).json({ error: err.message });
-  }
-});
-
-// POST /admin/users/:id/toggle-wallet-freeze - Đóng băng / Mở đóng băng Ví JOY
-router.post('/users/:id/toggle-wallet-freeze', requireAdmin, async (req, res) => {
-  try {
-    const Bio = (await import('../../models/Bio.js')).default;
-    const bio = await Bio.findById(req.params.id);
-    if (!bio) return res.status(404).json({ error: 'Không tìm thấy người dùng' });
-
-    bio.isJoyWalletFrozen = !bio.isJoyWalletFrozen;
-    bio.history.push({
-      type: bio.isJoyWalletFrozen ? 'warning' : 'info',
-      icon: 'ac_unit',
-      title: bio.isJoyWalletFrozen ? 'Ví JOY bị đóng băng' : 'Mở đóng băng Ví JOY',
-      detail: bio.isJoyWalletFrozen ? 'Ví JOY đã bị Admin tạm thời đóng băng kiểm soát.' : 'Admin đã mở đóng băng Ví JOY.',
-      timestamp: new Date()
-    });
-    if (bio.history.length > 50) bio.history = bio.history.slice(bio.history.length - 50);
-    await bio.save();
-
-    logAdminAuditAction(req, 'TOGGLE_WALLET_FREEZE', bio._id, bio.email, `${bio.isJoyWalletFrozen ? 'Đóng băng' : 'Mở đóng băng'} Ví JOY của ${bio.displayName}`);
-
-    res.json({
-      success: true,
-      isJoyWalletFrozen: bio.isJoyWalletFrozen,
-      message: `Đã ${bio.isJoyWalletFrozen ? 'đóng băng' : 'mở đóng băng'} Ví JOY của ${bio.displayName}`
-    });
-  } catch (err) {
-    console.error('Error toggling wallet freeze:', err);
     res.status(500).json({ error: err.message });
   }
 });

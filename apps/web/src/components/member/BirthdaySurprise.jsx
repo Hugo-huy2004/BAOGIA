@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 
 // mode="day": đúng ngày sinh. mode="month": lượt đầu tiên trong tháng sinh,
-// dùng làm lời chúc mở màn trước vòng quay quà năm.
+// dùng làm lời chúc mở màn.
 export default function BirthdaySurprise({ displayName, onClose, mode = "day" }) {
   const { t } = useTranslation();
   const canvasRef = useRef(null);

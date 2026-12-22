@@ -5,7 +5,7 @@
 //      được, chỉ chọn trong đúng danh sách này.
 //
 // Vì sao cần hàng rào: quản gia giờ dịch tiếng người thành lệnh thật (dặn
-// "khoá ví thằng abc lại" là ra lệnh `Khóa ví abc@...`). Nếu tin AI vô điều
+// "khoá tài khoản abc lại" là ra lệnh `Khóa tài khoản abc@...`). Nếu tin AI vô điều
 // kiện thì một câu chữ lạ cũng thành lệnh chạy trên dữ liệu thật. Ở đây lệnh
 // AI đề xuất phải KHỚP TUYỆT ĐỐI một mẫu dưới đây mới được hiện nút xác nhận,
 // và mẫu nào `danger: true` thì luôn phải Boss bấm nút mới chạy — đúng luật
@@ -15,38 +15,20 @@ import crypto from 'node:crypto';
 
 const EMAIL = String.raw`[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}`;
 
-// Đơn vị JOY theo nước (xem docs/JOY denominations). Route webhook import lại
-// hằng này thay vì giữ bản sao thứ hai — thêm đơn vị mới chỉ phải sửa một chỗ.
-export const DENOM_PATTERN = 'joy|xu|điểm|diem|gem|gold|joyka|joyve|joyra|joyse|joymi|joyti|joyzo|joylu|kavo|velu|rami|sela|mira|tinu|zoma|luno';
-
 // `danger: true` = có ghi vào dữ liệu thật (tiền, khoá, danh tính, gửi đi cho
 // người dùng). Những lệnh này AI chỉ được ĐỀ XUẤT, Boss bấm nút mới chạy.
 export const COMMANDS = [
   {
     id: 'check', danger: false, group: 'Thành viên',
     syntax: 'Kiểm tra <email>', example: 'Kiểm tra an@gmail.com',
-    desc: 'Hồ sơ đầy đủ: ví, đơn vị tiền, trạng thái khoá, phiên đăng nhập',
+    desc: 'Hồ sơ đầy đủ: trạng thái khoá, phiên đăng nhập, hạn dùng',
     pattern: new RegExp(`^(?:kiểm tra|kiem tra|info|tra cứu|tra cuu)\\s+${EMAIL}$`, 'i'),
   },
   {
     id: 'filter', danger: false, group: 'Thành viên',
-    syntax: 'Lọc <từ khoá>', example: 'Lọc ví trống',
-    desc: 'Tìm thành viên theo tên, email, slug hoặc tiêu chí (ví trống, khoá ví…)',
+    syntax: 'Lọc <từ khoá>', example: 'Lọc bị khóa',
+    desc: 'Tìm thành viên theo tên, email, slug hoặc tiêu chí (mới nhất, bị khóa…)',
     pattern: new RegExp('^(?:lọc|loc|bộ lọc|bo loc|filter|tìm|tim|tìm kiếm|tim kiem)\\s+.{2,}$', 'i'),
-  },
-  {
-    id: 'joy', danger: true, group: 'Ví JOY',
-    syntax: 'Cộng|Trừ|Gửi <số> <đơn vị> cho <email>', example: 'Cộng 500 kavo cho an@gmail.com',
-    desc: 'Cộng hoặc trừ JOY, hiểu đơn vị riêng của từng tài khoản',
-    pattern: new RegExp(
-      `^(?:gửi|cộng|tặng|thưởng|trừ|chuyển)\\s+(?:(?:đến|cho|vào|của)?\\s*${EMAIL}\\s+[+-]?\\d+(?:[.,]\\d+)?\\s*(?:${DENOM_PATTERN})?`
-      + `|[+-]?\\d+(?:[.,]\\d+)?\\s*(?:${DENOM_PATTERN})?\\s+(?:đến|cho|vào|của)?\\s*${EMAIL})$`, 'i'),
-  },
-  {
-    id: 'wallet_lock', danger: true, group: 'Ví JOY',
-    syntax: 'Khóa ví|Mở khóa ví <email>', example: 'Khóa ví an@gmail.com',
-    desc: 'Đóng băng ví: không tiêu, không nhận, không chuyển',
-    pattern: new RegExp(`^(?:khóa ví|mở khóa ví|khoa vi|mo khoa vi)\\s+${EMAIL}$`, 'i'),
   },
   {
     id: 'account_lock', danger: true, group: 'An ninh',
@@ -87,7 +69,7 @@ export const COMMANDS = [
   {
     id: 'report', danger: false, group: 'Hệ thống',
     syntax: 'Báo cáo', example: 'Báo cáo',
-    desc: 'Tổng quan: số thành viên, ticket chờ, ví đóng băng, bảo trì',
+    desc: 'Tổng quan: số thành viên, ticket chờ, bảo trì',
     pattern: /^(?:báo cáo|bao cao|briefing|status)$/i,
   },
   {
@@ -149,7 +131,7 @@ export function helpScreen() {
   const body = [...groups.entries()].map(([group, list]) => (
     `<b>${group}</b>\n${list.map((c) => `• <code>${c.syntax}</code>${c.danger ? ' 🔒' : ''}\n   <i>${c.desc}</i>`).join('\n')}`
   )).join('\n\n');
-  return `🤖 <b>QUẢN GIA HUGO LÀM ĐƯỢC GÌ</b>\n\n${body}\n\n🔒 <i>= việc có ghi dữ liệu, luôn hỏi Boss trước khi chạy.</i>\n\n💬 <i>Không nhớ cú pháp cũng không sao — cứ nói bằng tiếng thường ("khoá ví thằng an lại giúp anh"), em dịch ra lệnh rồi đưa nút để Boss duyệt.</i>`;
+  return `🤖 <b>QUẢN GIA HUGO LÀM ĐƯỢC GÌ</b>\n\n${body}\n\n🔒 <i>= việc có ghi dữ liệu, luôn hỏi Boss trước khi chạy.</i>\n\n💬 <i>Không nhớ cú pháp cũng không sao — cứ nói bằng tiếng thường ("khoá tài khoản của an lại"), em dịch ra lệnh rồi đưa nút để Boss duyệt.</i>`;
 }
 
 // ─── LỆNH AI ĐỀ XUẤT, CHỜ BOSS BẤM NÚT ───────────────────────────────────────
@@ -173,8 +155,8 @@ export async function stashCommand(command, kind = 'pending', ttlMs = PENDING_TT
 
 // Dùng MỘT LẦN: Telegram gửi lại callback khi mạng chập chờn, và Boss bấm hai
 // cái liên tiếp là chuyện thường. `findOneAndDelete` là thao tác nguyên tử —
-// hai lần bấm song song thì chỉ một lần lấy được câu lệnh, nên "Cộng 500 JOY"
-// không bao giờ thành 1000.
+// hai lần bấm song song thì chỉ một lần lấy được câu lệnh, nên một
+// lệnh không bao giờ chạy hai lần.
 export async function takeCommand(id, kind = 'pending') {
   const TelegramState = (await import('../models/TelegramState.js')).default;
   const doc = await TelegramState.findOneAndDelete({ key: `${kind}:${id}` }).lean();
@@ -196,19 +178,10 @@ export function inverseCommand(command, before = {}) {
   const value = String(command || '').trim();
   const m = (re) => value.match(re);
 
-  // Định tuyến theo danh mục, KHÔNG đoán qua từ đầu: "Gửi thông báo…" và "Gửi
-  // 500 joy…" đều mở đầu bằng "Gửi" nhưng nghịch đảo khác hẳn nhau (một cái
-  // không đảo được). Nhầm hai cái là hoàn tác ra một lệnh vô nghĩa.
+  // Định tuyến theo danh mục, KHÔNG đoán qua từ đầu: nhầm hai
+  // lệnh gần giống nhau là hoàn tác ra một lệnh vô nghĩa.
   const cmd = findCommand(value);
   if (!cmd) return null;
-
-  if (cmd.id === 'joy') {
-    const joy = m(/^(gửi|cộng|tặng|thưởng|trừ|chuyển)\s+(.*)$/i);
-    return `${/^trừ$/i.test(joy[1]) ? 'Cộng' : 'Trừ'} ${joy[2]}`;
-  }
-
-  const wallet = m(/^(khóa ví|mở khóa ví|khoa vi|mo khoa vi)\s+(\S+)$/i);
-  if (wallet) return `${/^(khóa ví|khoa vi)$/i.test(wallet[1]) ? 'Mở khóa ví' : 'Khóa ví'} ${wallet[2]}`;
 
   const acc = m(/^(khóa tài khoản|khoa tai khoan|mở tài khoản|mo tai khoan)\s+(\S+)$/i);
   if (acc) return `${/^(khóa tài khoản|khoa tai khoan)$/i.test(acc[1]) ? 'Mở tài khoản' : 'Khóa tài khoản'} ${acc[2]}`;

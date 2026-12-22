@@ -39,10 +39,10 @@ const SAVINGS = [
   },
   {
     icon: "apps",
-    title: "Gộp các trang tài khoản về 1, mở ra mới gọi",
+    title: "Gộp các trang tài khoản về 1",
     detail:
-      "Thẻ thành viên, chuyển JOY, mã QR, điểm danh, lịch sử, radio, trò chơi và cài đặt nằm chung một trang. "
-      + "Mã QR, điểm danh và lịch sử để gập lại — không mở thì không tốn lượt gọi nào, mở ra thì đúng một lượt.",
+      "Thẻ thành viên, thông tin cá nhân, radio, trò chơi và cài đặt nằm chung một trang, "
+      + "mở ra chỉ gọi máy chủ đúng một lượt.",
   },
   {
     icon: "recycling",
@@ -67,7 +67,7 @@ const SAVINGS = [
   },
 ];
 
-const KEPT = "Giữ nguyên: bản tin đầy đủ, đọc toàn văn bài báo, Hugo Radio, chuyển JOY, thẻ thành viên.";
+const KEPT = "Giữ nguyên: bản tin đầy đủ, đọc toàn văn bài báo, Hugo Radio, thẻ thành viên.";
 
 /**
  * Ô bật/tắt chế độ Bảo vệ môi trường, đặt cuối trang Cài đặt.

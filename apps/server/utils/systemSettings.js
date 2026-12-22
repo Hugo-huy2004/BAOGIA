@@ -6,7 +6,7 @@ import { clearCache, fetchWithCache } from './cacheHelper.js';
  * Admin bật/tắt ở Trung Tâm Điều Khiển; thêm công tắc mới thì thêm vào đây
  * VÀ thêm chỗ đọc nó — công tắc không ai đọc là công tắc giả.
  */
-export const SWITCHES = ['maintenanceMode', 'vacationMode', 'allowRegistration', 'allowBooking'];
+export const SWITCHES = ['maintenanceMode', 'vacationMode', 'allowRegistration'];
 
 export const getSystemSettings = () => fetchWithCache('system_settings', 15000, async () =>
   (await Data.findOne({ userId: 'default' }, 'systemSettings').lean())?.systemSettings || {});

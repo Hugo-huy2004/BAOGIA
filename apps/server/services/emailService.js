@@ -58,7 +58,7 @@ const LETTER_RULES = [
   'Đây là thư chính thức của Ban Quản trị Hugo Studio, gửi từ tên miền @hugowishpax.studio. Thư mạo danh không đến từ tên miền này.',
   'Hugo Studio KHÔNG BAO GIỜ yêu cầu mật khẩu, mã OTP, mã PIN hay chuyển tiền qua email.',
   'Nội dung thư dành riêng cho người nhận. Nếu nhận nhầm, xin vui lòng xoá thư và báo lại cho chúng tôi.',
-  `Quyền và nghĩa vụ của hai bên theo ${link(`${SITE_URL}/terms`, 'Điều khoản sử dụng')} và ${link(`${SITE_URL}/privacy-policy`, 'Chính sách quyền riêng tư')}.`,
+  `Quyền và nghĩa vụ của hai bên theo ${link(`${SITE_URL}/terms`, 'Điều khoản sử dụng')} và ${link(`${SITE_URL}/privacy`, 'Chính sách quyền riêng tư')}.`,
   `Mọi phản hồi về thư này gửi về ${link(`mailto:${SUPPORT_EMAIL()}`, SUPPORT_EMAIL())} — được ghi nhận và trả lời trong 3 ngày làm việc.`,
 ];
 
@@ -118,7 +118,7 @@ export function brandEmail({
     </tr></table>
   </td></tr>
   <tr><td style="padding:18px 32px 30px;font-size:12.5px;line-height:1.6;color:#5f6368;">
-    ${link(`${SITE_URL}/support-request`, '<b>Trung tâm hỗ trợ</b>', '#1a56db')} • ${link(`${SITE_URL}/terms`, '<b>Điều khoản</b>', '#1a56db')} • ${link(`${SITE_URL}/privacy-policy`, '<b>Quyền riêng tư</b>', '#1a56db')}<br>
+    ${link(`${SITE_URL}/support`, '<b>Trung tâm hỗ trợ</b>', '#1a56db')} • ${link(`${SITE_URL}/terms`, '<b>Điều khoản</b>', '#1a56db')} • ${link(`${SITE_URL}/privacy`, '<b>Quyền riêng tư</b>', '#1a56db')}<br>
     <span style="display:inline-block;margin-top:8px;">${e(reason)}</span><br>
     <span style="display:inline-block;margin-top:8px;">© ${year} Hugo Studio · dự án cá nhân phi lợi nhuận · ${e(SITE_HOST)}</span>
   </td></tr>

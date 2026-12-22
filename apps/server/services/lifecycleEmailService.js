@@ -16,7 +16,7 @@ export async function sendWelcomeEmail(email) {
   return sendCustomEmail(email, 'Chào mừng bạn đến với Hugo Studio', brandEmail({
     eyebrow: 'Tài khoản đã sẵn sàng',
     title: `Chào mừng ${name} đến với Hugo Studio`,
-    body: '<p style="margin:0;">Thông báo của bạn đã bật. Từ giờ, mọi tin quan trọng — bảo mật, biến động ví JOY, kết quả hồ sơ — sẽ đến ngay trên máy của bạn. Bio, công cụ học tập và các ứng dụng thành viên luôn sẵn sàng để bạn quay lại đúng lúc cần.</p>',
+    body: '<p style="margin:0;">Thông báo của bạn đã bật. Từ giờ, mọi tin quan trọng — bảo mật, kết quả hồ sơ — sẽ đến ngay trên máy của bạn. Bio, công cụ học tập và các ứng dụng thành viên luôn sẵn sàng để bạn quay lại đúng lúc cần.</p>',
     cta: { label: 'Mở Hugo Studio', href: `${APP_URL}/member` },
     reason: 'Thư tài khoản gửi một lần khi bạn kích hoạt thông báo Hugo Studio.',
   }));

@@ -1,6 +1,6 @@
 /**
- * Nguồn DUY NHẤT của mục "Dự án": khối nổi bật ở /introduction, trang
- * /project và từng trang /project/:slug đều đọc từ đây. Thêm dự án = thêm một
+ * Nguồn DUY NHẤT của mục "Dự án": trang chủ (/#works)
+ * và từng trang /project/:slug đều đọc từ đây. Thêm dự án = thêm một
  * phần tử, không sửa trang nào cả.
  *
  * Ảnh nằm ở `public/project-screenshots/<id>/*.webp` — chụp thật từ site đang
@@ -46,7 +46,7 @@ export const projects = [
     urlLabel: "hugowishpax.studio",
     stack: ["React", "Vite", "Tailwind", "Node.js", "MongoDB", "WebSocket", "PWA", "Capacitor"],
     techNote:
-      "Trình duyệt viết bằng React với Vite và Tailwind. Máy chủ là Node.js với MongoDB, thêm WebSocket cho ví điểm và thông báo tức thời. Capacitor đóng gói khi cần một bản chạy như ứng dụng gốc. Không dựng trên nền tảng có sẵn nào — chọn như vậy vì mọi thứ dùng chung một lớp định danh, mà lớp đó phải do mình kiểm soát.",
+      "Trình duyệt viết bằng React với Vite và Tailwind. Máy chủ là Node.js với MongoDB, thêm WebSocket cho thông báo tức thời. Capacitor đóng gói khi cần một bản chạy như ứng dụng gốc. Không dựng trên nền tảng có sẵn nào — chọn như vậy vì mọi thứ dùng chung một lớp định danh, mà lớp đó phải do mình kiểm soát.",
     // KHÔNG đếm số app / game ở đây: con số đổi theo tháng, viết vào là sai ngay
     // lần ra mắt sau. Nói về cách hệ thống được dựng, không nói về kích thước.
     summary:
@@ -60,7 +60,7 @@ export const projects = [
       {
         title: "Nên phải có một cái khung",
         body:
-          "Thay vì làm thêm sản phẩm rời, phần được dựng trước là cái khung: một lớp định danh, một ví điểm, một kênh thông báo thời gian thực, một bộ vỏ giao diện dùng chung. Từ đó trở đi, thêm một ứng dụng mới là thêm nội dung vào khung, không phải dựng lại từ móng.",
+          "Thay vì làm thêm sản phẩm rời, phần được dựng trước là cái khung: một lớp định danh, một kênh thông báo thời gian thực, một bộ vỏ giao diện dùng chung. Từ đó trở đi, thêm một ứng dụng mới là thêm nội dung vào khung, không phải dựng lại từ móng.",
       },
       {
         title: "Cài về máy, không qua chợ ứng dụng",
@@ -77,7 +77,7 @@ export const projects = [
       "Hệ thống vẫn lớn lên mỗi tuần. Phần đáng kể nhất không phải thứ nhìn thấy trên màn hình, mà là cái khung bên dưới — thứ khiến ứng dụng thứ mười tốn ít công hơn ứng dụng thứ nhất.",
     shots: [
       { src: "apps", caption: "Lưới ứng dụng — Một cổng vào duy nhất cho toàn bộ hệ sinh thái." },
-      { src: "tasks", caption: "Nhiệm vụ hàng ngày — Nuôi dưỡng Hạt mầm và tích điểm JOYlu." },
+      { src: "tasks", caption: "Nhiệm vụ hằng ngày trong một bản trước." },
       { src: "arcade", caption: "Hugo Arcade — Trung tâm trò chơi tích hợp." },
       { src: "assault", caption: "Biên đội Boss 3D — Trò chơi hành động không gian trực tiếp trên web." },
       { src: "2048", caption: "2048 Mega — Minigame với giao diện tối giản, hiện đại." },

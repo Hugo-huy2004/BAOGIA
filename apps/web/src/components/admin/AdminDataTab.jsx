@@ -32,14 +32,10 @@ const theme = {
 // Tên cột tiếng Việt; trường chưa có ở đây thì hiện tên gốc.
 const LABELS = {
   email: "Email", displayName: "Tên", fullName: "Họ tên", name: "Tên", phone: "Điện thoại", status: "Trạng thái",
-  createdAt: "Tạo lúc", updatedAt: "Cập nhật", expiresAt: "Hết hạn", joyBalance: "Số dư JOY",
-  starVip: "VIP", isJoyWalletFrozen: "Khoá ví", profilePublic: "Hồ sơ công khai", headline: "Giới thiệu ngắn",
+  createdAt: "Tạo lúc", updatedAt: "Cập nhật", expiresAt: "Hết hạn",
+  starVip: "VIP", profilePublic: "Hồ sơ công khai", headline: "Giới thiệu ngắn",
   issue: "Nội dung", adminReply: "Trả lời của admin", resolvedAt: "Xử lý lúc", contacted: "Đã liên hệ", notes: "Ghi chú", message: "Lời nhắn",
-  projectType: "Loại dự án", budget: "Ngân sách", timeline: "Thời hạn", voucherCode: "Mã ưu đãi", projectId: "Mã dự án", market: "Thị trường",
-  adminNote: "Ghi chú admin", duration: "Thời lượng", durationUnit: "Đơn vị", giftCode: "Mã quà", color: "Màu", description: "Mô tả",
-  priceJoy: "Giá JOY", category: "Danh mục", stock: "Tồn kho", active: "Đang bán", imageUrl: "Ảnh", productType: "Loại", productName: "Sản phẩm",
-  purchaseCode: "Mã mua", code: "Mã", discountType: "Kiểu giảm", discountValue: "Mức giảm", maxUses: "Lượt tối đa", usedCount: "Đã dùng",
-  minOrderJoy: "Đơn tối thiểu", amount: "Số JOY", redeemed: "Đã đổi", redeemedBy: "Người đổi", redeemedAt: "Đổi lúc", balanceAfter: "Số dư sau",
+  category: "Danh mục", amount: "Số tiền",
   source: "Nguồn", refId: "Mã tham chiếu", title: "Tiêu đề", type: "Loại", stageId: "Chặng", pinned: "Ghim", url: "Liên kết", body: "Nội dung",
   year: "Năm", views: "Lượt xem", authorEmail: "Người đăng", text: "Nội dung", likeCount: "Thích", replyCount: "Trả lời",
   subjectType: "Đối tượng", reasonCode: "Lý do", permanent: "Vĩnh viễn", lockCount: "Số lần khoá", caseId: "Mã vụ việc", severity: "Mức độ",

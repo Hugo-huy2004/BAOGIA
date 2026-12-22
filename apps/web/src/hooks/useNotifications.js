@@ -2,12 +2,11 @@ import { useState, useCallback, useRef, useEffect, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import dataApi from '../services/api/modules/dataApi';
 import { renderNotification } from '../../../../packages/shared/notificationText';
-import { joyDenom } from '../lib/joyDisplay';
 import { playNotificationSound } from '../utils/audio';
 import { isNotificationSoundEnabled } from '../utils/notificationSoundPref';
 
 // Only these categories are saved to DB — everything else is toast-only
-const PERSISTENT = new Set(['verification', 'package', 'wellness', 'security', 'joy', 'payment']);
+const PERSISTENT = new Set(['verification', 'wellness', 'security']);
 const EMPTY_NOTIFICATIONS = [];
 
 const asList = (value) => Array.isArray(value) ? value : [];
@@ -286,7 +285,7 @@ export function useNotifications(
   // dùng đổi ngôn ngữ. Bản ghi cũ (và tin admin tự viết) không có khoá thì giữ
   // nguyên `title`/`message` đã lưu.
   const localized = useMemo(() => items.map((item) => {
-    const text = renderNotification(item.i18nKey, item.i18nParams || {}, language, joyDenom());
+    const text = renderNotification(item.i18nKey, item.i18nParams || {}, language);
     return text ? { ...item, title: text.title, message: text.message } : item;
   }), [items, language]);
 

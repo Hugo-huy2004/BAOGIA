@@ -4,7 +4,7 @@ import { AURA_THEMES, auraThemeTranslationKey } from "../../data/auraThemes";
 import { isWeatherBgEnabled, setWeatherBgEnabled } from "../../utils/weatherPrefs";
 import "../../styles/auraThemeGallery.css";
 
-const FILTERS = ["all", "free", "studio", "identity", "mood"];
+const FILTERS = ["all", "studio", "identity", "mood"];
 
 function ThemePreview({ theme, active }) {
   return (
@@ -28,10 +28,7 @@ function ThemePreview({ theme, active }) {
 
 export default function ThemeGallery({
   activeThemeId,
-  isThemeOwned,
-  getExpiryText,
   onApply,
-  onRent,
 }) {
   const { t } = useTranslation();
   const [filter, setFilter] = useState("all");
@@ -39,7 +36,7 @@ export default function ThemeGallery({
   const [weatherOn, setWeatherOn] = useState(() => isWeatherBgEnabled());
 
   const visibleThemes = useMemo(
-    () => AURA_THEMES.filter((theme) => filter === "all" || theme.category === filter || (filter === "free" && theme.free)),
+    () => AURA_THEMES.filter((theme) => filter === "all" || theme.category === filter),
     [filter],
   );
 
@@ -96,16 +93,13 @@ export default function ThemeGallery({
       <div className="aura-theme-grid">
         {visibleThemes.map((theme) => {
           const active = activeThemeId === theme.id;
-          const owned = isThemeOwned(theme.id);
-          const expiry = getExpiryText(theme.id);
           return (
             <article className={`aura-theme-card ${active ? "is-active" : ""}`} key={theme.id}>
               <ThemePreview theme={theme} active={active} />
               <div className="aura-theme-copy">
                 <div className="aura-theme-labels">
-                  <span>{theme.free ? t("aura.badgeFree") : theme.category === "studio" ? t("aura.badgeStudio") : t("aura.badgeAura")}</span>
+                  <span>{theme.category === "studio" ? t("aura.badgeStudio") : t("aura.badgeAura")}</span>
                   {theme.id === "pride" ? <span className="is-pride">{t("aura.badgeRainbow")}</span> : null}
-                  {expiry ? <span className="is-owned">{expiry}</span> : null}
                 </div>
                 <h3>{t(auraThemeTranslationKey(theme.id, "Name"))}</h3>
                 <p>{t(auraThemeTranslationKey(theme.id, "Desc"))}</p>
@@ -115,13 +109,9 @@ export default function ThemeGallery({
                   </div>
                   {active ? (
                     <span className="aura-theme-active-label"><span className="material-symbols-outlined">check_circle</span>{t("aura.themeUsed")}</span>
-                  ) : owned ? (
+                  ) : (
                     <button type="button" disabled={Boolean(applying)} onClick={() => applyTheme(theme.id)}>
                       {applying === theme.id ? t("aura.applying") : t("aura.themeApply")}
-                    </button>
-                  ) : (
-                    <button type="button" className="is-premium" onClick={() => onRent(theme)}>
-                      {t("aura.themeRentCost", { price: theme.price })}
                     </button>
                   )}
                 </div>

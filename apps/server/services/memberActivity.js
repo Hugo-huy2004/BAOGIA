@@ -67,9 +67,8 @@ export function favouriteSlot(hours = {}) {
 // tính là "app hay dùng".
 const AREA_URL = {
   today: '/member/today',
-  bios: '/member/utilities/bio',
-  profile: '/member/utilities/bio',
-  joy: '/member/utilities/joy_wallet',
+  bios: '/member/bio',
+  profile: '/member/bio',
 };
 
 export function favouriteUrl(apps = {}) {

@@ -14,7 +14,6 @@ const SWITCHES = [
   { key: "maintenanceMode", label: "Bảo trì", desc: "Đóng app với mọi thành viên, hiện trang bảo trì.", danger: true },
   { key: "vacationMode", label: "Nghỉ phép", desc: "Báo khách rằng xưởng đang nghỉ, phản hồi chậm hơn." },
   { key: "allowRegistration", label: "Nhận thành viên mới", desc: "Tắt thì đăng nhập Google lần đầu bị từ chối." },
-  { key: "allowBooking", label: "Nhận lịch tư vấn", desc: "Tắt thì form đặt lịch ở /services trả lỗi." },
 ];
 const FILTERS = [
   { id: "all", label: "Tất cả" },

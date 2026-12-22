@@ -792,7 +792,6 @@
   color: hsl(var(--muted-foreground));
 }
 
-.hugo-account-joy-card { margin: 8px 0 2px; }
 
 .hugo-account-section + .hugo-account-section { margin-top: 16px; }
 

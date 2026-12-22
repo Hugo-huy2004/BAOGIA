@@ -73,7 +73,7 @@ package names — Vite, Node and the Vercel functions all resolve them with no b
 - `apps/web/src/` — Tailwind, Zustand (`apps/web/src/stores/`), SWR, react-router with lazy route chunks. i18n via i18next, locales in `apps/web/src/i18n/locales/`. Vite runs with cwd `apps/web` (its config, `index.html`, `public/`, `.env` live there); root scripts call it through `npm run … --workspace apps/web`.
 - Portfolio là project độc lập tại `../hugo-portfolio`; Hugo Studio chỉ giữ redirect `/introduction` sang `portfolio.hugowishpax.studio`. Xem `docs/tach-portfolio-services.md`.
 - **Education Hugo** (`education.hugowishpax.studio`) is the main product and lives in its OWN repo/backend (`../education-hugo`), not here. This repo only keeps redirects to it and the OAuth provider it may use. Hugo Studio App is the developer hub: admin, wallet, Bio, Today, OAuth clients and API keys for third parties (QR Hugo uses `/api/qr-key`).
-- `apps/server/` — routes in `apps/server/routes/`, one file per domain (bio, joy, arcade, chess, companion, payos…). Realtime: `/ws` (wallet/notifications) and `/ws/chess`. Env in `apps/server/.env`.
+- `apps/server/` — routes in `apps/server/routes/`, one file per domain (bio, today, oauth, developer, payos…). Realtime: `/ws` (notifications). Env in `apps/server/.env`.
 - `apps/ai/` — three endpoints (news summarize/digest, admin intel), reached only from Node via `apps/server/services/aiDistributedBridge.js`, which injects `X-Internal-Key` from `process.env.INTERNAL_API_KEY`. A global FastAPI middleware rejects any request without it, so no browser call can reach it directly.
 - `api/` — Vercel serverless (only `/pay` redirect).
 
@@ -94,7 +94,7 @@ Better Auth (`apps/server/auth/betterAuth.js`), two separate instances — never
 - **Admin**: `/api/admin-auth/*`, cookie `hugo-admin.*`, collections `admin_*`. No passwords, no Telegram: a 6-digit code to the admin's own email (`emailOTP`, sign-up disabled). Roles come from `packages/shared/adminAccess.js` through the admin plugin; one admin may hold several (`"support,finance"`), permissions are their union. `requireAdmin` sets `req.admin`. Only owners manage accounts. First owner: set `ADMIN_SEED_EMAIL` and start the server once.
 - Hot paths (load shield, IP gate) only check the session cookie's signature (`signedSessionRole`), no DB.
 - Frontend: keep using `apps/web/src/services/api/core/authSession.js`; the Better Auth clients live in `apps/web/src/lib/authClient.js` (import it dynamically).
-- Server refuses to start in production without `JWT_SECRET`, `JOY_QR_SECRET`, `GOOGLE_CLIENT_ID` (`apps/server/utils/secrets.js`). Optional `BETTER_AUTH_SECRET` (falls back to `JWT_SECRET`). Env: `apps/web/.env` (frontend `VITE_*`), `apps/server/.env` (backend).
+- Server refuses to start in production without `JWT_SECRET`, `GOOGLE_CLIENT_ID` (`apps/server/utils/secrets.js`). Optional `BETTER_AUTH_SECRET` (falls back to `JWT_SECRET`). Env: `apps/web/.env` (frontend `VITE_*`), `apps/server/.env` (backend).
 - `apps/server/.env` points `MONGODB_URI` at the **real Atlas DB**. Run local experiments with `MONGODB_URI=mongodb://localhost:27017/hugo_wishpax`.
 
 ### Conventions
@@ -104,7 +104,6 @@ Better Auth (`apps/server/auth/betterAuth.js`), two separate instances — never
 - **Buttons / Liquid Glass**: every `<button>`/`[role=button]` already gets the iOS press feel (scale + spring + highlight) from `apps/web/src/lib/liquidGlass/LiquidPressEngine.js`, started once in `main.jsx` — don't add per-button `active:scale-*`. Glass surfaces use `.lg-glass`, `.lg-glass--prominent`, `.lg-glass--clear` (`apps/web/src/styles/liquidGlass.css`). Opt a region out (game boards, drag surfaces) with `data-lg-off`. Default framer-motion transition is an iOS spring set by `MotionConfig` in `App.jsx`.
 - **Icons**: monochrome Material Symbols only (`bg-muted`, `text-foreground`) on public pages — no emoji, no colorful icon badges.
 - **Public pages** (`apps/web/src/pages/public/ServicesPage.jsx` và các trang dự án): prices and copy are author-written — don't change them without asking; UI-only changes are fine.
-- **JOY wallet/QR**: QR payloads are opaque server-signed HMAC tokens (`apps/server/utils/joyQrToken.js`); the client never constructs or parses them.
 
 ## gstack
 

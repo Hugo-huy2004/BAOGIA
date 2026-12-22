@@ -268,7 +268,7 @@ export async function recordSecurityViolation({
   // `threshold` = "lần đầu từ chối và ghi sổ, lần thứ hai trong 24 giờ mới
   // chặn". Luật này được ghi trong chú thích ngay dưới PSY_RULES từ đầu, nhưng
   // CHƯA BAO GIỜ ĐƯỢC VIẾT: `shouldBlock` chỉ nhìn `immediate`, nên mọi luật
-  // threshold (đánh sập hệ thống, trộm JOY, moi system prompt, hướng dẫn bạo
+  // threshold (đánh sập hệ thống, moi system prompt, hướng dẫn bạo
   // lực, bão request) tái phạm bao nhiêu lần cũng không tự khoá ai.
   // `CONTENT_STRIKE_WINDOW_MS` khai báo rồi bỏ không chính là mảnh còn sót lại
   // của luật đó — cái cảnh báo lint duy nhất trong tệp này.
@@ -437,7 +437,6 @@ const REQUEST_RULES = [
 ];
 
 const MALICIOUS_KEYS = new Set(['__proto__', 'prototype', 'constructor', '$where', '$function', '$accumulator']);
-const SERVER_OWNED_JOY_KEYS = new Set(['joyBalance', 'balanceAfter', 'joyAwardedToday']);
 
 function assessRequestThreat({ originalUrl = '', body = {}, query = {} } = {}) {
   const keys = collectKeys({ body, query });
@@ -460,20 +459,13 @@ function assessRequestThreat({ originalUrl = '', body = {}, query = {} } = {}) {
     }
   }
 
-  if (/^\/api\/bios(?:\/|$)/.test(pathOnly)) {
-    for (const key of keys) {
-      if (SERVER_OWNED_JOY_KEYS.has(key)) {
-        return { category: 'joy_abuse', severity: 'critical', ruleId: 'joy_owned_field_tamper', evidence: key };
-      }
-    }
-  }
   return null;
 }
 
 // Webhook máy-với-máy: mỗi cái có cách tự xác thực riêng (Telegram gửi kèm
 // secret token, PayOS ký checksum) và IP gọi tới là hạ tầng dùng chung của họ.
 // Body ở đây là TIN NHẮN được chuyển tiếp, không phải tham số API — quét thấy
-// chữ "tăng joy" trong tin của Boss rồi khoá IP là khoá luôn máy chủ Telegram,
+// một chuỗi lạ trong tin của Boss rồi khoá IP là khoá luôn máy chủ Telegram,
 // đúng nghĩa tự bắn vào chân: bot câm lặng 30 ngày mà không ai hiểu vì sao.
 const MACHINE_WEBHOOK_PATHS = new Set([
   '/api/telegram/webhook',

@@ -26,7 +26,6 @@ const MEMBER = path.join(ROOT, "apps/web/src/components/member");
 const CERTIFIED = {
   aura: "20/09/2026 — chuyển SubUtilityHeader → AppFrame (app cuối dùng header đó, nhờ vậy xoá được nó), tên lấy từ catalog \"Tập Trung\" thay chuỗi marketing 2 dòng, nhãn preset bỏ truncate 8,5px, thêm vòng quay báo nhạc đang nạp (bấm phát trên mạng chậm vốn im lặng vài giây)",
   bio: "20/09/2026 — gộp HAI chrome trùng nhau (header desktop + thanh cố định dưới đáy mobile, cùng hiện tên+link+nút chép/mở) về AppFrame; dải segmented tự dựng thành tabs của khung; 3 mục soạn thảo có địa chỉ riêng",
-  wallet: "20/09/2026 — dựng phần Giao dịch gần đây (bộ lọc + biên lai vốn không có đường mở), LazyBoundary dùng chung, bỏ emoji, chữ mặt sau thẻ 7,5px → 11px; chuyển sang AppFrame với wideNav=\"segmented\" để GIỮ dải phân đoạn macOS vốn đã đúng",
 };
 
 /**
@@ -36,15 +35,8 @@ const CERTIFIED = {
  * chưa muốn sửa? Nếu là chỗ chưa muốn sửa thì đừng thêm — hãy sửa.
  */
 const EXCEPTIONS = {
-  // Mặt thẻ mô phỏng thẻ ngân hàng thật: "Chủ thẻ", "EXP" là nhãn micro in hoa,
-  // thẻ thật in đúng cỡ đó và nâng lên 15px là phá dáng thẻ. Sàn riêng ở đây là
-  // 11px — dưới mức đó thì không còn đọc được nữa nên vẫn bị tính là vi phạm.
-  // Câu văn đầy đủ trên thẻ (lockHint) đã nâng lên 13px, không nằm trong ngoại lệ.
-  "fontFloor@wallet/MetalCard3D.jsx":
-    "nhãn micro trên mặt thẻ (Chủ thẻ/EXP) — dáng thẻ ngân hàng thật, sàn riêng 11px",
-
   // App MỘT MÀN: không có màn con nào để đặt địa chỉ. Bản thân app đã có địa chỉ
-  // /member/utilities/<id>. Bắt chúng dựng router chỉ để bộ kiểm xanh là thêm
+  // /member/<id>. Bắt chúng dựng router chỉ để bộ kiểm xanh là thêm
   // code không ai dùng.
   "address@aura": "một màn duy nhất (đồng hồ Pomodoro + trình phát trên cùng trang), không có màn con để đặt địa chỉ",
   "emptyState@aura": "playlist là hằng số trong mã, không có danh sách nào có thể rỗng — trạng thái rỗng ở đây là màn không bao giờ hiện",
@@ -54,7 +46,6 @@ const EXCEPTIONS = {
 
 /** Mỗi app: file vỏ + thư mục (nếu có) để quét cả component con. */
 const APPS = {
-  wallet: { entry: "wallet/JoyWalletApp.jsx", dir: "wallet" },
   qrHugo: { entry: "qrHugo/QrHugoApp.jsx", dir: "qrHugo" },
   aura: { entry: "MemberAuraTab.jsx" },
   bio: { entry: "BioPreviewTab.jsx" },
@@ -88,7 +79,7 @@ const CRITERIA = [
     /*
      * Hoặc nhận route/onRouteChange từ portal, hoặc tự đọc useParams/
      * useSearchParams. App CHỈ CÓ MỘT MÀN thì không có gì để đặt địa chỉ —
-     * bản thân app đã có địa chỉ `/member/utilities/<id>` rồi; những app đó khai
+     * bản thân app đã có địa chỉ `/member/<id>` rồi; những app đó khai
      * ngoại lệ kèm lý do chứ không bị bắt dựng router rỗng.
      */
     test: ({ entry, appName }) => Boolean(EXCEPTIONS[`address@${appName}`])

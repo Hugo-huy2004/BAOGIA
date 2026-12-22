@@ -67,9 +67,8 @@ export default function AppFrame({
    * Apple: từ 2–5 màn NGANG HÀNG thì dùng segmented control; nhiều hơn, hoặc có
    * thứ bậc, thì mới dùng sidebar.
    *
-   * Vì sao phải có hai kiểu: bản đầu của khung này chỉ có sidebar, và nếu bắt Ví
-   * JOY (4 tab ngang hàng, vốn đã có segmented control kiểu macOS tự dựng) đổi
-   * sang sidebar thì đó là HẠ CẤP thiết kế để cho khớp một tiêu chí — ngược hẳn
+   * Vì sao phải có hai kiểu: bản đầu của khung này chỉ có sidebar, và nếu bắt một
+   * app 4 tab ngang hàng đổi sang sidebar thì đó là HẠ CẤP thiết kế để cho khớp một tiêu chí — ngược hẳn
    * mục đích. Điện thoại thì cả hai kiểu đều về thanh tab dưới.
    */
   wideNav,

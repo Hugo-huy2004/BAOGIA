@@ -9,7 +9,7 @@ export const HERO = { coat: "#c92f3e", trim: "#fff3dd", knit: "#f2ac2a", hat: "b
 export const CAST = () => { const s = seat(), skin = "#f4c9a4"; return [
   who("dom", [-1.7, 29.8], 3.1, 620, { coat: "#1f9a63", trim: "#ffe08a", knit: "#e2434f", hat: "elf", hatTone: "#1f9a63", hair: "bob", hairTone: "#c4642f", skin: "#f7d3b2", size: 0.82 }, { lantern: true, guide: true }),
   who("linh", [4.6, 29.6], 0.2, 250, { coat: "#d2303f", trim: "#f2c14e", knit: "#2b4fae", hat: "guard", hatTone: "#1f2436", hair: "short", hairTone: "#ffffff", skin, beard: "#ffffff" }),
-  who("noel", [5, 6.4], 0.15, 150, { coat: "#d2202f", trim: "#ffffff", knit: "#ffffff", hat: "santa", hatTone: "#d2202f", hair: "short", hairTone: "#ffffff", skin: "#f3bf9d", beard: "#ffffff", size: 1.3 }),
+  who("noel", [3.9, 8.7], 0.15, 150, { coat: "#d2202f", trim: "#ffffff", knit: "#ffffff", hat: "santa", hatTone: "#d2202f", hair: "short", hairTone: "#ffffff", skin: "#f3bf9d", beard: "#ffffff", size: 1.3 }),
   who("ti", [-5.4, 7.2], 0.2, 760, { coat: "#ff8a3c", trim: "#ffffff", knit: "#38b6e0", hat: "beanie", hair: "short", hairTone: "#2b1d18", skin, size: 0.74 }),
   who("gon", at("hugo-one", 0, -5.75), face("hugo-one"), 290, { coat: "#1c8590", trim: "#f6efe0", knit: "#17c9bb", hat: "beret", hatTone: "#0f5a63", hair: "short", hairTone: "#8d8a94", skin, beard: "#a9a6b0", apron: "#f6efe0" }, { room: "hugo-one" }),
   who("ke", at("hugo-story", 0, -5.75), face("hugo-story"), 520, { coat: "#6450c4", trim: "#f5e9ff", knit: "#ff9ad5", hair: "bun", hairTone: "#3b1f2b", skin: "#eab58c", glasses: true, apron: "#f5e9ff" }, { room: "hugo-story" }),

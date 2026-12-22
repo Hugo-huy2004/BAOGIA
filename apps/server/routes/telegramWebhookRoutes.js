@@ -2,12 +2,12 @@ import express from 'express';
 import Bio from '../models/Bio.js';
 import AdminAuditLog from '../models/AdminAuditLog.js';
 import SupportTicket from '../models/SupportTicket.js';
-import { awardJoy } from '../utils/joyService.js';
+import { buildButlerMemberReport } from '../services/executiveAutonomousEngine.js';
 import { sendTelegramAlert, sendTelegramMessage, editTelegramMessage, fetchTelegramFile } from '../services/telegramService.js';
 import { requireAdmin } from '../middleware/authMiddleware.js';
 import { JWT_SECRET } from '../utils/secrets.js';
 import {
-  DENOM_PATTERN, findCommand, helpScreen,
+  findCommand, helpScreen,
   stashCommand, takeCommand, inverseCommand, typedConfirmFor,
 } from '../services/telegramCommands.js';
 import TelegramState from '../models/TelegramState.js';
@@ -54,12 +54,10 @@ async function snapshotFor(command) {
 async function previewTarget(command) {
   const email = String(command || '').match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/)?.[0];
   if (!email) return '';
-  const bio = await Bio.findOne({ email: email.toLowerCase() }, 'displayName joyBalance isJoyWalletFrozen status').lean();
+  const bio = await Bio.findOne({ email: email.toLowerCase() }, 'displayName status').lean();
   if (!bio) return `\n\n⚠️ <b>Không tìm thấy tài khoản</b> <code>${email}</code> — em sẽ không làm gì cả.`;
   return `\n\n🎯 <b>Đối tượng:</b> ${bio.displayName || 'chưa đặt tên'} (<code>${email}</code>)`
-    + `\n   Ví <b>${Number(bio.joyBalance || 0).toLocaleString('vi-VN')} JOY</b>`
-    + ` · ${bio.isJoyWalletFrozen ? '❄️ ví đang khoá' : '✅ ví đang mở'}`
-    + ` · ${bio.status === 'suspended' ? '🔴 tài khoản đang đình chỉ' : '🟢 tài khoản hoạt động'}`;
+    + `\n   ${bio.status === 'suspended' ? '🔴 tài khoản đang đình chỉ' : '🟢 tài khoản hoạt động'}`;
 }
 
 // Chạy một lệnh Boss đã duyệt, rồi mời hoàn tác trong 5 phút.
@@ -86,57 +84,6 @@ async function runApprovedCommand(chatId, command) {
   await sendTelegramMessage(chatId, '↩️ <i>Lỡ tay? Bấm để trả lại như cũ (5 phút).</i>', 'HTML', {
     inline_keyboard: [[{ text: '↩️ Hoàn tác', callback_data: `cb_undo:${undoId}` }]],
   });
-}
-
-/**
- * Tạo thẻ báo cáo chi tiết thành viên cho AI Butler kèm nút tương tác 1-click
- */
-async function buildButlerMemberReport(bioDoc) {
-  const bio = typeof bioDoc.toObject === 'function' ? bioDoc.toObject() : bioDoc;
-  const customDenom = bio.joyDenom || 'JOY';
-  const rawJoy = Number(bio.joyBalance || 0);
-
-  let formattedCustom = `${rawJoy.toLocaleString('vi-VN')} JOY`;
-  try {
-    const { toDenom } = await import('../../../packages/shared/joyCurrency.js');
-    const customAmountObj = toDenom(rawJoy, customDenom);
-    formattedCustom = `${customAmountObj.amount.toLocaleString('vi-VN')} ${customAmountObj.code}`;
-  } catch {}
-
-  const isFrozen = bio.isJoyWalletFrozen ? '❄️ <b>Đóng bằng (Frozen)</b>' : '✅ <b>Hoạt động (Active)</b>';
-  const accStatus = bio.status === 'suspended' ? '🔴 <b>Tạm đình chỉ (Suspended)</b>' : '🟢 <b>Hoạt động (Active)</b>';
-  const activeSessions = bio.securitySessions?.length || 0;
-  const joinDate = new Date(bio.createdAt || Date.now()).toLocaleDateString('vi-VN');
-
-  const reportText = `
-👑 <b>[BÁO CÁO THÀNH VIÊN TỪ QUẢN GIA HUGO]</b>
-
-👤 <b>Thành viên:</b> <b>${bio.displayName || 'Chưa đặt tên'}</b>
-📧 <b>Email:</b> <code>${bio.email}</code>
-🔗 <b>Trang Bio:</b> <code>/bio/${bio.slug || 'demo'}</code>
-
-💰 <b>Số dư JOY gốc:</b> <b>${rawJoy.toLocaleString('vi-VN')} JOY</b>
-🪙 <b>Đơn vị hiển thị:</b> <b>${formattedCustom}</b>
-
-🛡️ <b>Trạng thái ví:</b> ${isFrozen}
-🚪 <b>Trạng thái tài khoản:</b> ${accStatus}
-📱 <b>Phiên kết nối:</b> ${activeSessions} thiết bị tin cậy
-📅 <b>Ngày gia nhập:</b> ${joinDate}
-  `.trim();
-
-  const inlineButtons = {
-    inline_keyboard: [
-      [
-        { text: '🎁 +1,000 JOY', callback_data: `cb_award_1000:${bio.email}` },
-        { text: bio.isJoyWalletFrozen ? '✅ Mở Khóa Ví' : '❄️ Khóa Ví', callback_data: bio.isJoyWalletFrozen ? `cb_unfreeze:${bio.email}` : `cb_freeze:${bio.email}` },
-      ],
-      [
-        { text: '🔄 Cập nhật thẻ', callback_data: `cb_lookup:${bio.email}` },
-      ]
-    ]
-  };
-
-  return { text: reportText, markup: inlineButtons };
 }
 
 /**
@@ -178,22 +125,6 @@ export async function processTelegramUpdate(update, { allowAi = true } = {}) {
     // trong những thẻ cảnh báo đã gửi từ trước, bấm lại phải còn tác dụng.
     const { handleConsoleCallback } = await import('../services/telegramConsole.js');
     if (await handleConsoleCallback({ chatId, messageId: cb.message?.message_id, data: cbData })) return;
-
-    // Ba nút Tăng/Giữ/Giảm của báo cáo bình ổn JOY (js:*). Đặt sau bảng điều
-    // khiển nhưng trước các cb_* cũ — tiền tố riêng nên không đụng nhau.
-    const { handleStabilityCallback } = await import('../services/joyStabilityService.js');
-    if (await handleStabilityCallback({ chatId, messageId: cb.message?.message_id, data: cbData })) return;
-
-    if (cbData.startsWith('cb_award_1000:')) {
-      const targetEmail = cbData.replace('cb_award_1000:', '');
-      const bio = await Bio.findOne({ email: targetEmail });
-      if (bio) {
-        await awardJoy(targetEmail, 1000, 'admin_telegram_button', 'Thưởng 1,000 JOY qua Telegram Button', { bioDoc: bio });
-        const rpt = await buildButlerMemberReport(bio);
-        await editTelegramMessage(chatId, cb.message?.message_id, `🎁 <b>ĐÃ THƯỞNG +1,000 JOY CHO MEMBER!</b>\n\n${rpt.text}`, rpt.markup);
-      }
-      return;
-    }
 
     if (cbData === 'cb_run_cancel') {
       await editTelegramMessage(chatId, cb.message?.message_id, '✋ <b>Đã huỷ.</b> Em không làm gì cả ạ.');
@@ -248,30 +179,6 @@ export async function processTelegramUpdate(update, { allowAi = true } = {}) {
         { message: { chat: { id: chatId }, text: inverse } },
         { allowAi: false },
       );
-      return;
-    }
-
-    if (cbData.startsWith('cb_freeze:')) {
-      const targetEmail = cbData.replace('cb_freeze:', '');
-      const bio = await Bio.findOne({ email: targetEmail });
-      if (bio) {
-        bio.isJoyWalletFrozen = true;
-        await bio.save();
-        const rpt = await buildButlerMemberReport(bio);
-        await editTelegramMessage(chatId, cb.message?.message_id, `❄️ <b>ĐÃ ĐÓNG BẰNG VÍ JOY CỦA MEMBER!</b>\n\n${rpt.text}`, rpt.markup);
-      }
-      return;
-    }
-
-    if (cbData.startsWith('cb_unfreeze:')) {
-      const targetEmail = cbData.replace('cb_unfreeze:', '');
-      const bio = await Bio.findOne({ email: targetEmail });
-      if (bio) {
-        bio.isJoyWalletFrozen = false;
-        await bio.save();
-        const rpt = await buildButlerMemberReport(bio);
-        await editTelegramMessage(chatId, cb.message?.message_id, `✅ <b>ĐÃ MỞ KHÓA VÍ JOY CỦA MEMBER!</b>\n\n${rpt.text}`, rpt.markup);
-      }
       return;
     }
 
@@ -363,27 +270,6 @@ export async function processTelegramUpdate(update, { allowAi = true } = {}) {
       }
       const res = await SecurityBlock.deleteMany(filter);
       await sendTelegramAlert(`✅ <b>ĐÃ GIẢI KHÓA IP THÀNH CÔNG!</b>\n📌 Đã gỡ bỏ ${res.deletedCount || 0} bản ghi khóa IP cho Boss.${edgeMsg}`);
-      return;
-    }
-
-    if (cbData.startsWith('cb_hold_ok:') || cbData.startsWith('cb_hold_no:')) {
-      const approve = cbData.startsWith('cb_hold_ok:');
-      const txCode = cbData.replace(/^cb_hold_(ok|no):/, '');
-      const { decideHeldTransfer } = await import('../services/transferHold.js');
-      const result = await decideHeldTransfer({ txCode }, { approve, decidedBy: 'Boss_Telegram' });
-      if (!result.ok) {
-        await sendTelegramAlert(`❌ <b>Không xử lý được:</b> ${result.error}\nMã: <code>${txCode}</code>`);
-        return;
-      }
-      const pending = result.pending;
-      await sendTelegramAlert(approve
-        ? `✅ <b>ĐÃ DUYỆT & CHUYỂN:</b> ${pending.numAmount.toLocaleString('vi-VN')} JOY\n<code>${pending.fromEmail}</code> → <code>${pending.toEmail}</code>`
-        : `🚫 <b>ĐÃ TỪ CHỐI giao dịch:</b> <code>${txCode}</code> (tiền chưa rời ví người gửi)`);
-      await AdminAuditLog.create({
-        adminId: 'BOSS_TELEGRAM', adminUsername: 'Boss (rà soát giao dịch)',
-        action: approve ? 'transfer_hold_approved' : 'transfer_hold_rejected',
-        targetEmail: pending.fromEmail, details: { txCode, amount: pending.numAmount },
-      }).catch(() => {});
       return;
     }
 
@@ -558,95 +444,6 @@ export async function processTelegramUpdate(update, { allowAi = true } = {}) {
     return;
   }
 
-  // ─── LỆNH: KIỂM TRA USER / TRA CỨU HỒ SƠ CHI TIẾT ────────────────────────────
-  const checkUserRegex = /(kiểm tra|kiem tra|info|tra cứu|tra cuu)\s+([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/i;
-  const checkMatch = text.match(checkUserRegex);
-  if (checkMatch) {
-    const searchEmail = checkMatch[2].trim().toLowerCase();
-    const bio = await Bio.findOne({ email: searchEmail });
-
-    if (!bio) {
-      await sendTelegramAlert(`❌ <b>Không tìm thấy thành viên:</b> <code>${searchEmail}</code>`);
-      return;
-    }
-
-    const rpt = await buildButlerMemberReport(bio);
-    await sendTelegramMessage(chatId, rpt.text, 'HTML', rpt.markup);
-    return;
-  }
-
-  // ─── LỆNH BỘ LỌC ĐA DỤNG: LỌC / TÌM KIẾM THÀNH VIÊN NÂNG CAO ────────────────
-  const filterRegex = /(lọc|loc|bộ lọc|bo loc|filter|tìm|tim|tìm kiếm|tim kiem)\s+(.+)/i;
-  const filterMatch = text.match(filterRegex);
-  if (filterMatch) {
-    const filterQuery = filterMatch[2].trim();
-    const lowerQuery = filterQuery.toLowerCase();
-
-    let queryObj = {};
-    let sortObj = { createdAt: -1 };
-    let filterLabel = filterQuery;
-
-    if (/ví đóng băng|ví khóa|vi dong bang|vi khoa|frozen/i.test(lowerQuery)) {
-      queryObj = { isJoyWalletFrozen: true };
-      filterLabel = 'Ví JOY bị đóng băng (isJoyWalletFrozen = true)';
-    } else if (/ví mở|vi mo|unfrozen/i.test(lowerQuery)) {
-      queryObj = { isJoyWalletFrozen: false };
-      filterLabel = 'Ví JOY đang mở (isJoyWalletFrozen = false)';
-    } else if (/bị khóa|bị đình chỉ|bi khoa|bi dinh chi|suspended/i.test(lowerQuery)) {
-      queryObj = { status: 'suspended' };
-      filterLabel = 'Tài khoản bị tạm đình chỉ (status = suspended)';
-    } else if (/hoạt động|active/i.test(lowerQuery)) {
-      queryObj = { status: 'active' };
-      filterLabel = 'Tài khoản đang hoạt động (status = active)';
-    } else if (/vip|star vip|danh dự/i.test(lowerQuery)) {
-      queryObj = { starVip: true };
-      filterLabel = 'Thành viên VIP / Danh dự (starVip = true)';
-    } else if (/nhiều joy|top joy|đại gia/i.test(lowerQuery)) {
-      sortObj = { joyBalance: -1 };
-      filterLabel = 'Top thành viên nhiều JOY nhất';
-    } else if (/mới|mới nhất|newest/i.test(lowerQuery)) {
-      sortObj = { createdAt: -1 };
-      filterLabel = 'Thành viên mới đăng ký gần đây';
-    } else {
-      // Tìm kiếm đa trường: Email, Tên, Slug, Số điện thoại, Đơn vị
-      const esc = filterQuery.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-      const rgx = new RegExp(esc, 'i');
-      queryObj = {
-        $or: [
-          { email: rgx },
-          { displayName: rgx },
-          { slug: rgx },
-          { phone: rgx },
-          { joyDenom: rgx },
-        ]
-      };
-      filterLabel = `Từ khóa: "${filterQuery}"`;
-    }
-
-    const matchedBios = await Bio.find(queryObj).sort(sortObj).limit(8).lean();
-
-    if (!matchedBios.length) {
-      await sendTelegramAlert(`🔍 <b>KHÔNG TÌM THẤY THÀNH VIÊN NÀO!</b>\n📌 Bộ lọc: <code>${filterLabel}</code>`);
-      return;
-    }
-
-    let filterReport = `🔍 <b>[BỘ LỌC THÀNH VIÊN ĐA NĂNG]</b>\n📌 <b>Tiêu chí:</b> ${filterLabel}\n📊 <b>Kết quả:</b> Tìm thấy ${matchedBios.length} thành viên\n\n`;
-
-    const inlineRow = [];
-    matchedBios.forEach((u, i) => {
-      const isFrozenIcon = u.isJoyWalletFrozen ? '❄️' : '✅';
-      filterReport += `${i + 1}. <b>${u.displayName || 'Chưa đặt tên'}</b> (${isFrozenIcon})\n   • Email: <code>${u.email}</code> | Slug: <code>/bio/${u.slug || 'demo'}</code>\n   • Ví: <b>${(u.joyBalance || 0).toLocaleString('vi-VN')} JOY</b> (${u.joyDenom || 'JOY'})\n\n`;
-
-      if (i < 4) {
-        inlineRow.push({ text: `👤 ${u.displayName || u.email.split('@')[0]}`, callback_data: `cb_lookup:${u.email}` });
-      }
-    });
-
-    const markup = { inline_keyboard: [inlineRow] };
-    await sendTelegramMessage(chatId, filterReport.trim(), 'HTML', markup);
-    return;
-  }
-
   // ─── LỆNH: ĐĂNG XUẤT CƯỠNG CHẾ ─────────────────────────────────────────────
   // Thành viên đăng nhập bằng Google/WebAuthn nên KHÔNG có mật khẩu để reset —
   // lệnh "reset mật khẩu" cũ chỉ bịa ra một chuỗi ngẫu nhiên rồi báo "thành
@@ -724,105 +521,6 @@ ${askedForPassword ? '\nℹ️ <i>Tài khoản thành viên đăng nhập bằng
     });
 
     await sendTelegramAlert(logText);
-    return;
-  }
-
-  // ─── THƯ VIỆN ĐƠN VỊ HUGO STUDIO (CUSTOM DENOMINATIONS) ─────────────────────
-  const DENOM_UNIT_MAP = {
-    joyka: { code: 'JOYka', name: 'Kavo', key: 'en', factor: 1 },
-    joyve: { code: 'JOYve', name: 'Velu', key: 'es', factor: 5 },
-    joyra: { code: 'JOYra', name: 'Rami', key: 'zh', factor: 10 },
-    joyse: { code: 'JOYse', name: 'Sela', key: 'id', factor: 16 },
-    joymi: { code: 'JOYmi', name: 'Mira', key: 'vi', factor: 25 },
-    joyti: { code: 'JOYti', name: 'Tinu', key: 'th', factor: 50 },
-    joyzo: { code: 'JOYzo', name: 'Zoma', key: 'ja', factor: 150 },
-    joylu: { code: 'JOYlu', name: 'Luno', key: 'ko', factor: 1350 },
-    kavo:  { code: 'JOYka', name: 'Kavo', key: 'en', factor: 1 },
-    velu:  { code: 'JOYve', name: 'Velu', key: 'es', factor: 5 },
-    rami:  { code: 'JOYra', name: 'Rami', key: 'zh', factor: 10 },
-    sela:  { code: 'JOYse', name: 'Sela', key: 'id', factor: 16 },
-    mira:  { code: 'JOYmi', name: 'Mira', key: 'vi', factor: 25 },
-    tinu:  { code: 'JOYti', name: 'Tinu', key: 'th', factor: 50 },
-    zoma:  { code: 'JOYzo', name: 'Zoma', key: 'ja', factor: 150 },
-    luno:  { code: 'JOYlu', name: 'Luno', key: 'ko', factor: 1350 },
-    joy:   { code: 'JOY',   name: 'JOY',  key: 'vi', factor: 1 },
-    xu:    { code: 'JOY',   name: 'JOY',  key: 'vi', factor: 1 },
-    điểm:  { code: 'JOY',   name: 'JOY',  key: 'vi', factor: 1 },
-    diem:  { code: 'JOY',   name: 'JOY',  key: 'vi', factor: 1 },
-    gem:   { code: 'JOY',   name: 'JOY',  key: 'vi', factor: 1 },
-    gold:  { code: 'JOY',   name: 'JOY',  key: 'vi', factor: 1 },
-  };
-
-  // ─── LỆNH 1: CỘNG / TRỪ / GỬI JOY CHO THÀNH VIÊN (HIỂU ĐƠN VỊ CÁ NHÂN HÓA) ─────
-  const joyEmailFirstRegex = new RegExp(`(gửi|cộng|tặng|thưởng|trừ|chuyển)\\s+(?:đến|cho|vào|của)?\\s*([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,})\\s+([+-]?\\d+(?:[.,]\\d+)?)\\s*(${DENOM_PATTERN})?`, 'i');
-  // `\d` một gạch trong template literal biến thành `d`, tức regex đòi CHỮ CÁI
-  // "d" chứ không phải chữ số — dạng lệnh "cộng 500 joy cho a@b.com" không bao
-  // giờ khớp. Dòng trên (joyEmailFirstRegex) viết đúng `\\d`.
-  const joyAmountFirstRegex = new RegExp(`(gửi|cộng|tặng|thưởng|trừ|chuyển)\\s+([+-]?\\d+(?:[.,]\\d+)?)\\s*(${DENOM_PATTERN})?\\s+(?:đến|cho|vào|của)?\\s*([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,})`, 'i');
-
-  let joyMatch = text.match(joyEmailFirstRegex);
-  let actionWord = '', targetEmail = '', inputAmountNum = 0, unitStr = '';
-
-  if (joyMatch) {
-    actionWord = joyMatch[1].toLowerCase();
-    targetEmail = joyMatch[2].trim().toLowerCase();
-    inputAmountNum = parseFloat(joyMatch[3].replace(',', '.'));
-    unitStr = (joyMatch[4] || '').toLowerCase();
-  } else {
-    joyMatch = text.match(joyAmountFirstRegex);
-    if (joyMatch) {
-      actionWord = joyMatch[1].toLowerCase();
-      inputAmountNum = parseFloat(joyMatch[2].replace(',', '.'));
-      unitStr = (joyMatch[3] || '').toLowerCase();
-      targetEmail = joyMatch[4].trim().toLowerCase();
-    }
-  }
-
-  if (targetEmail && !isNaN(inputAmountNum) && inputAmountNum !== 0) {
-    const bio = await Bio.findOne({ email: targetEmail });
-    if (!bio) {
-      await sendTelegramAlert(`❌ <b>Không tìm thấy thành viên:</b> <code>${targetEmail}</code>`);
-      return;
-    }
-
-    const matchedUnit = DENOM_UNIT_MAP[unitStr];
-    const unitFactor = matchedUnit ? matchedUnit.factor : 1;
-    const unitName = matchedUnit ? matchedUnit.name : (bio.joyDenom || 'JOY');
-
-    // Quy đổi số lượng gõ theo đơn vị custom sang JOY gốc để lưu DB
-    let rawJoyCalculated = Math.round(Math.abs(inputAmountNum) * unitFactor);
-    if (actionWord === 'trừ') rawJoyCalculated = -rawJoyCalculated;
-
-    const updatedBio = await awardJoy(
-      targetEmail,
-      rawJoyCalculated,
-      'admin_adjustment',
-      `Admin chuyển qua Telegram Bot: "${text}"`,
-      { bioDoc: bio }
-    );
-
-    const sign = rawJoyCalculated > 0 ? '+' : '';
-    const formattedRawJoy = `${sign}${rawJoyCalculated.toLocaleString('vi-VN')}`;
-    const formattedInputUnit = `${sign}${Math.abs(inputAmountNum).toLocaleString('vi-VN')} ${unitName}`;
-
-    await AdminAuditLog.create({
-      adminId: 'TELEGRAM_BOT_ADMIN',
-      adminUsername: 'SuperAdmin_Telegram',
-      action: 'telegram_joy_transfer',
-      targetEmail: bio.email,
-      details: { command: text, inputAmountNum, unitStr, rawJoyCalculated, newBalance: updatedBio.joyBalance },
-    });
-
-    const replyHtml = `
-✅ <b>ĐÃ THỰC THI THÀNH CÔNG!</b>
-
-👤 <b>Thành viên:</b> <code>${bio.email}</code> (${bio.displayName || 'Chưa đặt tên'})
-🪙 <b>Đơn vị nhận lệnh:</b> <b>${formattedInputUnit}</b>
-💰 <b>Biến động JOY gốc:</b> <b>${formattedRawJoy} JOY</b>
-📈 <b>Số dư mới:</b> <b>${updatedBio.joyBalance.toLocaleString('vi-VN')} JOY</b> (${bio.joyDenom || 'JOY'})
-    `.trim();
-
-    await sendTelegramAlert(replyHtml);
     return;
   }
 
@@ -953,41 +651,6 @@ ${askedForPassword ? '\nℹ️ <i>Tài khoản thành viên đăng nhập bằng
     return;
   }
 
-  // ─── LỆNH 7: KHÓA / MỞ KHÓA VÍ JOY ──────────────────────────────────────────
-  const walletLockRegex = /(khóa ví|mở khóa ví|khoa vi|mo khoa vi)\s+([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/i;
-  const lockMatch = text.match(walletLockRegex);
-  if (lockMatch) {
-    const lockCmd = lockMatch[1].toLowerCase();
-    const lockEmail = lockMatch[2].trim().toLowerCase();
-    const shouldFreeze = lockCmd.includes('khóa') && !lockCmd.includes('mở');
-
-    const bio = await Bio.findOne({ email: lockEmail });
-    if (!bio) {
-      await sendTelegramAlert(`❌ <b>Không tìm thấy thành viên:</b> <code>${lockEmail}</code>`);
-      return;
-    }
-
-    bio.isJoyWalletFrozen = shouldFreeze;
-    await bio.save();
-
-    await AdminAuditLog.create({
-      adminId: 'TELEGRAM_BOT_ADMIN',
-      adminUsername: 'SuperAdmin_Telegram',
-      action: shouldFreeze ? 'freeze_wallet' : 'unfreeze_wallet',
-      targetEmail: bio.email,
-    });
-
-    const replyHtml = `
-🔒 <b>ĐÃ CẬP NHẬT TRẠNG THÁI VÍ JOY!</b>
-
-👤 <b>Thành viên:</b> <code>${bio.email}</code> (${bio.displayName})
-🛡️ <b>Trạng thái ví:</b> ${shouldFreeze ? '❄️ <b>ĐÃ ĐÓNG BẰNG</b>' : '✅ <b>ĐÃ MỞ KHÓA</b>'}
-    `.trim();
-
-    await sendTelegramAlert(replyHtml);
-    return;
-  }
-
   // ─── LỆNH 3: BÁO CÁO / BRIEFING ──────────────────────────────────────────────
   // ─── LỆNH: TRỢ GIÚP ─────────────────────────────────────────────────────────
   if (findCommand(text)?.id === 'help') {
@@ -1034,10 +697,9 @@ ${askedForPassword ? '\nℹ️ <i>Tài khoản thành viên đăng nhập bằng
   }
 
   if (lowerText === 'báo cáo' || lowerText === 'bao cao' || lowerText === 'briefing' || lowerText === 'status') {
-    const [totalUsers, pendingTickets, frozenWallets] = await Promise.all([
+    const [totalUsers, pendingTickets] = await Promise.all([
       Bio.countDocuments(),
       SupportTicket.countDocuments({ status: 'pending' }),
-      Bio.countDocuments({ isJoyWalletFrozen: true }),
     ]);
 
     const reportHtml = `
@@ -1045,7 +707,6 @@ ${askedForPassword ? '\nℹ️ <i>Tài khoản thành viên đăng nhập bằng
 
 👥 <b>Tổng thành viên:</b> ${totalUsers.toLocaleString()} người
 📩 <b>Support Ticket chờ duyệt:</b> ${pendingTickets} ticket
-❄️ <b>Ví JOY đang đóng băng:</b> ${frozenWallets} tài khoản
 🟢 <b>Bảo trì hệ thống:</b> ${global.IS_SYSTEM_MAINTENANCE ? '🔴 DANG BAT' : '🟢 KHONG'}
     `.trim();
 
@@ -1110,7 +771,7 @@ ${askedForPassword ? '\nℹ️ <i>Tài khoản thành viên đăng nhập bằng
 
 // Bí mật webhook: Telegram gắn nó vào header X-Telegram-Bot-Api-Secret-Token,
 // đây là THỨ DUY NHẤT chứng minh request đến từ Telegram. Không có nó thì ai
-// biết URL cũng POST được `{message:{chat:{id:<id Boss>},text:"Gửi ... JOY"}}`
+// biết URL cũng POST được `{message:{chat:{id:<id Boss>},text:"Khóa tài khoản ..."}}`
 // và chiếm trọn quyền admin. Suy ra từ JWT_SECRET để khỏi thêm biến môi trường
 // và vẫn ổn định qua mỗi lần khởi động lại.
 // ponytail: đổi sang biến TELEGRAM_WEBHOOK_SECRET riêng nếu sau này cần xoay
@@ -1219,8 +880,7 @@ export async function initTelegramBot() {
           url,
           secret_token: webhookSecret(),
           allowed_updates: ['message', 'callback_query'],
-          // Bỏ hàng đợi cũ: phát lại một lệnh "Gửi 5000 JOY" từ tuần trước là
-          // cộng tiền lần hai.
+          // Bỏ hàng đợi cũ: phát lại một lệnh từ tuần trước là chạy lần hai.
           drop_pending_updates: true,
         }),
       }).then((x) => x.json());

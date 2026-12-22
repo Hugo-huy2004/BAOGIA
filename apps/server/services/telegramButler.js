@@ -17,9 +17,6 @@ const compactBio = (b) => ({
   ten: b.displayName || 'chưa đặt tên',
   email: b.email,
   slug: b.slug || '',
-  vi: Number(b.joyBalance || 0),
-  donVi: b.joyDenom || 'JOY',
-  viKhoa: Boolean(b.isJoyWalletFrozen),
   taiKhoan: b.status === 'suspended' ? 'đình chỉ' : 'hoạt động',
 });
 
@@ -34,18 +31,12 @@ const TOOL_IMPL = {
   },
 
   async thong_ke_he_thong() {
-    const [members, tickets, frozen, suspended] = await Promise.all([
+    const [members, tickets, suspended] = await Promise.all([
       Bio.countDocuments(),
       SupportTicket.countDocuments({ status: 'pending' }),
-      Bio.countDocuments({ isJoyWalletFrozen: true }),
       Bio.countDocuments({ status: 'suspended' }),
     ]);
-    return { thanhVien: members, ticketCho: tickets, viDongBang: frozen, taiKhoanDinhChi: suspended, baoTri: Boolean(global.IS_SYSTEM_MAINTENANCE) };
-  },
-
-  async top_joy({ so_luong = 5 }) {
-    const rows = await Bio.find().sort({ joyBalance: -1 }).limit(Math.min(10, Number(so_luong) || 5)).lean();
-    return { danhSach: rows.map(compactBio) };
+    return { thanhVien: members, ticketCho: tickets, taiKhoanDinhChi: suspended, baoTri: Boolean(global.IS_SYSTEM_MAINTENANCE) };
   },
 
   async thanh_vien_moi({ so_luong = 5 }) {
@@ -73,13 +64,8 @@ const TOOLS = [{
     },
     {
       name: 'thong_ke_he_thong',
-      description: 'Số liệu tổng: tổng thành viên, ticket chờ, ví đóng băng, tài khoản đình chỉ, trạng thái bảo trì.',
+      description: 'Số liệu tổng: tổng thành viên, ticket chờ, tài khoản đình chỉ, trạng thái bảo trì.',
       parameters: { type: 'OBJECT', properties: {} },
-    },
-    {
-      name: 'top_joy',
-      description: 'Danh sách thành viên nhiều JOY nhất.',
-      parameters: { type: 'OBJECT', properties: { so_luong: { type: 'NUMBER' } } },
     },
     {
       name: 'thanh_vien_moi',
@@ -102,7 +88,7 @@ const TOOLS = [{
       parameters: {
         type: 'OBJECT',
         properties: {
-          lenh: { type: 'STRING', description: 'Câu lệnh đúng cú pháp, ví dụ: Khóa ví an@gmail.com' },
+          lenh: { type: 'STRING', description: 'Câu lệnh đúng cú pháp, ví dụ: Khóa tài khoản an@gmail.com' },
           giai_thich: { type: 'STRING', description: 'Một câu nói với Boss là sắp làm gì' },
         },
         required: ['lenh'],
@@ -120,7 +106,7 @@ Khi Boss muốn LÀM một việc, gọi công cụ de_xuat_lenh với đúng m�
 ${capabilityList()}
 
 QUY TẮC:
-- Không bịa email. Thiếu email hoặc thiếu số tiền thì HỎI LẠI Boss, đừng đề xuất lệnh.
+- Không bịa email. Thiếu email thì HỎI LẠI Boss, đừng đề xuất lệnh.
 - Chỉ đề xuất khi Boss thật sự muốn làm ngay; hỏi han hay trò chuyện thì trả lời bình thường.
 - Trả lời bằng HTML Telegram (<b>đậm</b>, <code>mã</code>), KHÔNG dùng Markdown.`;
 }

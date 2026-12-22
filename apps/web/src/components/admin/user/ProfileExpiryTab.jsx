@@ -8,8 +8,7 @@ import { countryDisplayName } from "../../../lib/profileDisplay";
  *
  * Bản cũ có hai bố cục khác nhau cho xem và sửa: nhiều ô chỉ hiện khi bấm sửa
  * (quốc gia, toạ độ, ngày sinh), ô khác chỉ hiện khi xem (thẻ địa chỉ gộp), và
- * nút lưu gửi lại MỌI ô — kể cả ô admin không chạm (đơn vị JOY mặc định 'vi'
- * ghi đè 'JOY'). Ở đây mỗi thông tin là một dòng cố định trong một nhóm; xem
+ * nút lưu gửi lại MỌI ô — kể cả ô admin không chạm. Ở đây mỗi thông tin là một dòng cố định trong một nhóm; xem
  * thì hiện giá trị, sửa thì dòng đó thành ô nhập tại chỗ, và chỉ gửi những ô đã
  * đổi.
  */
@@ -145,7 +144,7 @@ function StatusChip({ icon, label, value, tone }) {
   );
 }
 
-export default function ProfileExpiryTab({ bio, saving, onSave, onExtend, onSetExpiry, onToggleWalletFreeze, onRevokeSession }) {
+export default function ProfileExpiryTab({ bio, saving, onSave, onExtend, onSetExpiry, onRevokeSession }) {
   const initial = useMemo(() => formFromBio(bio), [bio]);
   const [form, setForm] = useState(initial);
   const [editing, setEditing] = useState(false);
@@ -250,8 +249,6 @@ export default function ProfileExpiryTab({ bio, saving, onSave, onExtend, onSetE
 
       {/* ── Trạng thái nhanh ── */}
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
-        <StatusChip label="Ví JOY" icon={bio.isJoyWalletFrozen ? "ac_unit" : "check_circle"}
-          value={bio.isJoyWalletFrozen ? "Đang đóng băng" : "Hoạt động"} tone={bio.isJoyWalletFrozen ? "bad" : "ok"} />
         <StatusChip label="Hồ sơ bắt buộc" icon={bio.onboardingCompleted ? "task_alt" : "pending"}
           value={bio.onboardingCompleted ? "Đã đủ" : "Còn thiếu"} tone={bio.onboardingCompleted ? "ok" : "warn"} />
         <StatusChip label="Kiểm tra định kỳ" icon={icFailed ? "gpp_bad" : icOverdue ? "pending" : "verified_user"}
@@ -316,7 +313,6 @@ export default function ProfileExpiryTab({ bio, saving, onSave, onExtend, onSetE
           </Row>
           <Row label="Ngày tạo tài khoản">{formatDate(bio.createdAt) || <Empty />}</Row>
           <Row label="Trang Bio">{bio.slug ? `/bio/${bio.slug}` : <Empty />}</Row>
-          <Row label="Mã giới thiệu">{bio.referralCode || <Empty />}</Row>
         </Section>
 
         <Section icon="person" title="Cá nhân">
@@ -397,11 +393,6 @@ export default function ProfileExpiryTab({ bio, saving, onSave, onExtend, onSetE
       <section className="rounded-3xl border border-slate-200 bg-slate-50 p-4 dark:border-white/10 dark:bg-white/[0.03]">
         <h4 className="text-[12px] font-black uppercase tracking-widest text-slate-600 dark:text-slate-300">Thao tác quản trị</h4>
         <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
-          <button type="button" onClick={onToggleWalletFreeze}
-            className="flex items-center justify-center gap-2 rounded-2xl border border-slate-300 bg-white px-3 py-3 text-[12px] font-extrabold text-slate-900 hover:bg-slate-100 dark:border-white/15 dark:bg-white/5 dark:text-white dark:hover:bg-white/10">
-            <span className="material-symbols-outlined text-lg" aria-hidden="true">{bio.isJoyWalletFrozen ? "lock_open" : "ac_unit"}</span>
-            {bio.isJoyWalletFrozen ? "Mở đóng băng ví" : "Đóng băng ví JOY"}
-          </button>
           <button type="button" onClick={onRevokeSession}
             className="flex items-center justify-center gap-2 rounded-2xl bg-rose-600 px-3 py-3 text-[12px] font-extrabold text-white hover:bg-rose-500">
             <span className="material-symbols-outlined text-lg" aria-hidden="true">logout</span>

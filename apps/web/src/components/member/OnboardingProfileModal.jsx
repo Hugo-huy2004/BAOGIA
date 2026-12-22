@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { JOY_DENOMS, denomKey } from "../../../../../packages/shared/joyCurrency";
 import { languageLabel, persistAppLanguage, SELECTABLE_LANGUAGES } from "../../i18n/languages";
 import { countryDisplayName, formatFullAddress } from "../../lib/profileDisplay";
 import { getPreciseLocation } from "../../utils/geoCache";
@@ -64,12 +63,10 @@ export default function OnboardingProfileModal({ email, onDone, onSkip, blocking
   const setValue = (key, value) => setValues((current) => ({ ...current, [key]: value }));
 
   // Nhãn của các lựa chọn do CLIENT dựng: tên ngôn ngữ viết bằng chính tiếng đó
-  // (`languageLabel`) và đơn vị JOY lấy từ shared/joyCurrency. Server chỉ gửi mã
+  // (`languageLabel`). Server chỉ gửi mã
   // xuống, nên không có chuỗi giao diện nào nằm ở backend.
   const optionLabel = (fieldKey, value) => {
-    if (fieldKey === "language") return languageLabel(value);
-    const denom = JOY_DENOMS[value];
-    return denom ? `${denom.code} — ${denom.name} · ${languageLabel(value)}` : value;
+    return fieldKey === "language" ? languageLabel(value) : value;
   };
 
   const countryName = (code) => {
@@ -79,14 +76,9 @@ export default function OnboardingProfileModal({ email, onDone, onSkip, blocking
     ? SELECTABLE_LANGUAGES.map(({ code }) => ({ value: code }))
     : step?.options || [];
 
-  // Chọn ngôn ngữ là đổi giao diện NGAY (thấy liền kết quả, không phải đoán), và
-  // gợi ý luôn đơn vị JOY của nước đó — vẫn đổi được, chỉ là mặc định hợp lý.
+  // Chọn ngôn ngữ là đổi giao diện NGAY (thấy liền kết quả, không phải đoán).
   const chooseLanguage = (code) => {
-    setValues((current) => ({
-      ...current,
-      language: code,
-      joyDenom: current.joyDenom || denomKey(code),
-    }));
+    setValue("language", code);
     persistAppLanguage(code);
     i18n.changeLanguage(code);
   };
@@ -244,7 +236,7 @@ export default function OnboardingProfileModal({ email, onDone, onSkip, blocking
                 type="button"
                 onClick={() => { setError(""); setStepIndex((index) => index - 1); }}
                 disabled={submitting}
-                aria-label={t("memberPortal.joy.particle.back")}
+                aria-label={t("memberPortal.onboarding.back")}
                 className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-muted text-foreground disabled:opacity-40"
               >
                 <span className="material-symbols-outlined text-[18px]">arrow_back_ios_new</span>
