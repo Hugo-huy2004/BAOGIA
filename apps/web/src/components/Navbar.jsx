@@ -1,182 +1,101 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { AnimatePresence, motion, useMotionValue, useSpring } from "motion/react";
-import MobileDrawer from "./MobileDrawer";
+import { ArrowUpRight, ChevronDown, Heart, Menu, Moon, Sun, UserRound, X } from "lucide-react";
 import HugoLogo from "./HugoLogo";
-import { AccountOrb } from "./NavDock";
+import { FREE_TOOLS } from "../data/freeTools";
+import { servicePackages } from "../data/servicePackages";
 import { changeAppLanguage } from "../i18n/config";
 import { SELECTABLE_LANGUAGES, languageCode } from "../i18n/languages";
+import { getMemberSession, isAdminAuthenticated, isMemberAuthenticated } from "../services/api/core/authSession";
+import "./navbar.css";
 
-// Header (08/11/2026): mờ tới mức gần như không có — chỉ còn lớp blur, không
-// viền, không nền; wordmark + mục in hoa như portfolio, viên nền trượt theo
-// chuột, ẩn khi vuốt xuống, hiện lại khi vuốt lên. Lớp `dark` bật khi nền phía
-// sau tối để NavDock/Drawer đổi token theo.
-//
-// HIỆU NĂNG (09/11): thanh này có ở mọi trang. Đọc cuộn gộp theo khung hình
-// (rAF); dò màu nền (elementsFromPoint + getComputedStyle bắt trình duyệt tính
-// lại bố cục) chỉ chạy tối đa ~4 lần/giây. Trước đó chạy ở MỌI sự kiện cuộn
-// và làm cả web giật. Trang cuộn ở #root (mặc định) hoặc ở cửa sổ (trang kể
-// chuyện bật html.doc-scroll) — nghe cả hai.
+// Thanh điều hướng (22/12/2026): một tấm biển nổi màu đêm, giống nhau ở mọi trang và cả hai giao diện,
+// nên không còn phải dò màu nền phía sau. Dây đèn dưới mép sáng dần theo tiến độ đọc.
+const COPY = {
+  vi: { village: "Làng Hugo", tools: "Tiện ích", projects: "Dự án", toolsNote: "Miễn phí, phi lợi nhuận", all: "Xem tất cả dịch vụ", login: "Đăng nhập", account: "Tài khoản" },
+  en: { village: "Hugo village", tools: "Tools", projects: "Projects", toolsNote: "Free, nonprofit", all: "See all services", login: "Sign in", account: "Account" },
+  zh: { village: "Hugo 村", tools: "工具", projects: "项目", toolsNote: "免费、非营利", all: "查看全部服务", login: "登录", account: "账户" },
+};
+const TONES = { "hugo-one": "#22d3c5", "hugo-story": "#a77bff", "hugo-flow-plus": "#ff9a4a" }, SHORT = { vi: "VI", en: "EN", zh: "中" }, BULBS = 24;
 
-// Nền ngay dưới thanh sáng hay tối? Đi từ phần tử phía sau lên tới nền đặc đầu
-// tiên — thanh gần như trong suốt nên màu chữ phải theo nền, không theo theme.
-function surfaceIsLight(y) {
-  const behind = document.elementsFromPoint(window.innerWidth / 2, y).find((el) => !el.closest("[data-hs-nav]"));
-  for (let node = behind; node; node = node.parentElement) {
-    const [r, g, b, a = 1] = getComputedStyle(node).backgroundColor.match(/[\d.]+/g)?.map(Number) ?? [];
-    if (a > 0.5) return 0.2126 * r + 0.7152 * g + 0.0722 * b > 160;
-  }
-  return !document.documentElement.classList.contains("dark");
-}
-
-const SHORT = { vi: "VI", en: "EN", zh: "中" };
-
-// Nút bên phải theo portfolio: đổi sáng/tối (vòng tròn lan từ nút, View
-// Transition) + viên ngôn ngữ (quả địa cầu + mã) mở danh sách.
-function NavActions() {
-  const { t, i18n } = useTranslation();
+/** Đổi sáng/tối: vòng tròn lan ra từ nút (View Transition), hoặc đổi ngay khi máy chọn giảm chuyển động. */
+function useTheme() {
   const [dark, setDark] = useState(() => document.documentElement.classList.contains("dark"));
-  const current = languageCode(i18n.resolvedLanguage || i18n.language);
-  const toggleTheme = (event) => {
-    const next = !dark;
+  const toggle = (event) => {
+    const next = !dark, box = event.currentTarget.getBoundingClientRect(), x = box.left + box.width / 2, y = box.top + box.height / 2;
     try { localStorage.setItem("hugo-theme", next ? "dark" : "light"); } catch { /* chỉ là tiện ích */ }
     const apply = () => { document.documentElement.classList.toggle("dark", next); setDark(next); };
     if (!document.startViewTransition || window.matchMedia("(prefers-reduced-motion: reduce)").matches) { apply(); return; }
-    const box = event.currentTarget.getBoundingClientRect();
-    const x = box.left + box.width / 2;
-    const y = box.top + box.height / 2;
     const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
-    document.startViewTransition(apply).ready.then(() => {
-      document.documentElement.animate(
-        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
-        { duration: 700, easing: "cubic-bezier(.16,1,.3,1)", pseudoElement: "::view-transition-new(root)" },
-      );
-    });
+    document.startViewTransition(apply).ready.then(() => { document.documentElement.animate({ clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] }, { duration: 700, easing: "cubic-bezier(.16,1,.3,1)", pseudoElement: "::view-transition-new(root)" }); }).catch(() => {});
   };
-  const pick = (code, details) => { details?.removeAttribute("open"); if (code !== current) changeAppLanguage(code); };
-  return (
-    <div className="hidden items-center gap-2 sm:flex">
-      <button type="button" onClick={toggleTheme}
-        aria-label={dark ? t("navbar.lightMode", "Giao diện sáng") : t("navbar.darkMode", "Giao diện tối")}
-        className="grid h-11 w-11 place-items-center rounded-xl text-foreground/90 transition-colors hover:bg-foreground/10">
-        <span className="material-symbols-outlined text-[22px]" aria-hidden="true">{dark ? "light_mode" : "dark_mode"}</span>
-      </button>
-      <details className="group relative">
-        <summary aria-label={t("navbar.chooseLanguage", "Chọn ngôn ngữ")}
-          className="flex h-11 cursor-pointer list-none items-center gap-2 rounded-2xl bg-foreground/10 px-4 text-[13px] font-bold text-foreground/90 transition-colors hover:bg-foreground/15 [&::-webkit-details-marker]:hidden">
-          <span className="material-symbols-outlined text-[20px]" aria-hidden="true">language</span>
-          {SHORT[current] || current.toUpperCase()}
-        </summary>
-        <div role="menu" className="absolute right-0 top-[calc(100%+8px)] grid min-w-[170px] gap-0.5 rounded-2xl border border-foreground/10 bg-background p-1.5 shadow-xl">
-          {SELECTABLE_LANGUAGES.map((language) => (
-            <button key={language.code} type="button" role="menuitem"
-              onClick={(event) => pick(language.code, event.currentTarget.closest("details"))}
-              className={`flex h-11 items-center justify-between rounded-xl px-3 text-left text-sm font-semibold transition-colors hover:bg-foreground/5 ${language.code === current ? "text-foreground" : "text-foreground/60"}`}>
-              {language.label}{language.code === current && <span className="material-symbols-outlined text-[18px]" aria-hidden="true">check</span>}
-            </button>
-          ))}
-        </div>
-      </details>
-      <AccountOrb />
-    </div>
-  );
+  return [dark, toggle];
+}
+
+function Languages() {
+  const { t, i18n } = useTranslation(), current = languageCode(i18n.resolvedLanguage || i18n.language);
+  return <div className="nv-lang" role="group" aria-label={t("navbar.chooseLanguage", "Chọn ngôn ngữ")}>{SELECTABLE_LANGUAGES.map(({ code, label }) => <button key={code} type="button" aria-pressed={code === current} aria-label={label} title={label} onClick={() => code !== current && changeAppLanguage(code)}>{SHORT[code] || code.toUpperCase()}</button>)}</div>;
 }
 
 export default function Navbar() {
-  const { pathname } = useLocation();
-  const { t } = useTranslation();
-  const [hovered, setHovered] = useState(null);
-  const [hidden, setHidden] = useState(false);
-  const scrolled = useMotionValue(0);
-  const progress = useSpring(scrolled, { stiffness: 180, damping: 28, mass: 0.25 });
-  const [onLight, setOnLight] = useState(false);
+  const { pathname } = useLocation(), { t, i18n } = useTranslation(), lang = (i18n.resolvedLanguage || "vi").slice(0, 2), c = COPY[lang] || COPY.en;
+  const [open, setOpen] = useState(""), [hidden, setHidden] = useState(false), [dark, toggleTheme] = useTheme();
+  const bar = useRef(null), sheet = useRef(null), leaving = useRef(0);
+  const session = getMemberSession(), home = isAdminAuthenticated() ? "/admin" : isMemberAuthenticated() ? "/member" : "/login";
+
+  // Trang cuộn ở #root (mặc định) hoặc ở cửa sổ (html.doc-scroll): nghe cả hai, gộp theo khung hình.
   useEffect(() => {
-    const root = document.getElementById("root");
-    let frame = 0;
-    let last = 0;
-    let lastProbe = 0;
+    const root = document.getElementById("root"); let frame = 0, last = 0;
     const read = () => {
-      frame = 0;
-      const docScroll = document.documentElement.classList.contains("doc-scroll");
-      const y = docScroll ? window.scrollY : root?.scrollTop || 0;
-      const max = docScroll ? document.documentElement.scrollHeight - window.innerHeight : (root?.scrollHeight || 0) - (root?.clientHeight || 0);
-      scrolled.set(max > 0 ? y / max : 0);
-      setHidden(y > last && y > 120);
-      last = y;
-      const now = performance.now();
-      if (now - lastProbe > 250) { lastProbe = now; setOnLight(surfaceIsLight(72)); }
+      frame = 0; const own = document.documentElement.classList.contains("doc-scroll"), box = own ? document.documentElement : root, y = own ? window.scrollY : root?.scrollTop || 0, max = (box?.scrollHeight || 0) - (own ? window.innerHeight : root?.clientHeight || 0);
+      bar.current?.style.setProperty("--lit", max > 40 ? Math.round((y / max) * BULBS) : 0); if (Math.abs(y - last) > 4) { setHidden(y > last && y > 140); if (y > last) setOpen(""); last = y; }
     };
-    const onScroll = () => { if (!frame) frame = requestAnimationFrame(read); };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    root?.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      root?.removeEventListener("scroll", onScroll);
-      cancelAnimationFrame(frame);
-    };
-  }, [scrolled]);
-  useEffect(() => {
-    const check = () => setOnLight(surfaceIsLight(72));
-    const late = setTimeout(check, 600); // trang lazy: đợi chunk vẽ xong
-    check();
-    return () => clearTimeout(late);
+    const onScroll = () => { frame ||= requestAnimationFrame(read); };
+    window.addEventListener("scroll", onScroll, { passive: true }); root?.addEventListener("scroll", onScroll, { passive: true }); read();
+    return () => { window.removeEventListener("scroll", onScroll); root?.removeEventListener("scroll", onScroll); cancelAnimationFrame(frame); };
   }, [pathname]);
+  useEffect(() => { setOpen(""); setHidden(false); sheet.current?.close(); }, [pathname]);
+  useEffect(() => {
+    if (!open) return undefined;
+    const away = (e) => { if (e.type === "keydown" ? e.key === "Escape" : !bar.current?.contains(e.target)) setOpen(""); };
+    document.addEventListener("pointerdown", away); document.addEventListener("keydown", away); return () => { document.removeEventListener("pointerdown", away); document.removeEventListener("keydown", away); };
+  }, [open]);
 
-  const items = [
-    { to: "/", label: t("footer.introduction", "Giới thiệu") },
-    { to: "/services", label: t("navbar.services", "Dịch vụ") },
-    { to: "/project", label: t("projectsPage.navLabel", "Dự án") },
-    { to: "/faq", label: t("navbar.faq", "Hỏi đáp") },
-  ];
-
-  const hover = (key) => ({ onMouseEnter: () => setHovered(key), onFocus: () => setHovered(key) });
-  const pill = (key) => (
-    <AnimatePresence>
-      {hovered === key && (
-        <motion.span layoutId="hs-nav-pill" aria-hidden="true"
-          className="absolute inset-x-[-10px] inset-y-1.5 -z-10 rounded-xl bg-foreground/10"
-          initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-          transition={{ type: "spring", stiffness: 420, damping: 34 }} />
-      )}
-    </AnimatePresence>
-  );
-  const linkClass = (active) =>
-    `relative isolate inline-flex h-11 items-center text-[12px] font-semibold uppercase tracking-[0.1em] outline-none transition-colors ${active ? "text-foreground" : "text-foreground/70 hover:text-foreground"}`;
+  const active = (path) => (path === "/" ? pathname === "/" : pathname.startsWith(path)) ? { "aria-current": "page" } : {};
+  const services = servicePackages.map((p) => <li key={p.id}><Link to={`/services/${p.slug}`} viewTransition style={{ "--tone": TONES[p.id] }} {...active(`/services/${p.slug}`)}><b translate="no">{p.name}</b><span>{t(`servicePkg.items.${p.id}.title`)}</span></Link></li>);
+  const tools = FREE_TOOLS.map((p) => <li key={p.id}><a href={p.href} target="_blank" rel="noreferrer" style={{ "--tone": p.color }}><b translate="no">{p.name}<ArrowUpRight size={15} aria-hidden="true" /></b><span>{p.about[lang] || p.about.en}</span></a></li>);
+  // Chuột rê vào là mở, rời ra chờ một nhịp mới đóng; bàn phím và chạm dùng nút bấm.
+  const hover = (id) => ({ onPointerEnter: (e) => { if (e.pointerType === "mouse") { clearTimeout(leaving.current); setOpen(id); } }, onPointerLeave: (e) => { if (e.pointerType === "mouse") { clearTimeout(leaving.current); leaving.current = setTimeout(() => setOpen(""), 180); } } });
+  const group = (id, label, list, foot, on) => <div className="nv-group" {...hover(id)}><button type="button" aria-expanded={open === id} aria-controls={`nv-${id}`} data-on={on || undefined} onClick={(e) => setOpen(open === id && e.detail === 0 ? "" : id)}>{label}<ChevronDown size={15} aria-hidden="true" /></button><div id={`nv-${id}`} className="nv-drop" hidden={open !== id}><ul>{list}</ul>{foot}</div></div>;
+  const theme = <button type="button" className="nv-icon" onClick={toggleTheme} aria-label={dark ? t("navbar.lightMode", "Giao diện sáng") : t("navbar.darkMode", "Giao diện tối")}>{dark ? <Sun size={19} aria-hidden="true" /> : <Moon size={19} aria-hidden="true" />}</button>;
+  const account = <Link className="nv-account" to={home} viewTransition title={session?.displayName}>{session?.avatarUrl ? <img src={session.avatarUrl} alt="" referrerPolicy="no-referrer" /> : <UserRound size={17} aria-hidden="true" />}<span>{session ? c.account : c.login}</span></Link>;
 
   return (
-    <>
-      <motion.div aria-hidden="true" style={{ scaleX: progress }}
-        className="fixed inset-x-0 top-0 z-[60] h-0.5 origin-left bg-[linear-gradient(90deg,#b600a8,#7621b0,#be4c00)]" />
-      <motion.header
-        animate={{ y: hidden ? "-110%" : "0%" }}
-        transition={{ type: "spring", stiffness: 380, damping: 38 }}
-        onFocusCapture={() => setHidden(false)}
-        data-hs-nav
-        className={`${onLight ? "" : "dark"} sticky top-0 z-50 w-full bg-transparent pt-[env(safe-area-inset-top,0px)] text-foreground backdrop-blur-md transition-colors duration-300`}
-      >
-        <nav aria-label={t("navbar.main", "Điều hướng chính")} onMouseLeave={() => setHovered(null)}
-          className="mx-auto flex h-[60px] max-w-[1280px] items-center justify-between gap-4 px-[clamp(1rem,3.5vw,2.5rem)]">
-          <Link to="/" viewTransition aria-label="Hugo Studio" {...hover("home")}
-            className="relative isolate inline-flex h-11 shrink-0 items-center gap-2.5 text-[14px] font-bold uppercase tracking-[0.08em] text-foreground">
-            {pill("home")}<HugoLogo className="h-7 w-7" /><span translate="no">Hugo Studio</span>
-          </Link>
+    <header className="nv" data-hs-nav data-hidden={(hidden && !open) || undefined} onFocusCapture={() => setHidden(false)}>
+      <nav ref={bar} className="nv-bar" aria-label={t("navbar.main", "Điều hướng chính")}>
+        <Link to="/" viewTransition className="nv-brand" aria-label="Hugo Studio"><HugoLogo className="h-7 w-7" /><span translate="no">Hugo Studio</span></Link>
+        <div className="nv-links">
+          <Link to="/" viewTransition {...active("/")}>{c.village}</Link>
+          {group("services", t("navbar.services", "Dịch vụ"), services, <Link to="/services" viewTransition className="nv-foot">{c.all}</Link>, pathname.startsWith("/services"))}
+          {group("tools", c.tools, tools, <p className="nv-foot">{c.toolsNote}</p>)}
+          <Link to="/project" viewTransition {...active("/project")}>{c.projects}</Link>
+          <Link to="/faq" viewTransition {...active("/faq")}>{t("navbar.faq", "Hỏi đáp")}</Link>
+        </div>
+        <div className="nv-end"><Languages />{theme}{account}<button type="button" className="nv-icon nv-burger" aria-label={t("navbar.openMenu", "Mở menu")} aria-haspopup="dialog" onClick={() => sheet.current?.showModal()}><Menu size={21} aria-hidden="true" /></button></div>
+        <span className="nv-bulbs" aria-hidden="true">{Array.from({ length: BULBS }, (_, i) => <i key={i} style={{ "--i": i }} />)}</span>
+      </nav>
 
-          <div className="hidden items-center gap-[clamp(16px,3.5vw,44px)] lg:flex">
-            {items.map((item) => (
-              <Link key={item.to} to={item.to} viewTransition {...hover(item.to)}
-                aria-current={pathname === item.to ? "page" : undefined} className={linkClass(pathname === item.to)}>
-                {pill(item.to)}{item.label}
-              </Link>
-            ))}
-          </div>
-
-          <div className="flex shrink-0 items-center gap-2">
-            <NavActions />
-            <MobileDrawer />
-          </div>
-        </nav>
-      </motion.header>
-    </>
+      {/* <dialog> tự giữ tiêu điểm, tự đóng bằng Esc và khoá phần phía sau. */}
+      <dialog ref={sheet} className="nv-sheet" aria-label={t("navbar.mainMenu", "Menu chính")} onClick={(e) => { if (e.target === e.currentTarget || e.target.closest("a")) sheet.current.close(); }}>
+        <div className="nv-sheet-in">
+          <div className="nv-sheet-top"><Link to="/" className="nv-brand" aria-label="Hugo Studio"><HugoLogo className="h-7 w-7" /><span translate="no">Hugo Studio</span></Link><button type="button" className="nv-icon" aria-label={t("navbar.closeMenu", "Đóng menu")} onClick={() => sheet.current.close()}><X size={21} aria-hidden="true" /></button></div>
+          <div className="nv-main"><Link to="/" {...active("/")}>{c.village}</Link><Link to="/project" {...active("/project")}>{c.projects}</Link><Link to="/faq" {...active("/faq")}>{t("navbar.faq", "Hỏi đáp")}</Link></div>
+          <h2><Link to="/services">{t("navbar.services", "Dịch vụ")}</Link></h2><ul>{services}</ul>
+          <h2>{c.tools}</h2><ul>{tools}</ul>
+          <div className="nv-sheet-end"><Languages />{theme}<button type="button" className="nv-icon" aria-label={t("footer.supportServer", "Ủng hộ máy chủ")} onClick={() => { sheet.current.close(); window.dispatchEvent(new CustomEvent("open-donation")); }}><Heart size={19} aria-hidden="true" /></button>{account}</div>
+        </div>
+      </dialog>
+    </header>
   );
 }
