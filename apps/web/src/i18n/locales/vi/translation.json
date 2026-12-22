@@ -86,15 +86,23 @@
     "faqs": [
       {
         "question": "Hugo Studio là gì?",
-        "answer": "Hugo Studio là dự án cá nhân, phi lợi nhuận của Hugo Wishpax tại Sài Gòn: một nơi làm website và mở ba tiện ích miễn phí là Education, QR Hugo và Kairo."
+        "answer": "Hugo Studio là dự án cá nhân, phi lợi nhuận của Hugo Wishpax tại Sài Gòn: một nơi làm website và mở ba tiện ích miễn phí là Hugo Lab, QR Hugo và Kairo."
       },
       {
         "question": "Hugo Studio làm những loại website nào?",
         "answer": "Có ba kiểu. Hugo One là một trang. Hugo Story có bốn trang. Hugo Flow+ có thêm một chức năng, như lịch hẹn, và trang quản lý riêng."
       },
       {
-        "question": "Education, QR Hugo và Kairo dùng để làm gì?",
-        "answer": "Education có khoá học ngắn về lập trình web và SQL cho học sinh, sinh viên. QR Hugo tạo mã QR có màu và logo riêng. Kairo gom việc, lịch học và thư về một màn hình, vào bằng lời mời. Cả ba đều miễn phí."
+        "question": "Làm website chuẩn SEO có chắc lên trang đầu Google không?",
+        "answer": "Không ai hứa trước được thứ hạng, kể cả mình. Trang chuẩn SEO giúp máy tìm kiếm đọc và hiểu đúng nội dung; thứ hạng còn tuỳ nội dung, độ tin cậy và người tìm."
+      },
+      {
+        "question": "AEO khác SEO ở chỗ nào?",
+        "answer": "SEO giúp trang được tìm thấy trên máy tìm kiếm. AEO giúp trợ lý AI trích đúng câu trả lời từ trang và dẫn nguồn. Hai việc dùng chung một nền: nội dung rõ, dữ liệu có nhãn, trang đọc được ngay."
+      },
+      {
+        "question": "Hugo Lab, QR Hugo và Kairo dùng để làm gì?",
+        "answer": "Hugo Lab chia sẻ các bài ngắn về lập trình web và SQL cho học sinh, sinh viên. QR Hugo tạo mã QR có màu và logo riêng. Kairo gom việc, lịch học và thư về một màn hình, vào bằng lời mời. Cả ba đều miễn phí."
       },
       {
         "question": "Team Hugo Studio có bao nhiêu thành viên?",
@@ -988,7 +996,7 @@
   },
   "servicePkg": {
     "gets": "Trang có gì",
-    "back": "Về làng",
+    "back": "Về trang chủ",
     "more": "Xem kiểu khác",
     "note": "Trang này để giới thiệu cách làm. Không bán hàng, không nhận đặt mua hay thanh toán tại đây.",
     "items": {

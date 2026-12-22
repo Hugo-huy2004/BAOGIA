@@ -5,7 +5,7 @@ import { ball, box, merge, paint, star, tube } from "./models";
 const torus = (r, t, x, y, z, color, arcs = Math.PI * 2) => paint(new THREE.TorusGeometry(r, t, 8, 24, arcs).rotateX(Math.PI / 2).translate(x, y, z), color);
 const R = 0.34; // head
 /** A stocking cap in one piece: a round tube along a bent line that grows thinner towards its tip. */
-function sock(line, from, to, color, n = 26, m = 20) {
+export function sock(line, from, to, color, n = 26, m = 20) {
   const path = new THREE.CatmullRomCurve3(line.map((p) => new THREE.Vector3(...p))), g = new THREE.TubeGeometry(path, n, 1, m), p = g.attributes.position, c = new THREE.Vector3(), v = new THREE.Vector3();
   for (let i = 0; i <= n; i += 1) { path.getPointAt(i / n, c); const r = to + (from - to) * (1 - i / n) ** 1.2; for (let j = 0; j <= m; j += 1) { const k = i * (m + 1) + j; v.fromBufferAttribute(p, k).sub(c).multiplyScalar(r).add(c); p.setXYZ(k, v.x, v.y, v.z); } }
   g.computeVertexNormals(); return paint(g, color);
@@ -27,6 +27,9 @@ const HAIR = {
   long: (c) => [ball(R + 0.02, 0, 0.03, -0.05, c, 1), ball(0.2, 0, -0.26, -0.24, c, 1.4), ball(0.17, 0, -0.5, -0.25, c, 1.3), ball(0.1, -0.29, -0.14, 0.03, c, 1.7), ball(0.1, 0.29, -0.14, 0.03, c, 1.7)],
   bun: (c) => [ball(R + 0.012, 0, 0.035, -0.045, c, 0.97), ball(0.16, 0, 0.36, -0.16, c)],
 };
+/** Under a hat the hair lies flat: everything above the rim is pressed onto the head, so nothing sticks through. */
+const RIM = { beanie: 0.1, santa: 0.1, elf: 0.1, top: 0.19, guard: 0.15, beret: 0.24, scarf: 0 };
+const flat = (list, hat) => { const rim = RIM[hat]; if (rim !== undefined) list.forEach((g) => { const p = g.attributes.position; for (let i = 0; i < p.count; i += 1) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), far = Math.hypot(x, y / 0.95, z); if (y > rim && far > R - 0.012) { const k = (R - 0.012) / far; p.setXYZ(i, x * k, y * k, z * k); } } }); return list; };
 const matter = new THREE.MeshLambertMaterial({ vertexColors: true });
 /** look: { coat, trim, knit, hat, hair, hairTone, skin, beard, glasses, apron, size }. The visitor (hero) has finer clothes, a scarf and a pompom that swing. */
 export function buildPerson(first, hero = false, shadows = false) {
@@ -54,7 +57,7 @@ export function buildPerson(first, hero = false, shadows = false) {
       ...(l.pack ? [box(0.36, 0.42, 0.18, 0, 0.74, -0.32, l.pack), box(0.3, 0.16, 0.08, 0, 0.66, -0.43, l.trim)] : [])]);
     set(head, [ball(R, 0, 0, 0, l.skin, 0.95), ball(0.05, 0, -0.045, R - 0.005, "#e29c78"), ...[-1, 1].flatMap((s) => [ball(0.062, s * 0.2, -0.09, 0.246, "#f0897c", 0.7), ball(0.06, s * 0.33, -0.03, 0, l.skin), paint(new THREE.CapsuleGeometry(0.013, 0.07, 4, 8).rotateZ(Math.PI / 2 - s * 0.16).translate(s * 0.125, 0.135, 0.3), l.beard || l.hairTone)]),
       ...(hero ? [-1, 1].flatMap((k) => [[0.15, -0.05], [0.2, -0.035], [0.18, -0.075]].map(([x, y]) => ball(0.0085, k * x, y, 0.302 - (x - 0.15) * 0.75, "#c98058"))) : []),
-      ...HAIR[l.hair || "short"](l.hairTone), ...(HATS[l.hat] ? HATS[l.hat](l.hatTone || l.knit, l.trim) : []),
+      ...flat(HAIR[l.hair || "short"](l.hairTone), l.hat), ...(HATS[l.hat] ? HATS[l.hat](l.hatTone || l.knit, l.trim) : []),
       ...(l.beard ? [ball(0.2, 0, -0.24, 0.16, l.beard, 0.95), ball(0.13, -0.14, -0.17, 0.2, l.beard), ball(0.13, 0.14, -0.17, 0.2, l.beard), ball(0.075, -0.065, -0.095, 0.31, l.beard, 0.6), ball(0.075, 0.065, -0.095, 0.31, l.beard, 0.6)] : []),
       ...(l.glasses ? [...[-1, 1].map((s) => paint(new THREE.TorusGeometry(0.085, 0.014, 8, 22).translate(s * 0.125, 0.02, 0.335), "#2a2440")), box(0.08, 0.016, 0.016, 0, 0.03, 0.345, "#2a2440")] : [])]);
     set(eyes, [-1, 1].flatMap((s) => [paint(new THREE.SphereGeometry(0.047, 14, 12).scale(0.92, 1.4, 0.5).translate(s * 0.125, 0, 0.308), "#1b1626"), ball(0.017, s * 0.125 + 0.017, 0.026, 0.334, "#ffffff"), ball(0.008, s * 0.125 - 0.014, -0.024, 0.333, "#cfd8ff")]));
@@ -66,19 +69,21 @@ export function buildPerson(first, hero = false, shadows = false) {
   wear(first); if (pom) pom.geometry = merge([ball(0.125, 0, 0.02, 0, first.trim), ...Array.from({ length: 12 }, (_, i) => ball(0.05, Math.cos(i * 2.4) * 0.095, 0.02 + (((i * 5) % 12) / 12 - 0.5) * 0.17, Math.sin(i * 2.4) * 0.095, first.trim))]);
   const s = { walk: Math.random() * 6, pace: 0, up: 0, vy: 0, throwing: 0, cheer: 0, bend: 0, blink: 1 + Math.random() * 3, turn: 0, wave: 0, lean: 0, roll: 0, was: 0, sway: [0, 0], cloth: [0, 0, 0, 0].map(() => ({ a: 0.1, w: 0 })) };
   return {
-    group, arms, s, get height() { return s.up; },
+    group, arms, s, wear, get height() { return s.up; },
     jump() { if (s.up > 0) return false; s.vy = 4.9; s.up = 0.001; return true; }, toss() { s.throwing = 1; held.visible = true; }, cheer(k = 1.6) { s.cheer = k; }, wave() { s.wave = 2.2; }, hurt() { s.bend = 1.4; },
     /** v: speed, face: heading, slide 0..1: skating pose, talk: mouth moves. Returns true on the beat of a footstep. */
-    step(dt, t, v, face, { slide = 0, talk = false, lift = 0, sit = 0, gust = 0 } = {}) {
+    step(dt, t, v, face, { slide = 0, talk = false, lift = 0, sit = 0, gust = 0, fly = false, ride = 0 } = {}) {
       const before = Math.floor(s.walk / Math.PI); s.pace += (Math.min(1, v / 4.4) * (1 - slide * 0.75) - s.pace) * Math.min(1, dt * 9); s.walk += v > 0.12 ? dt * Math.min(15, 3 + v * 2.3) * (1 - slide * 0.7) : 0;
       const twist = Math.atan2(Math.sin(face - s.turn), Math.cos(face - s.turn)) * Math.min(1, dt * 11), rush = Math.max(-1, Math.min(1, (v - s.was) / dt / 26)), calm = Math.min(1, dt * 7); s.was = v; s.turn += twist; group.rotation.y = s.turn; s.lean += (rush - s.lean) * calm; s.roll += (Math.max(-1, Math.min(1, (twist / dt) * v * 0.03)) - s.roll) * calm; // weight: into a start, back in a stop, inwards in a bend
       if (s.up > 0) { s.vy -= 12.5 * dt; s.up += s.vy * dt; if (s.up <= 0) { s.up = 0; s.vy = 0; s.bend = 1; } }
       s.bend *= Math.exp(-dt * 8); s.throwing = Math.max(0, s.throwing - dt * 2.6); if (s.throwing < 0.5) held.visible = false; s.cheer = Math.max(0, s.cheer - dt); s.wave = Math.max(0, s.wave - dt);
-      const w = Math.sin(s.walk), air = s.up > 0 ? 1 : 0, p = s.pace, breath = Math.sin(t * 2.1 + s.blink) * 0.007;
+      const w = Math.sin(s.walk), air = s.up > 0 || fly ? 1 : 0, p = s.pace, breath = Math.sin(t * 2.1 + s.blink) * 0.007;
       body.position.y = Math.abs(Math.cos(s.walk)) * 0.07 * p - s.bend * 0.09 + breath - sit * 0.26; body.scale.y = 1 - s.bend * 0.14 + breath; body.rotation.set(p * 0.13 + slide * 0.16 + s.lean * 0.24, 0, w * 0.05 * p - s.roll * 0.2 + slide * Math.sin(t * 2.2) * 0.12);
       legs.forEach((leg, i) => { const k = i ? -1 : 1; leg.rotation.x = sit ? -1.35 : air ? (i ? 0.75 : -0.45) : w * k * 0.95 * p + slide * k * Math.sin(t * 2.2) * 0.35; leg.position.y = 0.43 + Math.max(0, Math.cos(s.walk) * k) * 0.08 * p; });
       const happy = Math.min(1, s.cheer * 3); arms.forEach((arm, i) => { const k = i ? 1 : -1; arm.rotation.x = (air ? -1.1 : w * k * 0.9 * p) * (1 - happy); arm.rotation.z = k * (0.26 + air * 0.85 + slide * 0.7 + happy * (2.2 + Math.sin(t * 14) * 0.25)); });
       if (s.wave > 0) { arms[1].rotation.set(0, 0, 2.55 + Math.sin(t * 11) * 0.35); } if (lift) arms[0].rotation.set(-1.15 * lift + p * w * 0.1, 0, -0.3); if (s.throwing > 0) arms[0].rotation.set(s.throwing > 0.5 ? -2.7 + (1 - s.throwing) * 1.2 : -2.1 + (0.5 - s.throwing) * 4, 0, -0.25);
+      // On an animal: astride the saddle, a leg on either side, hands on the reins
+      legs.forEach((leg, i) => { const k = i ? 1 : -1; leg.position.x = k * (ride ? 0.29 : 0.125); leg.rotation.z = ride ? k * 0.2 : 0; if (ride) { leg.position.y = 0.46; leg.rotation.x = -0.42 + Math.sin(t * 7) * 0.05 * p; } }); if (ride && !happy && s.wave <= 0) arms.forEach((arm, i) => arm.rotation.set(-1.05 + Math.sin(t * 7) * 0.06 * p, 0, (i ? -1 : 1) * 0.12));
       if (talk) { arms[1].rotation.x = -0.75 + Math.sin(t * 3.1) * 0.3; arms[1].rotation.z = 0.35 + Math.sin(t * 2.3) * 0.15; }
       head.rotation.set(-p * 0.12 + Math.sin(t * 0.9 + s.blink) * 0.03 + (talk ? Math.sin(t * 5) * 0.045 : 0), Math.sin(t * 0.5 + s.blink) * 0.2 * (1 - p) * (talk ? 0.3 : 1), Math.sin(t * 0.7) * 0.04);
       const close = (t * 0.31 + s.blink) % 1; eyes.scale.y = happy ? 0.3 : close > 0.955 ? 0.08 : 1; mouth.scale.set(1, talk ? 0.35 + Math.abs(Math.sin(t * 13) * Math.sin(t * 4.7)) * 1.25 : happy ? 1.5 : 1, 1);

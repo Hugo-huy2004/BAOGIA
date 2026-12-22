@@ -9,7 +9,7 @@
  * interactive app is unchanged.
  *
  * All copy comes from apps/web/src/i18n/locales/vi/translation.json — the author's own
- * strings (trang chủ lấy từ village/copy.js, cùng nguồn với bản đọc thường).
+ * strings (trang chủ lấy từ home/copy.js, trang Giáng Sinh từ village/copy.js, cùng nguồn với bản đọc thường).
  *
  * Trang công khai chỉ GIỚI THIỆU (22/12/2026): không giá, không Offer trong
  * schema, không đặt mua. Đừng thêm lại khi chưa khai báo Bộ Công Thương.
@@ -21,6 +21,7 @@ import { createHash } from "node:crypto";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { FREE_TOOLS } from "../apps/web/src/data/freeTools.js";
+import { HOME } from "../apps/web/src/pages/public/home/copy.js";
 import { COPY as VILLAGE } from "../apps/web/src/pages/public/village/copy.js";
 import { servicePackages } from "../apps/web/src/data/servicePackages.js";
 import { projects } from "../apps/web/src/data/projects.js";
@@ -87,12 +88,12 @@ fs.writeFileSync(path.join(DIST, "app-shell.html"), sourceTemplate);
 // ảnh bìa của nó. Kích thước khai đúng ảnh thật; không biết thì bỏ thẻ.
 const ogImage = (file, type, width, height) => ({ url: `${ORIGIN}${file}`, type, width, height });
 const OG = {
-  default: ogImage("/og-image.png", "image/png", 1106, 672),
+  default: ogImage("/og/home.jpg", "image/jpeg", 1200, 630),
   village: ogImage("/og/village.jpg", "image/jpeg", 1200, 630),
   edu: ogImage("/og/edu.jpeg", "image/jpeg", 1200, 630),
 };
 function ogImageFor(base) {
-  if (base === "/" || base.startsWith("/web/")) return OG.village;
+  if (base === "/christmas") return OG.village;
   if (["/member", "/login"].includes(base)) return OG.edu;
   const project = base.startsWith("/project/") && projects.find((p) => `/project/${p.id}` === base);
   const shot = project && (project.cover || project.shots?.[0]?.src);
@@ -133,7 +134,7 @@ function buildLocale(lang, prefix, { emit = true, only = null } = {}) {
   // `body` returns the static block injected into #root. Keep it to real copy the
   // author already wrote plus internal links — thin templated filler is what gets
   // a site classified as doorway pages.
-  const village = VILLAGE[lang];
+  const village = VILLAGE[lang], home = HOME[lang];
   const toolList = FREE_TOOLS.map((tool) => ({ ...tool, text: tool.about[lang] || tool.about.en }));
 
   const faqSchema = () => ({
@@ -154,15 +155,17 @@ function buildLocale(lang, prefix, { emit = true, only = null } = {}) {
   };
 
   const routes = [
-    // Trang chủ: phần chữ của ngôi làng, để máy tìm kiếm và trợ lý AI đọc được mà không cần 3D.
+    // Trang chủ: dịch vụ làm website, cùng chữ với HomePage.jsx.
     {
       path: "/",
-      title: village.seoTitle,
-      description: village.meta,
+      title: home.seoTitle,
+      description: home.meta,
       body: () =>
-        `<h1>Hugo Studio</h1><p>${esc(village.plainLede)}</p>` +
-        `<h2>${esc(village.shops)}</h2>` + plans.map((p) => `<h3><a href="${prefix}${p.path}">${esc(p.name)}</a></h3><p>${esc(p.lede)}</p>${gets(p)}`).join("") +
-        `<h2>${esc(village.works)}</h2><ul>${projects.map((pr) => `<li><a href="${prefix}/project/${pr.id}">${esc(pr.title)}</a>: ${esc(item(pr.id, "tagline", pr.tagline))}</li>`).join("")}</ul>` +
+        `<h1>${esc(home.h1.join(" "))}</h1><p>${esc(home.lede)}</p>` +
+        `<h2>${esc(home.kinds)}</h2>` + plans.map((p) => `<h3><a href="${prefix}${p.path}">${esc(p.name)}</a></h3><p>${esc(p.lede)}</p>${gets(p)}`).join("") +
+        [home.seo, home.aeo].map((x) => `<h2>${esc(x.q)}</h2><p>${esc(x.a)}</p><ul>${x.list.map(([name, text]) => `<li>${esc(name)}: ${esc(text)}</li>`).join("")}</ul>`).join("") + `<p>${esc(home.honest)}</p>` +
+        `<h2>${esc(home.steps)}</h2><ol>${home.stepList.map(([name, text]) => `<li>${esc(name)}: ${esc(text)}</li>`).join("")}</ol>` +
+        `<h2>${esc(home.works)}</h2><ul>${projects.map((pr) => `<li><a href="${prefix}/project/${pr.id}">${esc(pr.title)}</a>: ${esc(item(pr.id, "tagline", pr.tagline))}</li>`).join("")}</ul>` +
         `<h2>${esc(village.market)}</h2><ul>${toolList.map((tool) => `<li><a href="${tool.href}">${esc(tool.name)}</a>: ${esc(tool.text)}</li>`).join("")}</ul>` +
         `<h2>${esc(village.faq)}</h2>` + faqs.map((f) => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).join("") +
         `<p>${esc(village.note)}</p>`,
@@ -177,6 +180,13 @@ function buildLocale(lang, prefix, { emit = true, only = null } = {}) {
         })),
       }),
       extraSchema: () => [faqSchema()],
+    },
+    // Làng Giáng Sinh: mở 1/12 – 6/1, ngoài mùa thì ứng dụng đưa về trang chủ (data/season.js).
+    {
+      path: "/christmas",
+      title: village.seoTitle,
+      description: village.meta,
+      body: () => `<h1>${esc(village.hello.replace("\n", " "))}</h1><p>${esc(village.meta)}</p><p><a href="${prefix}/">${esc(home.kinds)}</a></p><p>${esc(village.note)}</p>`,
     },
     ...plans.map((p) => ({
       path: p.path,

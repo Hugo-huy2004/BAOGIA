@@ -2,8 +2,8 @@
 // Introduction only: no prices, no ordering, no payment.
 export const COPY = {
   vi: {
-    seoTitle: "Hugo Studio | Làng Website Và Tiện Ích Miễn Phí",
-    meta: "Hugo Studio là dự án cá nhân, phi lợi nhuận: làm website và mở miễn phí các tiện ích Education, QR Hugo, Kairo. Dạo làng Giáng Sinh để khám phá.",
+    seoTitle: "Làng Giáng Sinh | Hugo Studio",
+    meta: "Hugo Studio là dự án cá nhân, phi lợi nhuận: làm website và mở miễn phí các tiện ích Hugo Lab, QR Hugo, Kairo. Dạo làng Giáng Sinh để khám phá.",
     loading: "Tuyết đang rơi xuống làng", hello: "Đêm nay làng\nthắp cây thông.", start: "Vào làng", quiet: "Đọc trang thường", play: "Vào chơi",
     keys: [["W A S D", "đi"], ["Shift", "chạy"], ["Space", "nhảy"], ["E", "trò chuyện"], ["F", "ném tuyết"], ["Kéo chuột", "nhìn quanh"]],
     act: { npc: "Nói chuyện với {{n}}", poster: "Xem", stall: "Ghé sạp {{n}}", work: "Ngắm {{n}}", dog: "Vuốt ve Mực", fire: "Nghe kể chuyện", sleigh: "Gọi tuần lộc bay", film: "Xem phim" },
@@ -32,8 +32,8 @@ export const COPY = {
     legal: [["/privacy", "Bảo mật"], ["/terms", "Điều khoản"]],
   },
   en: {
-    seoTitle: "Hugo Studio | Websites and Free Tools",
-    meta: "Hugo Studio is a personal, nonprofit project: websites and free tools (Education, QR Hugo, Kairo). Walk its Christmas village to explore.",
+    seoTitle: "Christmas Village | Hugo Studio",
+    meta: "Hugo Studio is a personal, nonprofit project: websites and free tools (Hugo Lab, QR Hugo, Kairo). Walk its Christmas village to explore.",
     loading: "Snow is settling on the village", hello: "Tonight the village\nlights its tree.", start: "Enter the village", quiet: "Read the plain page", play: "Play",
     keys: [["W A S D", "walk"], ["Shift", "run"], ["Space", "jump"], ["E", "talk"], ["F", "throw snow"], ["Drag", "look around"]],
     act: { npc: "Talk to {{n}}", poster: "Look", stall: "Visit {{n}}", work: "See {{n}}", dog: "Pet Inky", fire: "Hear a story", sleigh: "Call the reindeer", film: "Watch the film" },
@@ -62,8 +62,8 @@ export const COPY = {
     legal: [["/privacy", "Privacy"], ["/terms", "Terms"]],
   },
   zh: {
-    seoTitle: "Hugo Studio | 网站与免费工具",
-    meta: "Hugo Studio 是个人非营利项目：制作网站，并免费开放工具 Education、QR Hugo、Kairo。走进圣诞村来探索。",
+    seoTitle: "圣诞村 | Hugo Studio",
+    meta: "Hugo Studio 是个人非营利项目：制作网站，并免费开放工具 Hugo Lab、QR Hugo、Kairo。走进圣诞村来探索。",
     loading: "雪正落在村庄里", hello: "今晚，村里\n要点亮圣诞树。", start: "走进村庄", quiet: "阅读普通页面", play: "开始玩",
     keys: [["W A S D", "行走"], ["Shift", "奔跑"], ["空格", "跳跃"], ["E", "交谈"], ["F", "扔雪球"], ["拖动鼠标", "环顾"]],
     act: { npc: "与{{n}}交谈", poster: "查看", stall: "逛逛 {{n}}", work: "欣赏 {{n}}", dog: "摸摸小墨", fire: "听故事", sleigh: "召唤驯鹿", film: "看电影" },

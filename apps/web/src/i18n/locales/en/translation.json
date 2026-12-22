@@ -86,15 +86,23 @@
     "faqs": [
       {
         "question": "What is Hugo Studio?",
-        "answer": "Hugo Studio is a personal, nonprofit project by Hugo Wishpax in Saigon: a place that makes websites and keeps three free tools open, Education, QR Hugo and Kairo."
+        "answer": "Hugo Studio is a personal, nonprofit project by Hugo Wishpax in Saigon: a place that makes websites and keeps three free tools open, Hugo Lab, QR Hugo and Kairo."
       },
       {
         "question": "What kinds of websites does Hugo Studio make?",
         "answer": "There are three. Hugo One is a single page. Hugo Story has four. Hugo Flow+ adds one feature, such as appointments, and an admin page of its own."
       },
       {
-        "question": "What are Education, QR Hugo and Kairo for?",
-        "answer": "Education has short courses on web programming and SQL for students. QR Hugo makes QR codes in your colours with your logo. Kairo gathers tasks, classes and mail on one screen, by invitation. All three are free."
+        "question": "Does an SEO-ready website guarantee the first page of Google?",
+        "answer": "No. Nobody can promise a ranking, me included. An SEO-ready site helps search engines read it correctly; ranking also depends on the content, trust and who is searching."
+      },
+      {
+        "question": "How is AEO different from SEO?",
+        "answer": "SEO helps a page get found in search engines. AEO helps AI assistants quote the right answer from it and name the source. Both share one base: clear content, labelled data and a page that can be read straight away."
+      },
+      {
+        "question": "What are Hugo Lab, QR Hugo and Kairo for?",
+        "answer": "Hugo Lab shares short pieces on web programming and SQL with students. QR Hugo makes QR codes in your colours with your logo. Kairo gathers tasks, classes and mail on one screen, by invitation. All three are free."
       },
       {
         "question": "How many members are in the Hugo Studio team?",
@@ -988,7 +996,7 @@
   },
   "servicePkg": {
     "gets": "What is in it",
-    "back": "Back to the village",
+    "back": "Back to home",
     "more": "See another kind",
     "note": "This page introduces how the work is done. Nothing is sold, ordered or paid for here.",
     "items": {

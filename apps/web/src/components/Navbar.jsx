@@ -6,14 +6,15 @@ import HugoLogo from "./HugoLogo";
 import { changeAppLanguage } from "../i18n/config";
 import { SELECTABLE_LANGUAGES, languageCode } from "../i18n/languages";
 import { getMemberSession, isAdminAuthenticated, isMemberAuthenticated } from "../services/api/core/authSession";
+import { christmasOpen } from "../data/season";
 import "./navbar.css";
 
-// Mọi mục đều là một chỗ trong làng (trang chủ), nên cả thanh chỉ là sáu neo ngắn.
-const PLACES = ["web", "works", "film", "tools", "faq", "contact"];
+// Mỗi mục là một phần của trang chủ; làng Giáng Sinh chỉ hiện khi đang mùa.
+const PLACES = ["web", "seo", "works", "tools", "faq", "contact"];
 export const PLACE_NAMES = {
-  vi: { web: "Website", works: "Dự án", film: "Phim", tools: "Tiện ích", faq: "Hỏi đáp", contact: "Liên hệ" },
-  en: { web: "Websites", works: "Projects", film: "Film", tools: "Tools", faq: "Q&A", contact: "Contact" },
-  zh: { web: "网站", works: "项目", film: "影片", tools: "工具", faq: "问答", contact: "联系" },
+  vi: { web: "Website", works: "Dự án", seo: "SEO & AEO", christmas: "Giáng Sinh", tools: "Tiện ích", faq: "Hỏi đáp", contact: "Liên hệ" },
+  en: { web: "Websites", works: "Projects", seo: "SEO & AEO", christmas: "Christmas", tools: "Tools", faq: "Q&A", contact: "Contact" },
+  zh: { web: "网站", works: "项目", seo: "SEO & AEO", christmas: "圣诞", tools: "工具", faq: "问答", contact: "联系" },
 };
 const COPY = { vi: { login: "Đăng nhập", account: "Tài khoản" }, en: { login: "Sign in", account: "Account" }, zh: { login: "登录", account: "账户" } };
 const SHORT = { vi: "VI", en: "EN", zh: "中" };
@@ -52,7 +53,7 @@ export default function Navbar() {
   }, []);
   useEffect(() => { setHidden(false); sheet.current?.close(); }, [pathname, hash]);
 
-  const places = PLACES.map((id) => <Link key={id} to={`/#${id}`}>{names[id]}</Link>);
+  const places = PLACES.map((id) => <Link key={id} to={`/#${id}`}>{names[id]}</Link>).concat(christmasOpen() ? <Link key="christmas" to="/christmas">{names.christmas}</Link> : []);
   const theme = <button type="button" className="nv-icon" onClick={toggleTheme} aria-label={dark ? t("navbar.lightMode", "Giao diện sáng") : t("navbar.darkMode", "Giao diện tối")}>{dark ? <Sun size={20} aria-hidden="true" /> : <Moon size={20} aria-hidden="true" />}</button>;
   const account = <Link className="nv-account" to={home} title={session?.displayName}>{session?.avatarUrl ? <img src={session.avatarUrl} alt="" referrerPolicy="no-referrer" /> : <UserRound size={17} aria-hidden="true" />}<span>{session ? c.account : c.login}</span></Link>;
   const brand = <Link to="/" className="nv-brand" aria-label="Hugo Studio"><HugoLogo className="h-7 w-7" /><span translate="no">Hugo Studio</span></Link>;

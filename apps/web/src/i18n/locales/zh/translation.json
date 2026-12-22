@@ -722,15 +722,23 @@
     "faqs": [
       {
         "question": "Hugo Studio 是什么？",
-        "answer": "Hugo Studio 是 Hugo Wishpax 在西贡的个人非营利项目：制作网站，并开放三个免费工具：Education、QR Hugo 和 Kairo。"
+        "answer": "Hugo Studio 是 Hugo Wishpax 在西贡的个人非营利项目：制作网站，并开放三个免费工具：Hugo Lab、QR Hugo 和 Kairo。"
       },
       {
         "question": "Hugo Studio 制作哪些类型的网站？",
         "answer": "共有三种。Hugo One 是一个页面。Hugo Story 有四个页面。Hugo Flow+ 再加一项功能（例如预约）和专属管理页面。"
       },
       {
-        "question": "Education、QR Hugo 和 Kairo 有什么用？",
-        "answer": "Education 为学生提供网页编程与 SQL 短课。QR Hugo 制作带有你的配色和标志的二维码。Kairo 把任务、课表与邮件汇于一屏，需邀请加入。三者都免费。"
+        "question": "符合 SEO 的网站一定能排到 Google 首页吗？",
+        "answer": "不一定。没有人能承诺排名，我也不能。符合 SEO 的网站能让搜索引擎正确读懂内容；排名还取决于内容、可信度和搜索的人。"
+      },
+      {
+        "question": "AEO 和 SEO 有什么区别？",
+        "answer": "SEO 帮助网页在搜索引擎中被找到。AEO 帮助 AI 助手从网页中引用正确答案并注明来源。两者基础相同：内容清晰、数据带标注、网页打开就能读。"
+      },
+      {
+        "question": "Hugo Lab、QR Hugo 和 Kairo 有什么用？",
+        "answer": "Hugo Lab 与学生分享网页编程与 SQL 短篇内容。QR Hugo 制作带有你的配色和标志的二维码。Kairo 把任务、课表与邮件汇于一屏，需邀请加入。三者都免费。"
       },
       {
         "question": "Hugo Studio团队有多少成员？",
@@ -978,7 +986,7 @@
   },
   "servicePkg": {
     "gets": "里面有什么",
-    "back": "回到村庄",
+    "back": "回到首页",
     "more": "看看另一种",
     "note": "本页仅介绍制作方式。此处不销售、不接受订购，也不收款。",
     "items": {

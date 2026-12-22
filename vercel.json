@@ -338,6 +338,10 @@
       "destination": "/index.html"
     },
     {
+      "source": "/christmas",
+      "destination": "/christmas/index.html"
+    },
+    {
       "source": "/web/one",
       "destination": "/web/one/index.html"
     },
@@ -386,6 +390,10 @@
       "destination": "/en/index.html"
     },
     {
+      "source": "/en/christmas",
+      "destination": "/en/christmas/index.html"
+    },
+    {
       "source": "/en/web/one",
       "destination": "/en/web/one/index.html"
     },
@@ -432,6 +440,10 @@
     {
       "source": "/zh/",
       "destination": "/zh/index.html"
+    },
+    {
+      "source": "/zh/christmas",
+      "destination": "/zh/christmas/index.html"
     },
     {
       "source": "/zh/web/one",

@@ -1,4 +1,5 @@
 import { useEffect, useReducer, useState, Suspense, lazy } from "react";
+import { christmasOpen } from "./data/season";
 import i18n from "./i18n/config";
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { DataProvider, useData } from "./context/DataContext";
@@ -69,7 +70,8 @@ const DonatePage = lazyRoute(() => import("./pages/DonatePage"));
 // Chế độ Bảo vệ môi trường sống tách hẳn trong src/Save_E/, không đụng portal thường.
 const EcoPortal = lazyRoute(() => import("./Save_E/EcoPortal"));
 const OAuthAuthorizePage = lazyRoute(() => import("./pages/public/OAuthAuthorizePage"));
-const IntroPage = lazyRoute(() => import("./pages/public/village/VillagePage"));
+const HomePage = lazyRoute(() => import("./pages/public/home/HomePage"));
+const ChristmasPage = lazyRoute(() => import("./pages/public/village/VillagePage"));
 
 // Không cần cho khung hình đầu: chân trang nằm cuối, hộp ủng hộ chỉ mở khi bấm,
 // cổng cài app chỉ dành cho điện thoại chưa cài. Tách khỏi gói index (~15 KB gz).
@@ -285,8 +287,9 @@ function AppContent() {
             <Route path="/" element={
               isPWA
                 ? (isAuthenticated ? <Navigate to="/member" replace /> : <Navigate to="/login" replace />)
-                : <IntroPage />
+                : <HomePage />
             } />
+            <Route path="/christmas" element={christmasOpen() ? <ChristmasPage /> : <Navigate to="/" replace />} />
             <Route path="/introduction" element={
               isPWA && !isAuthenticated
                 ? <Navigate to="/login" replace />

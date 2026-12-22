@@ -20,7 +20,7 @@ function coach() {
   return merge(a);
 }
 /** One reindeer without its legs, nose towards +z, hoofs would touch y = 0. */
-function deer() {
+export function deer() {
   const fur = "#a06f47", pale = "#ead9bf", horn = "#f0d9ae", a = [];
   a.push(paint(new THREE.CapsuleGeometry(0.235, 0.62, 8, 16).rotateX(Math.PI / 2).scale(0.92, 1.05, 1).translate(0, 1.02, 0), fur), ball(0.27, 0, 1.06, 0.34, fur, 1.05), ball(0.2, 0, 0.93, 0.1, pale, 0.7), ball(0.21, 0, 1.12, 0.5, pale, 1.1), ball(0.1, 0, 1.16, -0.58, pale, 1.2));
   a.push(paint(new THREE.CylinderGeometry(0.115, 0.19, 0.62, 12).rotateX(0.55).translate(0, 1.4, 0.58), fur), paint(new THREE.SphereGeometry(0.165, 14, 11).scale(0.95, 0.95, 1.15).translate(0, 1.75, 0.78), fur), paint(new THREE.CylinderGeometry(0.075, 0.12, 0.26, 12).rotateX(Math.PI / 2 + 0.15).translate(0, 1.69, 0.98), "#c39a72"), ball(0.055, 0, 1.71, 1.12, "#241712"));
@@ -31,8 +31,8 @@ function deer() {
   }
   return merge(a);
 }
-const thigh = () => merge([paint(new THREE.CapsuleGeometry(0.068, 0.34, 5, 9).translate(0, -0.2, 0), "#a06f47")]);
-const shank = () => merge([paint(new THREE.CylinderGeometry(0.045, 0.036, 0.42, 8).translate(0, -0.2, 0), "#ead9bf"), paint(new THREE.CylinderGeometry(0.05, 0.062, 0.09, 8).translate(0, -0.415, 0), "#3a2a22")]);
+export const thigh = () => merge([paint(new THREE.CapsuleGeometry(0.068, 0.34, 5, 9).translate(0, -0.2, 0), "#a06f47")]);
+export const shank = () => merge([paint(new THREE.CylinderGeometry(0.045, 0.036, 0.42, 8).translate(0, -0.2, 0), "#ead9bf"), paint(new THREE.CylinderGeometry(0.05, 0.062, 0.09, 8).translate(0, -0.415, 0), "#3a2a22")]);
 
 /** Three woven strands of light that hang in the air where the sleigh has been. */
 function ribbon() {

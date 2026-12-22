@@ -7,7 +7,7 @@ import { COPY } from "./copy";
 import Tour from "./Tour";
 import "./village.css";
 
-// Trang chủ. Máy tính vào thẳng trò chơi; điện thoại, máy tính bảng và người chọn giảm chuyển động có bản cuộn.
+// Trang Giáng Sinh (/christmas), mở theo mùa. Máy tính vào thẳng trò chơi; điện thoại, máy tính bảng và người chọn giảm chuyển động có bản cuộn.
 const Game = lazy(() => import("./Game"));
 
 export default function VillagePage() {
@@ -16,7 +16,7 @@ export default function VillagePage() {
   // Có neo (/#web, /#faq…) là đang đọc; không có neo thì máy tính vào trò chơi
   const { hash } = useLocation(), navigate = useNavigate();
   useServicesFonts();
-  useHeadMeta({ title: c.seoTitle, description: c.meta, canonicalUrl: "https://www.hugowishpax.studio/" });
-  if (!canPlay || hash.length > 1) return <Tour c={c} lang={lang} onPlay={canPlay ? () => navigate("/") : null} />;
-  return <Suspense fallback={<div className="vl is-game" />}><Game c={c} lang={lang} onRead={() => navigate("/#hello")} onBroken={() => setCanPlay(false)} /></Suspense>;
+  useHeadMeta({ title: c.seoTitle, description: c.meta, canonicalUrl: "https://www.hugowishpax.studio/christmas", ogImage: "https://www.hugowishpax.studio/og/village.jpg", imageWidth: "1200", imageHeight: "630" });
+  if (!canPlay || hash.length > 1) return <Tour c={c} lang={lang} onPlay={canPlay ? () => navigate("/christmas") : null} />;
+  return <Suspense fallback={<div className="vl is-game" />}><Game c={c} lang={lang} onRead={() => navigate("/christmas#hello")} onBroken={() => setCanPlay(false)} /></Suspense>;
 }

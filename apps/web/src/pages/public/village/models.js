@@ -13,7 +13,11 @@ export const box = (w, h, d, x, y, z, color) => paint(new THREE.BoxGeometry(w, h
 /** Small balls need few faces: nobody sees the difference, a phone feels it. */
 export const ball = (r, x, y, z, color, flat = 1) => paint(new THREE.SphereGeometry(r, ...(r < 0.09 ? [8, 6] : r < 0.24 ? [12, 9] : [18, 14])).scale(1, flat, 1).translate(x, y, z), color);
 export const tube = (r1, r2, h, x, y, z, color, n = 14) => paint(new THREE.CylinderGeometry(r1, r2, h, n).translate(x, y, z), color);
-export const merge = (list) => mergeGeometries(list);
+/** Pours parts into one mesh. Each part swells by a hair of its own (up to 1.5 cm), so two faces in the same plane never fight over a pixel. */
+export const merge = (list) => {
+  if (list.length > 1) list.forEach((g, i) => { const e = (i % 11) * 0.0014; if (!e) return; g.computeBoundingBox(); const { min, max } = g.boundingBox, k = ["x", "y", "z"].map((a) => (max[a] - min[a] > 0.05 ? 1 + (2 * e) / (max[a] - min[a]) : 1)), c = ["x", "y", "z"].map((a) => (max[a] + min[a]) / 2); g.translate(-c[0], -c[1], -c[2]).scale(...k).translate(...c); });
+  return mergeGeometries(list);
+};
 export function seeded(n) { let s = n; return () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; }
 /** A flat outline (with holes) pulled into a slab of depth d, front face at z. */
 export function slab(points, holes, depth, z, color) {
@@ -37,6 +41,8 @@ export function skirt(r, h, n, y, color) {
   for (let i = 0; i < p.count; i += 1) { const x = p.getX(i), z = p.getZ(i), far = Math.hypot(x, z); if (p.getY(i) < 0 && far > 0.01 && Math.round(Math.atan2(x, z) / (Math.PI / n)) % 2) p.setXYZ(i, x * 0.78, p.getY(i) + h * 0.13, z * 0.78); }
   g.computeVertexNormals(); return paint(g.translate(0, y, 0), color);
 }
+/** The same tree for far away: a fifth of the triangles. */
+export const farPine = () => merge([[1.15, 2.1, 1.3, "#195c44"], [0.8, 1.9, 2.5, "#23795a"]].flatMap(([r, h, y, c]) => [paint(new THREE.ConeGeometry(r, h, 6, 1, true).translate(0, y, 0), c), paint(new THREE.ConeGeometry(r * 0.6, h * 0.52, 6, 1, true).translate(0, y + h * 0.27, 0), "#f1f7ff")]));
 export function pine() {
   const parts = [tube(0.12, 0.17, 0.7, 0, 0.35, 0, "#5b3a2a", 8)];
   [[1.2, 1.5, 1.1], [0.96, 1.35, 1.95], [0.7, 1.15, 2.75], [0.44, 0.95, 3.45]].forEach(([r, h, y], i) => parts.push(skirt(r, h, 7, y, i % 2 ? "#23795a" : "#195c44"), skirt(r * 0.7, h * 0.56, 7, y + h * 0.27, "#f1f7ff")));

@@ -4,7 +4,7 @@ const JINGLE = "e1 e1 e2 e1 e1 e2 e1 g1 c1.5 d.5 e4 f1 f1 f1.5 f.5 f1 e1 e1 e.5 
 const TUNE = `${JINGLE} ${JINGLE.replace("e1 d1 d1 e1 d2 g2", "g1 g1 f1 d1 c4")} -3 ${SILENT} -4`.split(" ").map((w) => [NOTE[w[0]], parseFloat(w.slice(1))]);
 export const SCALE = [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66];
 export function buildSound() {
-  let ctx, out, on = false, timer = 0, at = 0, noise, beds = null;
+  let ctx, out, low = 0, on = false, timer = 0, at = 0, noise, beds = null;
   const tone = (f, len, vol, type = "sine", when = 0, slide = f, pan = 0) => {
     if (!on) return; const t = ctx.currentTime + when, o = ctx.createOscillator(), g = ctx.createGain(), p = ctx.createStereoPanner(); o.type = type; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(Math.max(20, slide), t + len);
     g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, t + len); p.pan.value = Math.max(-1, Math.min(1, pan)); o.connect(g).connect(p).connect(out); o.start(t); o.stop(t + len + 0.02);
@@ -13,7 +13,7 @@ export function buildSound() {
     if (!on) return; const t = ctx.currentTime, b = ctx.createBufferSource(), l = ctx.createBiquadFilter(), g = ctx.createGain(); b.buffer = noise; b.loop = true; l.type = "bandpass"; l.frequency.setValueAtTime(f, t); l.frequency.exponentialRampToValueAtTime(to, t + len); l.Q.value = q;
     g.gain.setValueAtTime(rise ? 0.0001 : vol, t); if (rise) g.gain.exponentialRampToValueAtTime(vol, t + rise); g.gain.exponentialRampToValueAtTime(0.0001, t + len); b.connect(l).connect(g).connect(out); b.start(t, Math.random()); b.stop(t + len);
   };
-  const play = () => { if (!on) return; const [f, beats] = TUNE[at]; if (f) { tone(f, 1.4, 0.05); tone(f * 2, 0.8, 0.02); tone(f * 3.01, 0.3, 0.008); if (beats >= 2) tone(f / 2, 1.8, 0.028); } at = (at + 1) % TUNE.length; timer = setTimeout(play, beats * 340); };
+  const play = () => { if (!on) return; const [f, beats] = TUNE[at], k = 1 - low * 0.94; if (f) { tone(f, 1.4, 0.05 * k); tone(f * 2, 0.8, 0.02 * k); tone(f * 3.01, 0.3, 0.008 * k); if (beats >= 2) tone(f / 2, 1.8, 0.028 * k); } at = (at + 1) % TUNE.length; timer = setTimeout(play, beats * 340); };
   /** Sounds that never stop, only come nearer or go away: wind, fire. */
   const bed = (f, q, type) => { const b = ctx.createBufferSource(), l = ctx.createBiquadFilter(), g = ctx.createGain(); b.buffer = noise; b.loop = true; l.type = type; l.frequency.value = f; l.Q.value = q; g.gain.value = 0; b.connect(l).connect(g).connect(out); b.start(0, Math.random()); return { l, g }; };
   const bell = (k = 1, pan = 0) => { tone(1046 * k, 1.5, 0.09, "sine", 0, 1046 * k, pan); tone(1568 * k, 1, 0.045, "sine", 0.02, 1568 * k, pan); tone(2637 * k, 0.5, 0.02, "sine", 0, 2637 * k, pan); };
@@ -22,6 +22,8 @@ export function buildSound() {
       if (next === on) return; if (next && !ctx) { ctx = new (window.AudioContext || window.webkitAudioContext)(); out = ctx.createGain(); out.gain.value = 0.75; const soft = ctx.createDynamicsCompressor(); out.connect(soft).connect(ctx.destination); noise = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate); const d = noise.getChannelData(0); for (let i = 0; i < d.length; i += 1) d[i] = Math.random() * 2 - 1; beds = { wind: bed(420, 0.7, "bandpass"), fire: bed(900, 0.4, "lowpass") }; }
       on = next; clearTimeout(timer); if (on) { ctx.resume(); play(); } else ctx?.suspend();
     },
+    /** k 0..1: the music steps back while somebody speaks. */
+    duck(k) { low = Math.max(0, Math.min(1, k)); },
     /** wind, fire: how near they are, 0..1 */
     mix(wind, fire, t) { if (!on) return; const n = ctx.currentTime; beds.wind.g.gain.setTargetAtTime(wind * (0.05 + Math.sin(t * 0.37) * 0.025), n, 0.3); beds.wind.l.frequency.setTargetAtTime(420 + Math.sin(t * 0.23) * 190, n, 0.5); beds.fire.g.gain.setTargetAtTime(fire * 0.05, n, 0.2); if (fire > 0.2 && Math.random() < 0.12) hush(1800 + Math.random() * 2600, 0.03, 0.16 * fire, 3); },
     /** What is underfoot decides how a step sounds. */
