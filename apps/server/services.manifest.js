@@ -65,6 +65,8 @@ export const SERVICES = Object.freeze([
   { id: "today", prefix: "/api/today", module: "./routes/todayRoutes.js" },
 
   // ── Tiện ích & AI ─────────────────────────────────────────────────────────
+  // Ứng dụng OAuth thành viên tự tạo và các liên kết đang mở.
+  { id: "developer", prefix: "/api/developer", module: "./routes/developerRoutes.js", public: true },
   // QR Hugo: thành viên lấy key trong app; máy chủ QR Hugo gọi /connect, /use bằng X-Service-Secret.
   { id: "qr-key", prefix: "/api/qr-key", module: "./routes/qrKeyRoutes.js", public: true },
   // Proxy sang apps/ai. `requireAdultMember` chặn ở cổng vào, đừng bỏ.

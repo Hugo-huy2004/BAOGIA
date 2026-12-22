@@ -14,6 +14,11 @@ const SCOPE_COPY = {
     title: "Địa chỉ email",
     description: "Email đã xác minh trên Hugo Studio.",
   },
+  developer: {
+    icon: "key",
+    title: "Mục Nhà phát triển",
+    description: "Xem và tạo lại API key, quản lý ứng dụng và các liên kết của bạn.",
+  },
 };
 
 export default function OAuthAuthorizePage() {
@@ -115,6 +120,12 @@ export default function OAuthAuthorizePage() {
                 </p>
               </div>
 
+              {!context.application.verified && (
+                <p className="mt-5 rounded-2xl bg-amber-400/10 p-4 text-sm leading-relaxed text-amber-200">
+                  Ứng dụng này do một thành viên tạo, Hugo Studio chưa kiểm tra. Kết quả đăng nhập sẽ gửi tới <b>{context.application.redirectHost}</b>. Chỉ cho phép khi bạn biết và tin địa chỉ đó.
+                </p>
+              )}
+
               <div className="mt-6 rounded-2xl border border-white/10 bg-black/20 p-4">
                 <p className="text-[10px] font-black uppercase tracking-[0.16em] text-slate-500">Ứng dụng được phép</p>
                 <div className="mt-3 space-y-3">
@@ -134,7 +145,7 @@ export default function OAuthAuthorizePage() {
               </div>
 
               <p className="mt-4 text-xs leading-relaxed text-slate-500">
-                Hugo Studio không chia sẻ mật khẩu hoặc cookie đăng nhập. Bạn có thể yêu cầu quản trị viên thu hồi kết nối bất cứ lúc nào.
+                Hugo Studio không chia sẻ mật khẩu hoặc cookie đăng nhập. Bạn có thể ngắt kết nối bất cứ lúc nào trong app API-m, mục Liên kết.
               </p>
               {error && <p className="mt-3 rounded-xl bg-rose-500/10 px-3 py-2 text-xs text-rose-300">{error}</p>}
 

@@ -18,6 +18,8 @@ const OAuthClientSchema = new mongoose.Schema(
     homepageUrl: { type: String, default: '', trim: true, maxlength: 1000 },
     privacyUrl: { type: String, default: '', trim: true, maxlength: 1000 },
     status: { type: String, enum: ['active', 'revoked'], default: 'active', index: true },
+    // Thành viên tự tạo ứng dụng trong mục Nhà phát triển. Rỗng = ứng dụng của Hugo Studio.
+    ownerEmail: { type: String, default: null, index: true },
     createdBy: { type: String, default: 'admin' },
     secretRotatedAt: { type: Date, default: null },
     lastUsedAt: { type: Date, default: null },

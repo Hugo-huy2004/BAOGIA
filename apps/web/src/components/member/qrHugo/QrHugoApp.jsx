@@ -1,11 +1,13 @@
 import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import AppFrame from "../os/AppFrame";
+import { Connections, MyApps } from "./DeveloperTabs";
 
 /**
  * API-m — quản lý một key Hugo Studio dùng cho mọi dịch vụ API của Hugo
  * (QR Hugo qr.hugowishpax.studio, Link Hugo link.hugowishpax.studio).
  * Tab "Kết nối": key, trạng thái, lượt dùng theo dịch vụ, biểu đồ 30 ngày, link đã tạo, log.
+ * Tab "Ứng dụng" và "Liên kết": DeveloperTabs.jsx.
  * Tab "Hướng dẫn": cách kết nối, lợi ích, API, thư viện, hỏi đáp.
  * Server: apps/server/routes/qrKeyRoutes.js.
  */
@@ -223,7 +225,7 @@ function Overview({ state, reload, showToast }) {
 }
 
 const STEPS = [
-  ["key", "Tạo key", "Ở tab Kết nối, bấm Tạo key. Key có dạng HS-<mã thành viên>-<phần bí mật>. Sao chép và cất ở nơi an toàn."],
+  ["key", "Tạo key", "Ở tab API key, bấm Tạo key. Key có dạng HS-<mã thành viên>-<phần bí mật>. Sao chép và cất ở nơi an toàn."],
   ["link", "Kết nối", "Mở QR Hugo hoặc Link Hugo, kéo tới mục API, dán key và bấm Mở khóa. Trạng thái chuyển sang Đã kết nối, chu kỳ 30 ngày bắt đầu. Một key dùng cho cả hai."],
   ["code", "Gọi API", "Gửi key trong header Authorization: Bearer <key>: GET /api/qr để tạo QR, POST /api/shorten để rút gọn link. Mỗi lượt gọi thành công trừ một lượt của chu kỳ (hai dịch vụ dùng chung)."],
   ["monitoring", "Theo dõi", "Quay lại app này để xem lượt theo từng dịch vụ, biểu đồ 30 ngày, link đã tạo và nhật ký lỗi."],
@@ -371,7 +373,7 @@ import { QrHugo } from 'qr-hugo/react';
 
 export default function QrHugoApp({ onBack, showToast, route, onRouteChange }) {
   const { t } = useTranslation();
-  const tab = route === "guide" ? "guide" : "overview";
+  const tab = ["guide", "apps", "links"].includes(route) ? route : "overview";
   const [state, setState] = useState({ loading: true, error: "", data: null });
   const reload = useCallback(async () => {
     try { setState({ loading: false, error: "", data: await call("me") }); } catch (e) { setState({ loading: false, error: e.message, data: null }); }
@@ -386,13 +388,13 @@ export default function QrHugoApp({ onBack, showToast, route, onRouteChange }) {
       subtitle="QR Hugo · Link Hugo"
       largeTitle
       onBack={onBack}
-      tabs={[{ id: "overview", icon: "link", label: "Kết nối" }, { id: "guide", icon: "menu_book", label: "Hướng dẫn" }]}
+      tabs={[{ id: "overview", icon: "key", label: "API key" }, { id: "apps", icon: "deployed_code", label: "Ứng dụng" }, { id: "links", icon: "link", label: "Liên kết" }, { id: "guide", icon: "menu_book", label: "Hướng dẫn" }]}
       tab={tab}
       onTabChange={(next) => onRouteChange?.(next === "overview" ? null : next)}
       wideNav="segmented"
       scrollKey={tab}
     >
-      {tab === "overview" ? <Overview state={state} reload={reload} showToast={showToast} /> : <Guide />}
+      {tab === "overview" ? <Overview state={state} reload={reload} showToast={showToast} /> : tab === "apps" ? <MyApps showToast={showToast} /> : tab === "links" ? <Connections /> : <Guide />}
     </AppFrame>
   );
 }

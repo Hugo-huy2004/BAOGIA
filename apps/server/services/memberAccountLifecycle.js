@@ -4,6 +4,7 @@ import InAppNotification from '../models/InAppNotification.js';
 import NotificationSubscription from '../models/NotificationSubscription.js';
 import NativePushDevice from '../models/NativePushDevice.js';
 import { deleteMemberLogin } from '../auth/betterAuth.js';
+import OAuthClient from '../models/OAuthClient.js';
 import OAuthToken from '../models/OAuthToken.js';
 import OAuthAuthorizationCode from '../models/OAuthAuthorizationCode.js';
 import UserProfile from '../models/UserProfile.js';
@@ -78,6 +79,13 @@ const removeEduData = async (email) => {
   ]);
 };
 
+// Ứng dụng OAuth người này tự tạo, kèm token của mọi người đang dùng ứng dụng đó.
+const removeOwnedApps = async (email) => {
+  const clientId = { $in: await OAuthClient.distinct('clientId', { ownerEmail: email }) };
+  await Promise.all([OAuthToken.deleteMany({ clientId }), OAuthAuthorizationCode.deleteMany({ clientId })]);
+  await OAuthClient.deleteMany({ ownerEmail: email });
+};
+
 const removeMemberData = async (bio) => {
   const email = String(bio.email || '').trim().toLowerCase();
   const emailFilter = { email };
@@ -107,6 +115,7 @@ const removeMemberData = async (bio) => {
     SecurityModeration.deleteMany(emailFilter),
     ErrorLog.deleteMany(emailFilter),
     removeEduData(email),
+    removeOwnedApps(email),
   ];
   await Promise.all(operations);
 };

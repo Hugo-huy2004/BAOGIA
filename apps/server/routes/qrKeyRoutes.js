@@ -22,6 +22,7 @@ import express from 'express';
 import crypto from 'node:crypto';
 import { EventEmitter } from 'node:events';
 import { requireAdmin, requireMember } from '../middleware/authMiddleware.js';
+import { acceptDeveloperToken } from '../middleware/developerAuth.js';
 import Bio from '../models/Bio.js';
 import QrApiLink, { API_SERVICES } from '../models/QrApiLink.js';
 import ApiUsageDay from '../models/ApiUsageDay.js';
@@ -93,7 +94,7 @@ router.get('/me/live', requireMember, async (req, res) => {
   if (!code) bus.once(`key:${req.memberEmail}`, (c) => { code = c; });
 });
 
-router.get('/me', requireMember, async (req, res) => {
+router.get('/me', acceptDeveloperToken, requireMember, async (req, res) => {
   try {
     res.set('Cache-Control', 'no-store');
     const link = await QrApiLink.findOne({ email: req.memberEmail }).lean();
@@ -101,7 +102,7 @@ router.get('/me', requireMember, async (req, res) => {
   } catch (error) { res.status(500).json({ error: error.message }); }
 });
 
-router.post('/me/key', requireMember, async (req, res) => {
+router.post('/me/key', acceptDeveloperToken, requireMember, async (req, res) => {
   try {
     res.set('Cache-Control', 'no-store');
     const bio = await Bio.findOne({ email: req.memberEmail }).select('referralCode').lean();

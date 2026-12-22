@@ -24,16 +24,16 @@ export const localOriginRegex = /^https?:\/\/((?:[a-z0-9-]+\.)?localhost|127\.0\
 export const corsRejected = new Set();
 
 /** Cấu hình options CORS riêng cho các route /api/oauth */
-export const oauthCorsOptions = {
-  origin: (origin, callback) => {
-    if (!origin || allowedOrigins.includes(origin) || (isDev && localOriginRegex.test(origin))) {
-      return callback(null, true);
-    }
-    OAuthClient.exists({ status: 'active', clientType: 'public', allowedOrigins: origin })
-      .then((exists) => callback(null, Boolean(exists)))
-      .catch(() => callback(null, false));
-  },
-  credentials: true,
+export const oauthCorsOptions = (req, callback) => {
+  const origin = req.headers.origin;
+  if (!origin || allowedOrigins.includes(origin) || (isDev && localOriginRegex.test(origin))) {
+    return callback(null, { origin: true, credentials: true });
+  }
+  // Ứng dụng bên ngoài (thành viên nào cũng đăng ký được) chỉ dùng token, không
+  // bao giờ được gửi cookie: cookie + origin lạ = tự bấm "Cho phép" thay người dùng.
+  OAuthClient.exists({ status: 'active', clientType: 'public', allowedOrigins: origin })
+    .then((exists) => callback(null, { origin: Boolean(exists), credentials: false }))
+    .catch(() => callback(null, { origin: false }));
 };
 
 /** Cấu hình options CORS toàn cục */

@@ -13,7 +13,9 @@ const router = express.Router();
 const ACCESS_TOKEN_TTL_MS = 60 * 60 * 1000;
 const REFRESH_TOKEN_TTL_MS = 30 * 24 * 60 * 60 * 1000;
 const AUTH_CODE_TTL_MS = 5 * 60 * 1000;
-const SUPPORTED_SCOPES = new Set(['profile', 'email']);
+// `developer`: quản lý API key, ứng dụng và liên kết thay thành viên. Chỉ client của
+// Hugo Studio được có (create-oauth-client.mjs --developer); thành viên không tự cấp được.
+const SUPPORTED_SCOPES = new Set(['profile', 'email', 'developer']);
 
 const tokenLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
@@ -23,8 +25,8 @@ const tokenLimiter = rateLimit({
   message: { error: 'temporarily_unavailable', error_description: 'Quá nhiều yêu cầu token.' },
 });
 
-const hash = (value) => crypto.createHash('sha256').update(String(value)).digest('hex');
-const randomToken = (prefix) => `${prefix}_${crypto.randomBytes(32).toString('base64url')}`;
+export const hash = (value) => crypto.createHash('sha256').update(String(value)).digest('hex');
+export const randomToken = (prefix) => `${prefix}_${crypto.randomBytes(32).toString('base64url')}`;
 const safeEqualHash = (raw, expectedHash) => {
   const actual = Buffer.from(hash(raw));
   const expected = Buffer.from(String(expectedHash || ''));
@@ -55,14 +57,14 @@ const isValidRedirectUri = (value) => {
   }
 };
 
-const normalizeRedirectUris = (input) => {
+export const normalizeRedirectUris = (input) => {
   const values = Array.isArray(input) ? input : String(input || '').split(/[\n,]/);
   const uris = [...new Set(values.map((value) => String(value).trim()).filter(Boolean))];
   if (!uris.length || uris.length > 20 || uris.some((uri) => !isValidRedirectUri(uri))) return null;
   return uris;
 };
 
-const originsFromRedirectUris = (redirectUris) => [...new Set(redirectUris.map((uri) => {
+export const originsFromRedirectUris = (redirectUris) => [...new Set(redirectUris.map((uri) => {
   try {
     const origin = new URL(uri).origin;
     return origin === 'null' ? '' : origin;
@@ -71,7 +73,7 @@ const originsFromRedirectUris = (redirectUris) => [...new Set(redirectUris.map((
   }
 }).filter(Boolean))];
 
-const optionalWebUrl = (value) => {
+export const optionalWebUrl = (value) => {
   const clean = String(value || '').trim();
   if (!clean) return '';
   try {
@@ -94,6 +96,7 @@ const serializeClient = (client, extra = {}) => ({
   homepageUrl: client.homepageUrl,
   privacyUrl: client.privacyUrl,
   status: client.status,
+  ownerEmail: client.ownerEmail || null,
   createdAt: client.createdAt,
   updatedAt: client.updatedAt,
   lastUsedAt: client.lastUsedAt,
@@ -184,6 +187,8 @@ router.get('/authorize/context', requireMemberSession, async (req, res) => {
         logoUrl: checked.client.logoUrl,
         homepageUrl: checked.client.homepageUrl,
         privacyUrl: checked.client.privacyUrl,
+        verified: !checked.client.ownerEmail,
+        redirectHost: new URL(checked.redirectUri).host || new URL(checked.redirectUri).protocol,
       },
       member: { displayName: bio?.displayName || req.memberEmail.split('@')[0], email: req.memberEmail },
       scopes: checked.scopes,

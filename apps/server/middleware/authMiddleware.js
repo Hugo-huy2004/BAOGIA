@@ -228,7 +228,8 @@ export const requireMemberSession = async (req, res, next) => {
 // case the client-supplied email is trusted and req.isAdminActor is set.
 export const requireMember = async (req, res, next) => {
   try {
-    const email = await memberEmailFromRequest(req);
+    // `oauthMemberEmail` chỉ do acceptDeveloperToken (developerAuth.js) đặt.
+    const email = req.oauthMemberEmail || await memberEmailFromRequest(req);
     if (email) {
       req.memberEmail = email;
       req.member = { email, role: 'member' };
