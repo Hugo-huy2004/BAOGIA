@@ -77,7 +77,7 @@ const DonatePage = lazyRoute(() => import("./pages/DonatePage"));
 const EcoPortal = lazyRoute(() => import("./Save_E/EcoPortal"));
 const UtilityPublicPage = lazyRoute(() => import("./pages/public/UtilityPublicPage"));
 const OAuthAuthorizePage = lazyRoute(() => import("./pages/public/OAuthAuthorizePage"));
-const IntroPage = lazyRoute(() => import("./pages/public/portfolio/IntroductionPage"));
+const IntroPage = lazyRoute(() => import("./pages/public/village/VillagePage"));
 
 // Không cần cho khung hình đầu: chân trang nằm cuối, hộp ủng hộ chỉ mở khi bấm,
 // cổng cài app chỉ dành cho điện thoại chưa cài. Tách khỏi gói index (~15 KB gz).

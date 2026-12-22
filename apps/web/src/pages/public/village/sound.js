@@ -1,0 +1,12 @@
+// Every sound is made here, no files. The tune is Jingle Bells (J. Pierpont, 1857, public domain) on a music box.
+const TUNE = "E E E- E E E- E G C D E--- F F F F F E E E E D D E D- G-".split(" "), NOTE = { C: 523.25, D: 587.33, E: 659.25, F: 698.46, G: 783.99 };
+export function buildSound() {
+  let ctx, out, on = false, timer = 0, at = 0, noise;
+  const tone = (f, len, vol, type = "sine", when = 0, slide = f) => { if (!on) return; const t = ctx.currentTime + when, o = ctx.createOscillator(), g = ctx.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(slide, t + len); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, t + len); o.connect(g).connect(out); o.start(t); o.stop(t + len + 0.02); };
+  const hush = (f, len, vol, q = 0.8) => { if (!on) return; const t = ctx.currentTime, b = ctx.createBufferSource(), l = ctx.createBiquadFilter(), g = ctx.createGain(); b.buffer = noise; l.type = "bandpass"; l.frequency.value = f; l.Q.value = q; g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + len); b.connect(l).connect(g).connect(out); b.start(t, Math.random()); b.stop(t + len); };
+  const play = () => { if (!on) return; const word = TUNE[at % TUNE.length], f = NOTE[word[0]], beats = word.length; tone(f, 1.3, 0.05); tone(f * 2, 0.8, 0.022); tone(f * 3.01, 0.3, 0.009); at += 1; timer = setTimeout(play, beats * 330 + (at % TUNE.length ? 0 : 2600)); };
+  return {
+    set(next) { if (next === on) return; if (next && !ctx) { ctx = new (window.AudioContext || window.webkitAudioContext)(); out = ctx.createGain(); out.gain.value = 0.7; out.connect(ctx.destination); noise = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate); const d = noise.getChannelData(0); for (let i = 0; i < d.length; i += 1) d[i] = Math.random() * 2 - 1; } on = next; clearTimeout(timer); if (on) { ctx.resume(); play(); } else ctx?.suspend(); },
+    step: (k = 1) => hush(1500 + Math.random() * 700, 0.09, 0.09 * k, 1.4), toss: () => hush(800, 0.18, 0.09), thud: () => hush(420, 0.16, 0.3), pop: () => tone(300, 0.14, 0.08, "triangle", 0, 620), bell: (k = 1) => { tone(1046 * k, 1.2, 0.09); tone(1568 * k, 0.9, 0.05, "sine", 0.05); tone(2637 * k, 0.5, 0.02); }, boom: () => { hush(160, 0.7, 0.35, 0.5); hush(3600, 0.5, 0.03); }, free: () => ctx?.close(),
+  };
+}
