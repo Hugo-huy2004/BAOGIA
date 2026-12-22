@@ -1,6 +1,6 @@
-// The plan of the village: a round square with the tall tree in the middle and seven places around it.
+// The plan of the village: a round square with the tall tree in the middle and eight places around it.
 // Heading h points along (sin h, cos h) on the ground, so a person facing +z has heading 0.
-export const EDGE = 34, RING = 9.5;
+export const EDGE = 36, RING = 9.5;
 /** Every place keeps one colour of the village and one thing Hugo Studio stands for. */
 export const PLACES = [
   { id: "hugo-one", x: -24, z: -3, tone: "#22d3c5", shop: true },
@@ -10,6 +10,7 @@ export const PLACES = [
   { id: "works", x: -16.5, z: 18, tone: "#ffc94d", r: 6.2 },
   { id: "pond", x: 18, z: -21, tone: "#5fb4ff", r: 6.4 },
   { id: "fire", x: -18, z: -21, tone: "#ff5f62", r: 5 },
+  { id: "cinema", x: 22.4, z: 7.3, tone: "#ff9ad5", r: 5 },
 ].map((p) => ({ ...p, turn: Math.atan2(-p.x, -p.z) })); // its front looks at the tree
 export const placeOf = (id) => PLACES.find((p) => p.id === id);
 export const ROOM = { w: 5.4, d: 7 }; // half width, half depth of a shop
@@ -32,13 +33,13 @@ export function route(x, z, tx, tz) {
   return [...list, [tx, tz]];
 }
 /** Pushes a round body out of everything solid. solids: { x, z, r } or { x, z, turn, w, d }. */
-export function collide(solids, x, z, size) {
+export function collide(solids, x, z, size, edge = EDGE) {
   let px = x, pz = z;
   for (const q of solids) {
     if (q.r) { const dx = px - q.x, dz = pz - q.z, far = Math.hypot(dx, dz) || 0.001, min = q.r + size; if (far < min) { px = q.x + (dx / far) * min; pz = q.z + (dz / far) * min; } continue; }
     const [lx, lz] = into(q, px, pz), ox = q.w + size - Math.abs(lx), oz = q.d + size - Math.abs(lz);
     if (ox > 0 && oz > 0) [px, pz] = ox < oz ? out(q, Math.sign(lx || 1) * (q.w + size), lz) : out(q, lx, Math.sign(lz || 1) * (q.d + size));
   }
-  const far = Math.hypot(px, pz); if (far > EDGE) { px *= EDGE / far; pz *= EDGE / far; }
+  const far = Math.hypot(px, pz); if (far > edge) { px *= edge / far; pz *= edge / far; }
   return [px, pz];
 }

@@ -11,6 +11,8 @@
  *
  * `repo` là địa chỉ mã nguồn mở, hiện thành liên kết thứ hai ở trang chi tiết.
  *
+ * `embed: true` = trang cho phép nhúng, dùng thử được ngay trong làng ở trang chủ.
+ *
  * `cover` chọn tấm ảnh làm bìa trên trang /project; bỏ trống thì lấy tấm đầu
  * trong `shots`.
  *
@@ -91,6 +93,7 @@ export const projects = [
     period: "08/2026 – {now}",
     role: "Thiết kế & lập trình toàn phần",
     url: "https://chanhtoa.tnttgiaophanmytho.online",
+    embed: true,
     urlLabel: "chanhtoa.tnttgiaophanmytho.online",
     repo: "https://github.com/HuynhDutruong/FAQ",
     stack: ["Next.js", "React", "TypeScript", "Tailwind", "Node.js", "Firebase", "Firestore", "Graph API Facebook", "Sharp"],
@@ -141,6 +144,7 @@ export const projects = [
     period: "01–04/2026",
     role: "Thiết kế & lập trình toàn phần",
     url: "https://hwj-demo.hugowishpax.studio",
+    embed: true,
     urlLabel: "hwj-demo.hugowishpax.studio",
     repo: "https://github.com/Hugo-huy2004/HWJ_demo",
     stack: ["React", "Tailwind", "JavaScript", "Node.js", "MongoDB", "Cloudinary", "Google OAuth", "API giá kim loại"],
@@ -191,6 +195,7 @@ export const projects = [
     period: "03–04/2026",
     role: "Thiết kế & lập trình toàn phần",
     url: "https://minhoimedia.digital",
+    embed: true,
     urlLabel: "minhoimedia.digital",
     repo: "https://github.com/Hugo-huy2004/job_01_MinhOi_Media_studio",
     stack: ["HTML", "CSS", "JavaScript", "Responsive"],
@@ -285,6 +290,7 @@ export const projects = [
     period: "06–09/2026",
     role: "Thiết kế & lập trình toàn phần",
     url: "https://hiking.hugowishpax.studio",
+    embed: true,
     urlLabel: "hiking.hugowishpax.studio",
     repo: "https://github.com/Hugo-huy2004/Hiking_App",
     note: "Đây là ứng dụng di động cho iOS và Android; đường dẫn ở trên là bản chạy thử trên trình duyệt để xem nhanh, không cần cài.",

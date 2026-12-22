@@ -1,11 +1,11 @@
 // Everyone in the village: toy-like people with big readable faces, built from round shapes and moved by hand.
 import * as THREE from "three";
-import { ball, box, merge, paint, tube } from "./models";
+import { ball, box, merge, paint, star, tube } from "./models";
 
 const torus = (r, t, x, y, z, color, arcs = Math.PI * 2) => paint(new THREE.TorusGeometry(r, t, 8, 24, arcs).rotateX(Math.PI / 2).translate(x, y, z), color);
 const R = 0.34; // head
 const HATS = {
-  beanie: (a, b) => [paint(new THREE.SphereGeometry(R + 0.03, 22, 12, 0, 7, 0, Math.PI * 0.45).translate(0, 0.06, -0.02), a), torus(R + 0.005, 0.07, 0, 0.12, -0.015, b), ball(0.115, 0, 0.49, -0.02, b)],
+  beanie: (a, b) => [paint(new THREE.SphereGeometry(R + 0.03, 22, 12, 0, 7, 0, Math.PI * 0.45).translate(0, 0.06, -0.02), a), torus(R + 0.005, 0.07, 0, 0.12, -0.015, b), torus(R + 0.022, 0.014, 0, 0.2, -0.018, "#ffe0a3"), torus(R - 0.012, 0.013, 0, 0.27, -0.018, "#ffe0a3")],
   santa: (a, b) => [paint(new THREE.SphereGeometry(R + 0.035, 20, 8, 0, Math.PI * 2, 0, Math.PI / 2).translate(0, 0.13, -0.015), a), paint(new THREE.ConeGeometry(R, 0.42, 20).translate(0, 0.36, -0.02), a), paint(new THREE.ConeGeometry(0.17, 0.42, 14).rotateZ(-1.15).translate(0.2, 0.5, -0.04), a), ball(0.1, 0.42, 0.42, -0.04, b), torus(R - 0.005, 0.085, 0, 0.14, -0.015, b)],
   muffs: (a, b) => [paint(new THREE.TorusGeometry(R + 0.045, 0.032, 8, 22, Math.PI).translate(0, 0.02, -0.02), b), ball(0.13, -R - 0.03, -0.02, -0.02, a), ball(0.13, R + 0.03, -0.02, -0.02, a)],
   hood: (a, b) => [paint(new THREE.SphereGeometry(R + 0.07, 22, 16).scale(1, 1.05, 0.95).translate(0, 0.02, -0.12), a), paint(new THREE.TorusGeometry(R + 0.03, 0.085, 9, 26).scale(1, 1.06, 1).translate(0, 0.02, 0.09), b)],
@@ -21,24 +21,17 @@ const HAIR = {
   long: (c) => [ball(R + 0.02, 0, 0.03, -0.05, c, 1), ball(0.2, 0, -0.26, -0.24, c, 1.4), ball(0.17, 0, -0.5, -0.25, c, 1.3), ball(0.1, -0.29, -0.14, 0.03, c, 1.7), ball(0.1, 0.29, -0.14, 0.03, c, 1.7)],
   bun: (c) => [ball(R + 0.012, 0, 0.035, -0.045, c, 0.97), ball(0.16, 0, 0.36, -0.16, c)],
 };
-/** The looks a visitor can choose. */
-export const LOOKS = [
-  { id: "red", hatTone: "#d2303f", coat: "#d2303f", trim: "#fff3dd", knit: "#f6b92e", hat: "beanie", hair: "short", hairTone: "#2b1d18", skin: "#f4c9a4" },
-  { id: "green", hatTone: "#1f8a5f", coat: "#1f8a5f", trim: "#ffe7b5", knit: "#e2434f", hat: "santa", hair: "long", hairTone: "#5a2f1d", skin: "#f7d3b2" },
-  { id: "blue", hatTone: "#3566d6", coat: "#3566d6", trim: "#ffffff", knit: "#ff8fa8", hat: "muffs", hair: "bob", hairTone: "#17131c", skin: "#eab58c" },
-  { id: "plum", hatTone: "#7a46bb", coat: "#7a46bb", trim: "#e9dcff", knit: "#2fc4b5", hat: "hood", hair: "short", hairTone: "#3d2a5c", skin: "#c98d63", glasses: true },
-];
-
-const matter = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.82 });
-/** look: { coat, trim, knit, hat, hair, hairTone, skin, beard, glasses, apron, size } */
-export function buildPerson(first, shadows = false) {
+const matter = new THREE.MeshLambertMaterial({ vertexColors: true });
+/** look: { coat, trim, knit, hat, hair, hairTone, skin, beard, glasses, apron, size }. The visitor (hero) has finer clothes, a scarf and a pompom that swing. */
+export function buildPerson(first, hero = false, shadows = false) {
   const group = new THREE.Group(), body = new THREE.Group(), empty = new THREE.BufferGeometry(); group.add(body);
   const part = (parent, x = 0, y = 0, z = 0) => { const m = new THREE.Mesh(empty, matter); m.position.set(x, y, z); m.castShadow = shadows; parent.add(m); return m; };
   const torso = part(body), head = part(body, 0, 1.3), eyes = part(head, 0, 0.02, 0), mouth = part(head, 0, -0.125, 0.3), arms = [-1, 1].map((s) => part(body, s * 0.25, 0.92)), legs = [-1, 1].map((s) => part(body, s * 0.125, 0.43)), tail = [];
-  for (let i = 0, at = body; i < 3; i += 1) { at = part(at, i ? 0 : 0.12, i ? -0.17 : 1, i ? 0 : -0.19); tail.push(at); }
-  const held = new THREE.Mesh(new THREE.SphereGeometry(0.1, 12, 10), new THREE.MeshStandardMaterial({ color: "#ffffff" })); held.position.y = -0.53; held.visible = false; arms[0].add(held);
+  const pom = hero ? part(head, 0, 0.47, -0.02) : null;
+  for (let i = 0, at = body; hero && i < 4; i += 1) { at = part(at, i ? 0 : 0.12, i ? -0.17 : 1, i ? 0 : -0.3); tail.push(at); }
+  const held = new THREE.Mesh(new THREE.SphereGeometry(0.1, 12, 10), new THREE.MeshLambertMaterial({ color: "#ffffff" })); held.position.y = -0.53; held.visible = false; arms[0].add(held);
   const wear = (l) => {
-    const set = (m, list) => { if (m.geometry !== empty) m.geometry.dispose(); m.geometry = merge(list); };
+    const set = (m, list) => { m.geometry = merge(list); };
     if (l.ginger) { // a gingerbread man: flat, brown, iced
       const dough = "#b9733a", ice = "#fff6e6", flat = (r, x, y, z, c, h = 1) => paint(new THREE.SphereGeometry(r, 22, 14).scale(1, h, 0.42).translate(x, y, z), c);
       set(torso, [flat(0.4, 0, 0.72, 0, dough, 1.02), ball(0.055, 0, 0.6, 0.165, "#e2434f"), ball(0.055, 0, 0.78, 0.17, "#2fae74"), torus(0.2, 0.06, 0, 1.03, 0.01, "#e2434f"), box(0.12, 0.3, 0.05, 0.14, 0.88, 0.18, "#c5303c")]);
@@ -48,8 +41,13 @@ export function buildPerson(first, shadows = false) {
     }
     set(torso, [paint(new THREE.LatheGeometry([[0, 0.36], [0.38, 0.38], [0.37, 0.5], [0.31, 0.74], [0.25, 0.94], [0.13, 1.03], [0, 1.03]].map(([x, y]) => new THREE.Vector2(x, y)), 26), l.coat), torus(0.365, 0.068, 0, 0.41, 0, l.trim), torus(0.18, 0.085, 0, 1.02, 0.01, l.knit),
       ...(l.apron ? [paint(new THREE.SphereGeometry(0.36, 18, 12, Math.PI * 0.18, Math.PI * 0.64, 0.9, 1.1).scale(1, 1, 1.02).translate(0, 0.62, 0.012), l.apron)] : [0.56, 0.71, 0.85].map((y, i) => ball(0.032, 0, y, [0.365, 0.33, 0.295][i], l.trim))),
+      ...(!hero ? [box(0.17, 0.44, 0.055, 0.12, 0.8, -0.27, l.knit), box(0.175, 0.07, 0.06, 0.12, 0.62, -0.27, l.trim)] : [
+        ...[0.52, 0.66, 0.8].flatMap((y, i) => { const z = [0.375, 0.345, 0.31][i]; return [paint(new THREE.CapsuleGeometry(0.02, 0.1, 4, 8).rotateZ(Math.PI / 2).translate(0, y, z + 0.02), "#7d4c30"), ...[-1, 1].map((k) => paint(new THREE.TorusGeometry(0.04, 0.009, 5, 12).scale(1.5, 0.7, 1).translate(k * 0.085, y, z), "#5b3626"))]; }),
+        ...[-1, 1].flatMap((k) => [box(0.15, 0.13, 0.03, k * 0.2, 0.55, 0.3, l.coat).rotateY(0), box(0.17, 0.035, 0.05, k * 0.2, 0.62, 0.3, l.trim)]), torus(0.186, 0.03, 0, 1.06, 0.012, l.trim), torus(0.193, 0.026, 0, 0.985, 0.012, l.trim),
+        paint(new THREE.TorusGeometry(0.41, 0.022, 6, 30).scale(0.8, 1, 0.92).rotateZ(-0.72).translate(0.02, 0.74, 0), "#7d4c30"), box(0.12, 0.24, 0.3, 0.42, 0.5, -0.03, "#a5683a"), box(0.135, 0.12, 0.31, 0.425, 0.58, -0.03, "#8a5230"), paint(star(0.055, 0.02).rotateY(Math.PI / 2).translate(0.5, 0.56, -0.03), "#ffcf5a")]),
       ...(l.pack ? [box(0.36, 0.42, 0.18, 0, 0.74, -0.32, l.pack), box(0.3, 0.16, 0.08, 0, 0.66, -0.43, l.trim)] : [])]);
     set(head, [ball(R, 0, 0, 0, l.skin, 0.95), ball(0.05, 0, -0.045, R - 0.005, "#e29c78"), ...[-1, 1].flatMap((s) => [ball(0.062, s * 0.2, -0.09, 0.246, "#f0897c", 0.7), ball(0.06, s * 0.33, -0.03, 0, l.skin), paint(new THREE.CapsuleGeometry(0.013, 0.07, 4, 8).rotateZ(Math.PI / 2 - s * 0.16).translate(s * 0.125, 0.135, 0.3), l.beard || l.hairTone)]),
+      ...(hero ? [-1, 1].flatMap((k) => [[0.15, -0.05], [0.2, -0.035], [0.18, -0.075]].map(([x, y]) => ball(0.0085, k * x, y, 0.302 - (x - 0.15) * 0.75, "#c98058"))) : []),
       ...HAIR[l.hair || "short"](l.hairTone), ...(HATS[l.hat] ? HATS[l.hat](l.hatTone || l.knit, l.trim) : []),
       ...(l.beard ? [ball(0.2, 0, -0.24, 0.16, l.beard, 0.95), ball(0.13, -0.14, -0.17, 0.2, l.beard), ball(0.13, 0.14, -0.17, 0.2, l.beard), ball(0.075, -0.065, -0.095, 0.31, l.beard, 0.6), ball(0.075, 0.065, -0.095, 0.31, l.beard, 0.6)] : []),
       ...(l.glasses ? [...[-1, 1].map((s) => paint(new THREE.TorusGeometry(0.085, 0.014, 8, 22).translate(s * 0.125, 0.02, 0.335), "#2a2440")), box(0.08, 0.016, 0.016, 0, 0.03, 0.345, "#2a2440")] : [])]);
@@ -59,29 +57,31 @@ export function buildPerson(first, shadows = false) {
     legs.forEach((m) => set(m, [tube(0.1, 0.1, 0.3, 0, -0.12, 0, "#33415f"), torus(0.105, 0.04, 0, -0.2, 0, l.trim), tube(0.115, 0.12, 0.17, 0, -0.29, 0, "#633a26"), paint(new THREE.SphereGeometry(0.128, 14, 10).scale(1, 0.62, 1.45).translate(0, -0.36, 0.06), "#633a26"), paint(new THREE.CylinderGeometry(0.118, 0.118, 0.03, 18).scale(1, 1, 1.4).translate(0, -0.42, 0.06), "#2f1d15")]));
     tail.forEach((m, i) => set(m, [box(0.17, 0.19, 0.055, 0, -0.085, 0, i % 2 ? l.trim : l.knit)])); group.scale.setScalar(l.size || 1);
   };
-  wear(first);
-  const s = { walk: Math.random() * 6, pace: 0, up: 0, vy: 0, throwing: 0, cheer: 0, bend: 0, blink: 1 + Math.random() * 3, turn: 0, wave: 0, nod: 0 };
+  wear(first); if (pom) pom.geometry = merge([ball(0.125, 0, 0.02, 0, first.trim), ...Array.from({ length: 12 }, (_, i) => ball(0.05, Math.cos(i * 2.4) * 0.095, 0.02 + (((i * 5) % 12) / 12 - 0.5) * 0.17, Math.sin(i * 2.4) * 0.095, first.trim))]);
+  const s = { walk: Math.random() * 6, pace: 0, up: 0, vy: 0, throwing: 0, cheer: 0, bend: 0, blink: 1 + Math.random() * 3, turn: 0, wave: 0, lean: 0, roll: 0, was: 0, sway: [0, 0], cloth: [0, 0, 0, 0].map(() => ({ a: 0.1, w: 0 })) };
   return {
-    group, arms, wear, s, get height() { return s.up; },
+    group, arms, s, get height() { return s.up; },
     jump() { if (s.up > 0) return false; s.vy = 4.9; s.up = 0.001; return true; }, toss() { s.throwing = 1; held.visible = true; }, cheer(k = 1.6) { s.cheer = k; }, wave() { s.wave = 2.2; }, hurt() { s.bend = 1.4; },
     /** v: speed, face: heading, slide 0..1: skating pose, talk: mouth moves. Returns true on the beat of a footstep. */
-    step(dt, t, v, face, { slide = 0, talk = false, lift = 0, sit = 0 } = {}) {
+    step(dt, t, v, face, { slide = 0, talk = false, lift = 0, sit = 0, gust = 0 } = {}) {
       const before = Math.floor(s.walk / Math.PI); s.pace += (Math.min(1, v / 4.4) * (1 - slide * 0.75) - s.pace) * Math.min(1, dt * 9); s.walk += v > 0.12 ? dt * Math.min(15, 3 + v * 2.3) * (1 - slide * 0.7) : 0;
-      s.turn += Math.atan2(Math.sin(face - s.turn), Math.cos(face - s.turn)) * Math.min(1, dt * 11); group.rotation.y = s.turn;
+      const twist = Math.atan2(Math.sin(face - s.turn), Math.cos(face - s.turn)) * Math.min(1, dt * 11), rush = Math.max(-1, Math.min(1, (v - s.was) / dt / 26)), calm = Math.min(1, dt * 7); s.was = v; s.turn += twist; group.rotation.y = s.turn; s.lean += (rush - s.lean) * calm; s.roll += (Math.max(-1, Math.min(1, (twist / dt) * v * 0.03)) - s.roll) * calm; // weight: into a start, back in a stop, inwards in a bend
       if (s.up > 0) { s.vy -= 12.5 * dt; s.up += s.vy * dt; if (s.up <= 0) { s.up = 0; s.vy = 0; s.bend = 1; } }
       s.bend *= Math.exp(-dt * 8); s.throwing = Math.max(0, s.throwing - dt * 2.6); if (s.throwing < 0.5) held.visible = false; s.cheer = Math.max(0, s.cheer - dt); s.wave = Math.max(0, s.wave - dt);
       const w = Math.sin(s.walk), air = s.up > 0 ? 1 : 0, p = s.pace, breath = Math.sin(t * 2.1 + s.blink) * 0.007;
-      body.position.y = Math.abs(Math.cos(s.walk)) * 0.07 * p - s.bend * 0.09 + breath - sit * 0.26; body.scale.y = 1 - s.bend * 0.14 + breath; body.rotation.set(p * 0.15 + slide * 0.16, 0, w * 0.05 * p + slide * Math.sin(t * 2.2) * 0.12);
+      body.position.y = Math.abs(Math.cos(s.walk)) * 0.07 * p - s.bend * 0.09 + breath - sit * 0.26; body.scale.y = 1 - s.bend * 0.14 + breath; body.rotation.set(p * 0.13 + slide * 0.16 + s.lean * 0.24, 0, w * 0.05 * p - s.roll * 0.2 + slide * Math.sin(t * 2.2) * 0.12);
       legs.forEach((leg, i) => { const k = i ? -1 : 1; leg.rotation.x = sit ? -1.35 : air ? (i ? 0.75 : -0.45) : w * k * 0.95 * p + slide * k * Math.sin(t * 2.2) * 0.35; leg.position.y = 0.43 + Math.max(0, Math.cos(s.walk) * k) * 0.08 * p; });
       const happy = Math.min(1, s.cheer * 3); arms.forEach((arm, i) => { const k = i ? 1 : -1; arm.rotation.x = (air ? -1.1 : w * k * 0.9 * p) * (1 - happy); arm.rotation.z = k * (0.26 + air * 0.85 + slide * 0.7 + happy * (2.2 + Math.sin(t * 14) * 0.25)); });
       if (s.wave > 0) { arms[1].rotation.set(0, 0, 2.55 + Math.sin(t * 11) * 0.35); } if (lift) arms[0].rotation.set(-1.15 * lift + p * w * 0.1, 0, -0.3); if (s.throwing > 0) arms[0].rotation.set(s.throwing > 0.5 ? -2.7 + (1 - s.throwing) * 1.2 : -2.1 + (0.5 - s.throwing) * 4, 0, -0.25);
       if (talk) { arms[1].rotation.x = -0.75 + Math.sin(t * 3.1) * 0.3; arms[1].rotation.z = 0.35 + Math.sin(t * 2.3) * 0.15; }
       head.rotation.set(-p * 0.12 + Math.sin(t * 0.9 + s.blink) * 0.03 + (talk ? Math.sin(t * 5) * 0.045 : 0), Math.sin(t * 0.5 + s.blink) * 0.2 * (1 - p) * (talk ? 0.3 : 1), Math.sin(t * 0.7) * 0.04);
       const close = (t * 0.31 + s.blink) % 1; eyes.scale.y = happy ? 0.3 : close > 0.955 ? 0.08 : 1; mouth.scale.set(1, talk ? 0.35 + Math.abs(Math.sin(t * 13) * Math.sin(t * 4.7)) * 1.25 : happy ? 1.5 : 1, 1);
-      tail.forEach((q, i) => { q.rotation.x = 0.1 + p * (0.42 - i * 0.05) + Math.sin(t * (3 + p * 6) - i * 0.9) * (0.05 + p * 0.14); }); group.position.y = s.up * (first.size || 1);
+      // The scarf hangs, lags behind and flies up in a fall: four springs in a row
+      tail.forEach((q, i) => { const c = s.cloth[i], to = (i ? 0.02 : 0.12) + p * (0.5 - i * 0.12) + Math.max(-0.4, Math.min(0.5, -s.vy * 0.09)) + s.lean * 0.3 + gust * (0.2 + Math.sin(t * 7 - i * 1.1) * 0.12); c.w += ((to - c.a) * (90 - i * 12) - c.w * 7) * dt; c.a += c.w * dt; q.rotation.x = c.a; q.rotation.z = -s.roll * 0.35 + Math.sin(t * 2 - i) * 0.03; });
+      if (pom) { const to = -s.lean * 0.7 - p * 0.12 + s.vy * 0.05; s.sway[1] += ((to - s.sway[0]) * 190 - s.sway[1] * 8) * dt; s.sway[0] += s.sway[1] * dt; pom.rotation.x = s.sway[0]; pom.position.z = -0.02 + s.sway[0] * 0.09; pom.position.y = 0.47 - Math.abs(s.sway[0]) * 0.03; }
+      group.position.y = s.up * (first.size || 1);
       return !air && p > 0.15 && slide < 0.5 && Math.floor(s.walk / Math.PI) !== before;
     },
-    free() { for (const m of [torso, head, eyes, mouth, ...arms, ...legs, ...tail]) m.geometry.dispose(); },
   };
 }
 

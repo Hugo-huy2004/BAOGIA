@@ -10,7 +10,8 @@ export function paint(geometry, color) {
   g.setAttribute("color", new THREE.BufferAttribute(c, 3)); g.deleteAttribute("uv"); return g;
 }
 export const box = (w, h, d, x, y, z, color) => paint(new THREE.BoxGeometry(w, h, d).translate(x, y, z), color);
-export const ball = (r, x, y, z, color, flat = 1) => paint(new THREE.SphereGeometry(r, 18, 14).scale(1, flat, 1).translate(x, y, z), color);
+/** Small balls need few faces: nobody sees the difference, a phone feels it. */
+export const ball = (r, x, y, z, color, flat = 1) => paint(new THREE.SphereGeometry(r, ...(r < 0.09 ? [8, 6] : r < 0.24 ? [12, 9] : [18, 14])).scale(1, flat, 1).translate(x, y, z), color);
 export const tube = (r1, r2, h, x, y, z, color, n = 14) => paint(new THREE.CylinderGeometry(r1, r2, h, n).translate(x, y, z), color);
 export const merge = (list) => mergeGeometries(list);
 export function seeded(n) { let s = n; return () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; }
@@ -30,12 +31,15 @@ export function roof(list, w, h, depth, y, z, color) {
   }
   list.push(paint(new THREE.CylinderGeometry(0.16, 0.16, depth + 0.1, 10).rotateX(Math.PI / 2).translate(0, y + h + 0.22, z), "#ffffff"));
 }
-export function pine(snow = 1) {
+/** One tier of branches: every second point of the hem is pulled in and up, so it reads as boughs and not as a cone. */
+export function skirt(r, h, n, y, color) {
+  const g = new THREE.ConeGeometry(r, h, n * 2, 1).toNonIndexed(), p = g.attributes.position;
+  for (let i = 0; i < p.count; i += 1) { const x = p.getX(i), z = p.getZ(i), far = Math.hypot(x, z); if (p.getY(i) < 0 && far > 0.01 && Math.round(Math.atan2(x, z) / (Math.PI / n)) % 2) p.setXYZ(i, x * 0.78, p.getY(i) + h * 0.13, z * 0.78); }
+  g.computeVertexNormals(); return paint(g.translate(0, y, 0), color);
+}
+export function pine() {
   const parts = [tube(0.12, 0.17, 0.7, 0, 0.35, 0, "#5b3a2a", 8)];
-  [[1.15, 1.5, 1.1], [0.92, 1.35, 1.95], [0.66, 1.15, 2.75], [0.4, 0.95, 3.45]].forEach(([r, h, y], i) => {
-    parts.push(paint(new THREE.ConeGeometry(r, h, 11).translate(0, y, 0), i % 2 ? "#1f6b4c" : "#195c44"));
-    if (snow) parts.push(paint(new THREE.ConeGeometry(r * 0.74, h * 0.52, 11).translate(0, y + h * 0.27, 0), "#eaf4ff"));
-  });
+  [[1.2, 1.5, 1.1], [0.96, 1.35, 1.95], [0.7, 1.15, 2.75], [0.44, 0.95, 3.45]].forEach(([r, h, y], i) => parts.push(skirt(r, h, 7, y, i % 2 ? "#23795a" : "#195c44"), skirt(r * 0.7, h * 0.56, 7, y + h * 0.27, "#f1f7ff")));
   return merge(parts);
 }
 export function snowman() {
