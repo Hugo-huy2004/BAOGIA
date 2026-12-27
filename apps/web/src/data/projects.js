@@ -146,7 +146,6 @@ export const projects = [
     url: "https://hwj-demo.hugowishpax.studio",
     embed: true,
     urlLabel: "hwj-demo.hugowishpax.studio",
-    repo: "https://github.com/Hugo-huy2004/HWJ_demo",
     stack: ["React", "Tailwind", "JavaScript", "Node.js", "MongoDB", "Cloudinary", "Google OAuth", "API giá kim loại"],
     techNote:
       "Làm toàn phần: React và Tailwind ở phía trình duyệt; phía máy chủ dùng Node.js với MongoDB cho tài khoản, lịch hẹn tư vấn và giỏ hàng; ảnh sản phẩm để trên Cloudinary; đăng nhập qua Google OAuth; giá bán lấy từ API giá kim loại nên bám theo giá vàng – bạc thời gian thực.",
@@ -197,7 +196,6 @@ export const projects = [
     url: "https://minhoimedia.digital",
     embed: true,
     urlLabel: "minhoimedia.digital",
-    repo: "https://github.com/Hugo-huy2004/job_01_MinhOi_Media_studio",
     stack: ["HTML", "CSS", "JavaScript", "Responsive"],
     techNote:
       "HTML, CSS và JavaScript thuần, không khung nào cả. Một trang giới thiệu năm gói dịch vụ không cần đến React; bỏ khung đi thì trang nhẹ, mở nhanh trên mạng 4G, và khách hàng tự sửa được chữ trong tệp mà không cần gọi cho ai.",
@@ -292,7 +290,6 @@ export const projects = [
     url: "https://hiking.hugowishpax.studio",
     embed: true,
     urlLabel: "hiking.hugowishpax.studio",
-    repo: "https://github.com/Hugo-huy2004/Hiking_App",
     note: "Đây là ứng dụng di động cho iOS và Android; đường dẫn ở trên là bản chạy thử trên trình duyệt để xem nhanh, không cần cài.",
     stack: ["React Native", "Expo", "TypeScript", "SQLite", "Firebase", "Java", "Android", "Leaflet", "Open-Meteo"],
     techNote:
