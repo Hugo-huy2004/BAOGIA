@@ -95,11 +95,14 @@ function canOpenIncident(key) {
 // Lỗi không phải của web mình, sửa code không hết được — chỉ để lại trong log máy chủ:
 //  - trình duyệt trong app Zalo và tiện ích trình duyệt tự chèn script của chúng;
 //  - trang không khởi động mà font Google cũng không tải được: mạng của khách hoặc
-//    bot chặn tải. Deploy hỏng thì font vẫn tải được, nên ca đó vẫn báo.
+//    bot chặn tải. Deploy hỏng thì font vẫn tải được, nên ca đó vẫn báo;
+//  - trang cũ trong bộ nhớ đệm đòi tệp đã bị thay: index.html tự dọn rồi tải lại.
+//    Chỉ báo khi tải lại rồi mà vẫn hỏng ("[after reload]").
 function isOutsideNoise(event) {
   const text = `${event.message} ${event.stack} ${event.path}`;
   return /zaloJS|\b(chrome|moz|safari-web)-extension:/i.test(text)
-    || (event.name === 'boot-failure' && String(event.message).includes('load https://fonts.googleapis.com'));
+    || (event.name === 'boot-failure'
+      && (!String(event.message).startsWith('[after reload]') || String(event.message).includes('load https://fonts.googleapis.com')));
 }
 
 export function specialistForClientEvent(event) {

@@ -95,7 +95,13 @@ const ui = (message, name = 'Error') => bell({ type: 'runtime-error', name, mess
 const font = 'load https://fonts.googleapis.com/css2?family=X | ', chunk = 'load https://www.hugowishpax.studio/assets/a.js';
 check(ui("ReferenceError: Can't find variable: zaloJSV2") === '', 'không réo: script của app Zalo');
 check(ui(`[after reload] ${font}${chunk}`, 'boot-failure') === '', 'không réo: máy khách mất mạng');
-check(ui(chunk, 'boot-failure') === 'ui_specialist', 'có réo: deploy làm mất tệp');
+check(ui(chunk, 'boot-failure') === '', 'không réo: trang cũ, lần đầu — trang tự tải lại');
+check(ui(`[after reload] ${chunk}`, 'boot-failure') === 'ui_specialist', 'có réo: tải lại rồi vẫn mất tệp');
+const { shieldLevel } = await import('../middleware/loadShield.js');
+const shield = (rps, lagMs) => shieldLevel({ rps, lagMs, lagLimit: 250, trigger: 150, minRps: 5 });
+check(shield(0, 303) === 0 && shield(0, 900) === 0, 'khiên: vắng khách mà máy khựng thì KHÔNG chặn');
+check(shield(20, 303) === 1 && shield(20, 600) === 2, 'khiên: đông khách và khựng thì chặn đúng bậc');
+check(shield(200, 20) === 1, 'khiên: lưu lượng vọt thì chặn');
 check(ui('TypeError: x is undefined') === 'ui_specialist', 'có réo: lỗi giao diện thật');
 
 console.log(failed ? `\n❌ ${failed} mục KHÔNG đạt` : `\n✅ Danh mục lệnh bot đạt (${COMMANDS.length} lệnh)`);

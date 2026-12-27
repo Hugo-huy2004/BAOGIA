@@ -176,7 +176,7 @@ Mỗi giây khiên đo hai thứ: số request vào Node và độ trễ p99 c�
 
 - **Bậc 1** khi trong **3 giây liền** có một trong hai điều sau:
   - req/s vượt `max(SHIELD_RPS_FLOOR, mức nền × SHIELD_MULT)`
-  - lag vượt `SHIELD_LAG_MS`
+  - lag vượt `SHIELD_LAG_MS` khi có từ `SHIELD_LAG_RPS` (5) req/s trở lên
 
   Lúc đó khách ẩn danh nhận 503 kèm `Retry-After: 30`.
 - **Bậc 2** khi lag vượt gấp đôi ngưỡng: thao tác nặng của thành viên (AI, upload) cũng bị cắt.

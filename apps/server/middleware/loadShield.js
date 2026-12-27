@@ -21,7 +21,7 @@ import { setEmergencyChallenge } from '../services/cloudflareFirewall.js';
  * lúc đông người mở cùng lúc — cơn đông thật trông y như cơn lũ ở bậc này.
  *
  * ENV: SHIELD=off tắt hẳn · SHIELD_FORCE=1 bật tay bậc 1 · SHIELD_RPS_FLOOR (150)
- * · SHIELD_MULT (5) · SHIELD_LAG_MS (250).
+ * · SHIELD_MULT (5) · SHIELD_LAG_MS (250) · SHIELD_LAG_RPS (5).
  */
 const num = (name, def) => (process.env[name] ? Number(process.env[name]) : def);
 const EXEMPT = /^\/(health|api\/health|api\/auth\/member|api\/ops)/;
@@ -58,6 +58,14 @@ function edge(on) {
   }).catch(() => {});
 }
 
+// Khựng mà gần như không có ai gọi thì là cron hay GC trên máy yếu, không phải
+// tấn công: chặn khách lúc đó chỉ tự hại mình. Lag chỉ tính khi có từ minRps trở lên.
+export function shieldLevel({ rps, lagMs, lagLimit, trigger, minRps, force = false }) {
+  const slow = rps >= minRps;
+  if (lagMs > lagLimit * 2 && (slow || force)) return 2;
+  return force || (slow && lagMs > lagLimit) || rps > trigger ? 1 : 0;
+}
+
 setInterval(() => {
   const rps = count;
   count = 0;
@@ -68,10 +76,9 @@ setInterval(() => {
 
   const lagLimit = num('SHIELD_LAG_MS', 250);
   const trigger = Math.max(num('SHIELD_RPS_FLOOR', 150), baseline * num('SHIELD_MULT', 5));
-  const next = process.env.SHIELD_FORCE === '1' ? Math.max(1, lagMs > lagLimit * 2 ? 2 : 1)
-    : lagMs > lagLimit * 2 ? 2
-      : (lagMs > lagLimit || rps > trigger) ? 1
-        : 0;
+  const next = shieldLevel({
+    rps, lagMs, lagLimit, trigger, minRps: num('SHIELD_LAG_RPS', 5), force: process.env.SHIELD_FORCE === '1',
+  });
 
   if (next > 0) { calm = 0; hot += 1; } else { calm += 1; hot = 0; }
   // Học mức nền chỉ khi yên: đừng để chính cơn lũ nâng "bình thường" lên.
