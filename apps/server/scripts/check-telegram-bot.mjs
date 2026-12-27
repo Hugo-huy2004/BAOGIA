@@ -89,5 +89,14 @@ const help = helpScreen();
 check(COMMANDS.every((c) => caps.includes(c.syntax)), 'prompt AI liệt kê đủ mọi lệnh');
 check(COMMANDS.every((c) => help.includes(c.syntax)), 'màn Trợ giúp liệt kê đủ mọi lệnh');
 
+// 8. Lỗi do app Zalo hay mạng của khách không được réo chuông; lỗi thật thì phải.
+const { specialistForClientEvent: bell } = await import('../services/aiIncidentResponseService.js');
+const ui = (message, name = 'Error') => bell({ type: 'runtime-error', name, message, stack: '', path: '/christmas' });
+const font = 'load https://fonts.googleapis.com/css2?family=X | ', chunk = 'load https://www.hugowishpax.studio/assets/a.js';
+check(ui("ReferenceError: Can't find variable: zaloJSV2") === '', 'không réo: script của app Zalo');
+check(ui(`[after reload] ${font}${chunk}`, 'boot-failure') === '', 'không réo: máy khách mất mạng');
+check(ui(chunk, 'boot-failure') === 'ui_specialist', 'có réo: deploy làm mất tệp');
+check(ui('TypeError: x is undefined') === 'ui_specialist', 'có réo: lỗi giao diện thật');
+
 console.log(failed ? `\n❌ ${failed} mục KHÔNG đạt` : `\n✅ Danh mục lệnh bot đạt (${COMMANDS.length} lệnh)`);
 process.exit(failed ? 1 : 0);
