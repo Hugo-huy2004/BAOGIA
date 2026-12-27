@@ -22,6 +22,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { FREE_TOOLS } from "../apps/web/src/data/freeTools.js";
 import { HOME } from "../apps/web/src/pages/public/home/copy.js";
+import { christmasOpen } from "../apps/web/src/data/season.js";
 import { COPY as VILLAGE } from "../apps/web/src/pages/public/village/copy.js";
 import { servicePackages } from "../apps/web/src/data/servicePackages.js";
 import { projects } from "../apps/web/src/data/projects.js";
@@ -164,6 +165,7 @@ function buildLocale(lang, prefix, { emit = true, only = null } = {}) {
       body: () =>
         `<h1>${esc(home.h1.join(" "))}</h1><p>${esc(home.meta)}</p>` +
         home.film.scenes.map(([, big, small]) => `<h2>${esc(big)}</h2><p>${esc(small)}</p>`).join("") +
+        (christmasOpen() ? `<h2><a href="${prefix}/christmas">${esc(home.season[0])}</a></h2><p>${esc(home.season[2])}</p>` : "") +
         `<h2>${esc(home.kinds)}</h2>` + plans.map((p) => `<h3><a href="${prefix}${p.path}">${esc(p.name)}</a></h3><p>${esc(p.lede)}</p>${gets(p)}`).join("") +
         `<h2>${esc(home.how.q)}</h2><p>${esc(home.how.a)}</p><ul>${home.how.list.map(([name, text]) => `<li>${esc(name)}: ${esc(text)}</li>`).join("")}</ul>` +
         `<h2>${esc(home.steps)}</h2><ol>${home.stepList.map(([name, text]) => `<li>${esc(name)}: ${esc(text)}</li>`).join("")}</ol>` +

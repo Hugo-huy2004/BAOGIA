@@ -13,7 +13,7 @@ export const HOME = {
     how: { q: "Một trang web tử tế trông thế nào?", a: "Khách mở ra là biết bạn là ai, thấy ngay thứ họ cần, và trang tải xong trước khi họ kịp chán.",
       list: [["Mở ra là hiểu", "Câu đầu tiên nói bạn là ai, ở đâu, làm gì."], ["Hỏi là có", "Giờ mở cửa, đường đi, cách liên hệ nằm đúng chỗ khách tìm."], ["Nhẹ như tờ giấy", "Máy cũ, mạng yếu vẫn đọc được."], ["Nói giọng của bạn", "Viết như bạn đang tiếp khách, không như tờ rơi."]] },
     steps: "Từ ý tưởng tới trang chạy", stepList: [["Bạn kể", "Bạn là ai, khách hay hỏi gì."], ["Mình phác", "Xem trước trang trên điện thoại của bạn."], ["Mình làm", "Viết mã, gắn dữ liệu, thử trên nhiều máy."], ["Bạn giữ chìa khoá", "Tên miền và nơi lưu trữ đứng tên bạn."]],
-    works: "Dự án đã làm", tools: "Tiện ích miễn phí", faq: "Hỏi đáp", contact: "Bạn đang nghĩ tới trang nào?", season: ["Làng Giáng Sinh đang mở cửa", "Vào làng chơi"],
+    works: "Dự án đã làm", tools: "Tiện ích miễn phí", faq: "Hỏi đáp", contact: "Bạn đang nghĩ tới trang nào?", season: ["Làng Giáng Sinh đang mở cửa", "Vào làng chơi", "Dạo phố tuyết 3D, chơi trò chơi, nghe ông già Noel kể chuyện và đón năm mới. Mở tới hết ngày 6 tháng 1."],
   },
   en: {
     seoTitle: "Websites for Small Places and People | Hugo Studio",
@@ -27,7 +27,7 @@ export const HOME = {
     how: { q: "What does a good website look like?", a: "Visitors know who you are the moment it opens, find what they came for, and never wait for it to load.",
       list: [["Clear at first glance", "The first line says who you are, where, and what you do."], ["Ask and it is there", "Hours, directions and contact sit where people look."], ["Light as paper", "It opens on old phones and weak signal."], ["Sounds like you", "Written the way you greet guests, not like a flyer."]] },
     steps: "From idea to live site", stepList: [["You tell", "Who you are and what visitors ask."], ["I sketch", "You preview it on your own phone."], ["I build", "Code, labelled data, tests on many devices."], ["You hold the keys", "Domain and hosting are in your name."]],
-    works: "Finished projects", tools: "Free tools", faq: "Q&A", contact: "What page do you have in mind?", season: ["The Christmas village is open", "Walk in"],
+    works: "Finished projects", tools: "Free tools", faq: "Q&A", contact: "What page do you have in mind?", season: ["The Christmas village is open", "Walk in", "Stroll the snowy 3D streets, play games, hear Santa's stories and welcome the new year. Open through January 6."],
   },
   zh: {
     seoTitle: "为小店和个人制作网站 | Hugo Studio",
@@ -41,6 +41,6 @@ export const HOME = {
     how: { q: "一个好网站是什么样的？", a: "一打开就知道你是谁，马上找到想要的，还没等烦就已经加载好。",
       list: [["一看就懂", "第一句话说清你是谁、在哪里、做什么。"], ["想问就有", "营业时间、路线、联系方式都在该在的位置。"], ["轻得像纸", "旧手机、弱信号也能打开。"], ["像你在说话", "像你招呼客人那样写，不像传单。"]] },
     steps: "从想法到上线", stepList: [["你来讲", "你是谁，访客常问什么。"], ["我来画", "在你自己的手机上预览。"], ["我来做", "写代码、标注数据、多设备测试。"], ["钥匙归你", "域名和托管都登记在你名下。"]],
-    works: "已完成的项目", tools: "免费工具", faq: "问答", contact: "你想做一个什么样的网页？", season: ["圣诞村开放中", "进村逛逛"],
+    works: "已完成的项目", tools: "免费工具", faq: "问答", contact: "你想做一个什么样的网页？", season: ["圣诞村开放中", "进村逛逛", "漫步 3D 雪街，玩游戏，听圣诞老人讲故事，一起迎接新年。开放至 1 月 6 日。"],
   },
 };

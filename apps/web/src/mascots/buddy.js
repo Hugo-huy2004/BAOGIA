@@ -22,15 +22,19 @@ const CSS = `:host{all:initial;position:fixed;z-index:60;left:0;bottom:0;width:0
 .me{position:absolute;left:0;bottom:0;width:var(--w);height:var(--h);transition:translate .45s cubic-bezier(.3,1.4,.5,1)}.me.duck{translate:0 62%}.me[hidden]{display:none}.me::before{position:absolute;right:20%;bottom:5px;left:20%;height:9px;border-radius:50%;background:radial-gradient(closest-side,rgb(10 14 50/.34),transparent);content:""}
 canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.hit{position:absolute;right:18%;bottom:4%;left:18%;height:62%;padding:0;border:0;border-radius:40%;background:none;cursor:pointer;touch-action:manipulation}.me.walk .hit{pointer-events:none}
 button:focus-visible{outline:3px solid #ffb938;outline-offset:2px}
-.say{position:absolute;bottom:calc(var(--h) + 2px);left:14px;width:max-content;max-width:min(320px,calc(100vw - 28px));padding:12px 14px;border-radius:18px;background:#fff;color:#1a1f45;box-shadow:0 8px 28px rgb(10 14 50/.22);transform-origin:24px 100%;animation:in .3s cubic-bezier(.3,1.5,.5,1)}.say.right{right:14px;left:auto;transform-origin:calc(100% - 24px) 100%}.say[hidden]{display:none}.say p{margin:0;text-wrap:balance}
-.acts{display:flex;margin:10px -4px -2px;gap:6px}.acts[hidden]{display:none}.acts button{min-height:44px;padding:0 13px;white-space:nowrap;border:0;border-radius:999px;background:#eceffb;color:#1a1f45;font:inherit;font-size:14px;cursor:pointer}.acts button:hover{background:#dde2f8}
-.call{position:absolute;left:10px;bottom:10px;display:grid;width:48px;height:48px;padding:0;border:0;border-radius:50%;background:#fff;box-shadow:0 4px 16px rgb(10 14 50/.24);cursor:pointer;place-items:center}.call[hidden]{display:none}.call svg{width:26px}
+.say{position:absolute;bottom:calc(var(--h) + 2px);left:14px;width:max-content;max-width:min(390px,calc(100vw - 28px));padding:15px 16px;border-radius:28px;transform-origin:24px 100%;animation:in .3s cubic-bezier(.3,1.5,.5,1)}.say.right{right:14px;left:auto;transform-origin:calc(100% - 24px) 100%}.say[hidden]{display:none}.say p{margin:0;text-wrap:balance}
+.acts{display:flex;flex-wrap:wrap;margin:12px -5px -4px;gap:7px}.acts[hidden]{display:none}.acts button{min-height:44px;flex:1 0 auto;padding:0 14px;white-space:nowrap;border:0;border-radius:999px;background:var(--chip);box-shadow:inset 0 1px 0 var(--rim),inset 0 0 0 .5px var(--rim);color:inherit;font:inherit;font-size:14px;cursor:pointer;transition:scale .2s,background .2s}.acts button:hover{background:var(--chip-on)}.acts button:active{scale:.95}
+.call{position:absolute;left:10px;bottom:10px;display:grid;width:48px;height:48px;padding:0;border:0;border-radius:50%;cursor:pointer;place-items:center}.call[hidden]{display:none}.call svg{width:26px}
+/* Kính lỏng: nền mờ, viền sáng ở mép, vệt loáng phía trên. Độ đục đủ để chữ luôn đọc được trên mọi nền. */
+.glass{--tint:rgb(255 255 255/.6);--ink:#12173d;--rim:rgb(255 255 255/.85);--chip:rgb(255 255 255/.5);--chip-on:rgb(255 255 255/.8);background:linear-gradient(155deg,rgb(255 255 255/.45),transparent 42%,rgb(255 255 255/.14)),var(--tint);-webkit-backdrop-filter:blur(18px) saturate(190%) brightness(1.06);backdrop-filter:blur(18px) saturate(190%) brightness(1.06);color:var(--ink);box-shadow:0 14px 40px rgb(8 11 40/.24),0 2px 6px rgb(8 11 40/.1),inset 0 1.5px 1px var(--rim),inset 1.5px 0 1px -0.5px var(--rim),inset 0 -1px 1px rgb(255 255 255/.4),inset 0 -12px 22px -14px rgb(120 140 255/.4)}
+.glass.dark{--tint:rgb(26 30 58/.62);--ink:#fff;--rim:rgb(255 255 255/.34);--chip:rgb(255 255 255/.14);--chip-on:rgb(255 255 255/.26);background:linear-gradient(155deg,rgb(255 255 255/.2),transparent 42%,rgb(255 255 255/.05)),var(--tint)}
+@media(prefers-reduced-transparency:reduce){.glass{--tint:#fff}.glass.dark{--tint:#1a1e3a}}
 @keyframes in{from{opacity:0;scale:.6}}@media(prefers-reduced-motion:reduce){.me,.say{transition:none;animation:none}}@media print{:host{display:none}}`;
 const get = (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set = (k, v) => { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch { /* storage blocked */ } };
 
 export function startBuddy(site, { greet = false } = {}) {
-  const still = matchMedia("(prefers-reduced-motion: reduce)").matches, host = document.createElement("div"), root = host.attachShadow({ mode: "open" });
-  root.innerHTML = `<style>${CSS}</style><div class="me"><canvas aria-hidden="true"></canvas><button type="button" class="hit" aria-expanded="false"></button><div class="say" role="status" hidden><p></p><div class="acts" hidden><button type="button" data-do="swap"></button><button type="button" data-do="film"></button><button type="button" data-do="rest"></button></div></div></div><button type="button" class="call" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#5b7cf0" d="M12 2c3 4.6 6.6 7.6 6.6 12.1a6.6 6.6 0 0 1-13.2 0C5.4 9.6 9 6.6 12 2z"/><circle cx="9.7" cy="14" r="1.2" fill="#fff"/><circle cx="14.3" cy="14" r="1.2" fill="#fff"/></svg></button>`;
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches, host = Object.assign(document.createElement("div"), { id: "hugo-buddy" }), root = host.attachShadow({ mode: "open" });
+  root.innerHTML = `<style>${CSS}</style><div class="me"><canvas aria-hidden="true"></canvas><button type="button" class="hit" aria-expanded="false"></button><div class="say glass" role="status" hidden><p></p><div class="acts" hidden><button type="button" data-do="swap"></button><button type="button" data-do="film"></button><button type="button" data-do="rest"></button></div></div></div><button type="button" class="call glass" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#5b7cf0" d="M12 2c3 4.6 6.6 7.6 6.6 12.1a6.6 6.6 0 0 1-13.2 0C5.4 9.6 9 6.6 12 2z"/><circle cx="9.7" cy="14" r="1.2" fill="#fff"/><circle cx="14.3" cy="14" r="1.2" fill="#fff"/></svg></button>`;
   const $ = (q) => root.querySelector(q), me = $(".me"), canvas = $("canvas"), hit = $(".hit"), say = $(".say"), text = $(".say p"), acts = $(".acts"), call = $(".call");
   let gl; try { gl = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "low-power" }); } catch { return null; }
   document.body.append(host);
@@ -52,15 +56,17 @@ export function startBuddy(site, { greet = false } = {}) {
   // Never stand on something people may want to press: walk to the free side, or else crouch and only peek out.
   const busy = (s) => { const x0 = spot(s) + W * 0.2, y0 = innerHeight - lift; return [0, 0.5, 1].some((i) => [0.12, 0.38, 0.6].some((k) => document.elementsFromPoint(x0 + W * 0.6 * i, y0 - H * k).some((e) => !host.contains(e) && e !== host && e.closest("a,button,input,select,textarea,label,summary,[role=button],[role=tab]")))); };
   const manners = () => { if (Math.abs(goal - x) > 3 || !say.hidden) return; let shy = busy(side); if (shy && !busy(1 - side)) { shy = false; side = 1 - side; goal = spot(side); if (still) { x = goal; place(); } go(); } crouch = shy; if (!rested) me.classList.toggle("duck", crouch); };
+  // Kính trong hay kính tối là theo màu nền trang ở đúng chỗ khung thoại hiện ra.
+  const shade = () => { let dark = document.documentElement.classList.contains("dark"); const at = Math.max(20, Math.min(innerWidth - 20, x + (x > innerWidth / 2 ? -40 : 120))); for (let n = document.elementsFromPoint(at, innerHeight - lift - H - 50).find((e) => e !== host); n; n = n.parentElement) { const v = getComputedStyle(n).backgroundColor.match(/^rgba?\((\d+), (\d+), (\d+)(?:, ([\d.]+))?\)/); if (v && (v[4] === undefined || +v[4] > 0.6)) { dark = v[1] * 0.3 + v[2] * 0.59 + v[3] * 0.11 < 128; break; } } say.classList.toggle("dark", dark); call.classList.toggle("dark", dark); };
   const hush = () => { say.hidden = true; acts.hidden = true; me.classList.toggle("duck", crouch); hit.setAttribute("aria-expanded", "false"); clearTimeout(shut); };
   const speak = (line_, { menu = false, ms = Math.max(4200, spoken(line_) * 1000 + 1800) } = {}) => {
     const c = ui(); words = line_; text.textContent = line_; acts.hidden = !menu; hit.setAttribute("aria-expanded", String(menu)); acts.querySelectorAll("button").forEach((b) => { b.textContent = c[b.dataset.do]; });
-    say.classList.toggle("right", x > innerWidth / 2); say.hidden = false; me.classList.remove("duck"); clearTimeout(shut); if (!menu) shut = setTimeout(hush, ms);
+    shade(); say.classList.toggle("right", x > innerWidth / 2); say.hidden = false; me.classList.remove("duck"); clearTimeout(shut); if (!menu) shut = setTimeout(hush, ms);
   };
   const cast = (who) => { m?.removeFromParent(); id = who; m = createFriend(id); scene.add(m); hit.setAttribute("aria-label", ui().talk(names()[id])); m.userData.ready.then(() => { if (!still) jump(m, 0.45); act({ gesture: "wave", mood: "joy" }, 2600); }).catch(() => {}); return m.userData.ready; };
 
   const draw = (now) => {
-    raf = 0; if (document.hidden || host.hidden || me.hidden) return;
+    raf = 0; if (document.hidden || host.hidden || me.hidden || !host.getClientRects().length) return;
     if (now - last < 31) { raf = requestAnimationFrame(draw); return; }
     const dt = Math.min(0.05, (now - last) / 1000 || 0.03), idle = now - awake; last = now;
     const gap = goal - x, walking = !still && Math.abs(gap) > 3; if (walking) { x += Math.sign(gap) * Math.min(Math.abs(gap), 95 * dt); place(); } me.classList.toggle("walk", walking);
@@ -90,7 +96,7 @@ export function startBuddy(site, { greet = false } = {}) {
     if (job === "film") { hush(); playFilm(site).then(() => act({ gesture: "cheer", mood: "joy" })); }
     if (job === "rest") { act({ gesture: "wave", mood: "calm" }, 1800); speak(ui().bye); setTimeout(() => { hush(); set(REST, "1"); away(true); call.focus({ preventScroll: true }); }, 1700); }
   });
-  const away = (gone) => { me.hidden = gone; call.hidden = !gone; call.setAttribute("aria-label", ui().call); if (gone) { lift = 0; x = goal = 0; place(); } else go(); };
+  const away = (gone) => { me.hidden = gone; call.hidden = !gone; shade(); call.setAttribute("aria-label", ui().call); if (gone) { lift = 0; x = goal = 0; place(); } else go(); };
   call.addEventListener("click", () => { set(REST, ""); x = goal = spot(side); place(); floor(); away(false); if (!m) cast(id); act({ gesture: "wave", mood: "joy" }, 2600); speak(ui().me(names()[id])); hit.focus({ preventScroll: true }); });
 
   size(); floor(); manners(); if (get(REST)) away(true); else cast(id).then(() => { if (greet) setTimeout(() => speak(ui().me(names()[id])), 700); }).catch(() => { host.hidden = true; });

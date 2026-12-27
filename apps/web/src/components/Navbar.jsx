@@ -9,12 +9,12 @@ import { getMemberSession, isAdminAuthenticated, isMemberAuthenticated } from ".
 import { christmasOpen } from "../data/season";
 import "./navbar.css";
 
-// Mỗi mục là một phần của trang chủ; làng Giáng Sinh chỉ hiện khi đang mùa.
-const PLACES = ["web", "how", "works", "tools", "faq", "contact"];
+// Chỉ những chỗ hay tìm nhất, phần khác cuộn là gặp; làng Giáng Sinh chỉ hiện khi đang mùa.
+const PLACES = ["web", "works", "contact"];
 export const PLACE_NAMES = {
-  vi: { web: "Website", works: "Dự án", how: "Cách làm", christmas: "Giáng Sinh", tools: "Tiện ích", faq: "Hỏi đáp", contact: "Liên hệ" },
-  en: { web: "Websites", works: "Projects", how: "How it works", christmas: "Christmas", tools: "Tools", faq: "Q&A", contact: "Contact" },
-  zh: { web: "网站", works: "项目", how: "做法", christmas: "圣诞", tools: "工具", faq: "问答", contact: "联系" },
+  vi: { web: "Website", works: "Dự án", christmas: "Giáng Sinh", contact: "Liên hệ" },
+  en: { web: "Websites", works: "Projects", christmas: "Christmas", contact: "Contact" },
+  zh: { web: "网站", works: "项目", christmas: "圣诞", contact: "联系" },
 };
 const COPY = { vi: { login: "Đăng nhập", account: "Tài khoản" }, en: { login: "Sign in", account: "Account" }, zh: { login: "登录", account: "账户" } };
 const SHORT = { vi: "VI", en: "EN", zh: "中" };
@@ -53,7 +53,8 @@ export default function Navbar() {
   }, []);
   useEffect(() => { setHidden(false); sheet.current?.close(); }, [pathname, hash]);
 
-  const places = PLACES.map((id) => <Link key={id} to={`/#${id}`}>{names[id]}</Link>).concat(christmasOpen() ? <Link key="christmas" to="/christmas">{names.christmas}</Link> : []);
+  const places = PLACES.map((id) => <Link key={id} to={`/#${id}`}>{names[id]}</Link>);
+  if (christmasOpen()) places.unshift(<Link key="christmas" to="/christmas">{names.christmas}</Link>);
   const theme = <button type="button" className="nv-icon" onClick={toggleTheme} aria-label={dark ? t("navbar.lightMode", "Giao diện sáng") : t("navbar.darkMode", "Giao diện tối")}>{dark ? <Sun size={20} aria-hidden="true" /> : <Moon size={20} aria-hidden="true" />}</button>;
   const account = <Link className="nv-account" to={home} title={session?.displayName}>{session?.avatarUrl ? <img src={session.avatarUrl} alt="" referrerPolicy="no-referrer" /> : <UserRound size={17} aria-hidden="true" />}<span>{session ? c.account : c.login}</span></Link>;
   const brand = <Link to="/" className="nv-brand" aria-label="Hugo Studio"><HugoLogo className="h-7 w-7" /><span translate="no">Hugo Studio</span></Link>;
