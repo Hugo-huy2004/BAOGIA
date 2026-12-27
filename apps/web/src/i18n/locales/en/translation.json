@@ -93,12 +93,12 @@
         "answer": "There are three. Hugo One is a single page. Hugo Story has four. Hugo Flow+ adds one feature, such as appointments, and an admin page of its own."
       },
       {
-        "question": "Does an SEO-ready website guarantee the first page of Google?",
-        "answer": "No. Nobody can promise a ranking, me included. An SEO-ready site helps search engines read it correctly; ranking also depends on the content, trust and who is searching."
+        "question": "Will people find my website on Google?",
+        "answer": "I write each page around the questions your visitors really ask, so Google and answer apps read it correctly. Which position it gets, nobody can promise, me included."
       },
       {
-        "question": "How is AEO different from SEO?",
-        "answer": "SEO helps a page get found in search engines. AEO helps AI assistants quote the right answer from it and name the source. Both share one base: clear content, labelled data and a page that can be read straight away."
+        "question": "Who owns the website when it is done?",
+        "answer": "You do. The domain and hosting are in your name, and you receive the full source code."
       },
       {
         "question": "What are Hugo Lab, QR Hugo and Kairo for?",
@@ -1050,7 +1050,7 @@
           },
           {
             "title": "A name and description for every page",
-            "body": "So search engines can read the content."
+            "body": "So visitors open the page they need."
           },
           {
             "title": "The complete source code",

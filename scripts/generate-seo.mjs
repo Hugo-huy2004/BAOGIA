@@ -160,10 +160,12 @@ function buildLocale(lang, prefix, { emit = true, only = null } = {}) {
       path: "/",
       title: home.seoTitle,
       description: home.meta,
+      keywords: home.keywords,
       body: () =>
-        `<h1>${esc(home.h1.join(" "))}</h1><p>${esc(home.lede)}</p>` +
+        `<h1>${esc(home.h1.join(" "))}</h1><p>${esc(home.meta)}</p>` +
+        home.film.scenes.map(([, big, small]) => `<h2>${esc(big)}</h2><p>${esc(small)}</p>`).join("") +
         `<h2>${esc(home.kinds)}</h2>` + plans.map((p) => `<h3><a href="${prefix}${p.path}">${esc(p.name)}</a></h3><p>${esc(p.lede)}</p>${gets(p)}`).join("") +
-        [home.seo, home.aeo].map((x) => `<h2>${esc(x.q)}</h2><p>${esc(x.a)}</p><ul>${x.list.map(([name, text]) => `<li>${esc(name)}: ${esc(text)}</li>`).join("")}</ul>`).join("") + `<p>${esc(home.honest)}</p>` +
+        `<h2>${esc(home.how.q)}</h2><p>${esc(home.how.a)}</p><ul>${home.how.list.map(([name, text]) => `<li>${esc(name)}: ${esc(text)}</li>`).join("")}</ul>` +
         `<h2>${esc(home.steps)}</h2><ol>${home.stepList.map(([name, text]) => `<li>${esc(name)}: ${esc(text)}</li>`).join("")}</ol>` +
         `<h2>${esc(home.works)}</h2><ul>${projects.map((pr) => `<li><a href="${prefix}/project/${pr.id}">${esc(pr.title)}</a>: ${esc(item(pr.id, "tagline", pr.tagline))}</li>`).join("")}</ul>` +
         `<h2>${esc(village.market)}</h2><ul>${toolList.map((tool) => `<li><a href="${tool.href}">${esc(tool.name)}</a>: ${esc(tool.text)}</li>`).join("")}</ul>` +
@@ -226,7 +228,7 @@ function buildLocale(lang, prefix, { emit = true, only = null } = {}) {
       path: `/project/${pr.id}`,
       title: `${pr.title} — ${t.projectsPage.kicker} · Hugo Studio`,
       description: clampSentences(item(pr.id, "summary", pr.summary)),
-      priority: "0.6",
+      keywords: [pr.title, item(pr.id, "tagline", pr.tagline), ...(pr.stack || []), "Hugo Studio", "Hugo Wishpax"].join(", "),
       body: () =>
         `<h1>${esc(pr.title)}</h1><p>${esc(item(pr.id, "summary", pr.summary))}</p>` +
         `<p>${esc(kindLabel(pr.kind))} · ${esc(item(pr.id, "role", pr.role))} · ${esc(periodText(pr.period))}</p>` +
@@ -241,7 +243,10 @@ function buildLocale(lang, prefix, { emit = true, only = null } = {}) {
         description: item(pr.id, "summary", pr.summary),
         url: `${ORIGIN}/project/${pr.id}`,
         ...(pr.url ? { sameAs: [pr.url] } : {}),
-        author: { "@type": "Person", name: "Hugo Wishpax" },
+        image: ogImageFor(`/project/${pr.id}`).url,
+        inLanguage: lang,
+        keywords: (pr.stack || []).join(", "),
+        author: { "@id": `${ORIGIN}/#hugo` },
       }),
     });
   }

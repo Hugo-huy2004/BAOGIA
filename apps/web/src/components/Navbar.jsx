@@ -10,11 +10,11 @@ import { christmasOpen } from "../data/season";
 import "./navbar.css";
 
 // Mỗi mục là một phần của trang chủ; làng Giáng Sinh chỉ hiện khi đang mùa.
-const PLACES = ["web", "seo", "works", "tools", "faq", "contact"];
+const PLACES = ["web", "how", "works", "tools", "faq", "contact"];
 export const PLACE_NAMES = {
-  vi: { web: "Website", works: "Dự án", seo: "SEO & AEO", christmas: "Giáng Sinh", tools: "Tiện ích", faq: "Hỏi đáp", contact: "Liên hệ" },
-  en: { web: "Websites", works: "Projects", seo: "SEO & AEO", christmas: "Christmas", tools: "Tools", faq: "Q&A", contact: "Contact" },
-  zh: { web: "网站", works: "项目", seo: "SEO & AEO", christmas: "圣诞", tools: "工具", faq: "问答", contact: "联系" },
+  vi: { web: "Website", works: "Dự án", how: "Cách làm", christmas: "Giáng Sinh", tools: "Tiện ích", faq: "Hỏi đáp", contact: "Liên hệ" },
+  en: { web: "Websites", works: "Projects", how: "How it works", christmas: "Christmas", tools: "Tools", faq: "Q&A", contact: "Contact" },
+  zh: { web: "网站", works: "项目", how: "做法", christmas: "圣诞", tools: "工具", faq: "问答", contact: "联系" },
 };
 const COPY = { vi: { login: "Đăng nhập", account: "Tài khoản" }, en: { login: "Sign in", account: "Account" }, zh: { login: "登录", account: "账户" } };
 const SHORT = { vi: "VI", en: "EN", zh: "中" };

@@ -93,12 +93,12 @@
         "answer": "Có ba kiểu. Hugo One là một trang. Hugo Story có bốn trang. Hugo Flow+ có thêm một chức năng, như lịch hẹn, và trang quản lý riêng."
       },
       {
-        "question": "Làm website chuẩn SEO có chắc lên trang đầu Google không?",
-        "answer": "Không ai hứa trước được thứ hạng, kể cả mình. Trang chuẩn SEO giúp máy tìm kiếm đọc và hiểu đúng nội dung; thứ hạng còn tuỳ nội dung, độ tin cậy và người tìm."
+        "question": "Trang làm xong có dễ tìm trên Google không?",
+        "answer": "Mình viết mỗi trang theo đúng câu khách hay hỏi, để Google và các trợ lý hỏi đáp đọc đúng. Còn đứng thứ mấy thì không ai hứa trước được, kể cả mình."
       },
       {
-        "question": "AEO khác SEO ở chỗ nào?",
-        "answer": "SEO giúp trang được tìm thấy trên máy tìm kiếm. AEO giúp trợ lý AI trích đúng câu trả lời từ trang và dẫn nguồn. Hai việc dùng chung một nền: nội dung rõ, dữ liệu có nhãn, trang đọc được ngay."
+        "question": "Làm xong thì website thuộc về ai?",
+        "answer": "Thuộc về bạn. Tên miền và nơi lưu trữ đứng tên bạn, và bạn nhận trọn bộ mã nguồn."
       },
       {
         "question": "Hugo Lab, QR Hugo và Kairo dùng để làm gì?",
@@ -1050,7 +1050,7 @@
           },
           {
             "title": "Tên và mô tả riêng cho từng trang",
-            "body": "Để công cụ tìm kiếm đọc được nội dung."
+            "body": "Để khách mở đúng trang mình cần."
           },
           {
             "title": "Trọn bộ mã nguồn",
