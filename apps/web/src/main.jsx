@@ -13,6 +13,7 @@ import { liquidPress } from './lib/liquidGlass/LiquidPressEngine'
 import { QueryClientProvider } from '@tanstack/react-query'
 import { queryClient } from './lib/queryClient'
 import { purgeRetiredData } from './lib/purgeRetiredData'
+import { startMascots } from './mascots/index.js'
 
 // donate.hugowishpax.studio chỉ là địa chỉ ngắn: API không nhận origin này (CORS),
 // nên luôn đưa về trang ủng hộ trên www. vercel.json cũng chuyển hướng ở tầng CDN.
@@ -69,6 +70,10 @@ const renderApp = () => {
 // Mount the shell immediately so a large translation file never blocks the
 // first paint; the eager core bundle covers the navbar/footer shown meanwhile.
 renderApp()
+// 12 nhân vật: phim mở đầu ở trang chủ (một lần), rồi một bạn đi cùng ở mọi trang. Không vào khung nhúng và trang quản trị.
+if (window.self === window.top && !/^\/admin(\/|$)/.test(window.location.pathname)) {
+  startMascots('studio', { film: /^\/((vi|en|zh)\/?)?$/.test(window.location.pathname) })
+}
 // Báo cho "gác khởi động" trong index.html biết bundle đã chạy tới đây.
 window.__hugoBooted = true
 try { sessionStorage.removeItem('hugo_boot_retry') } catch { /* ignore */ }

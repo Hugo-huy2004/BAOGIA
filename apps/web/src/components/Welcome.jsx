@@ -5,6 +5,7 @@ import { Check, ChevronLeft } from "lucide-react";
 import { changeAppLanguage } from "../i18n/config";
 import { getStoredAppLanguage, languageCode, SELECTABLE_LANGUAGES } from "../i18n/languages";
 import { readConsent, saveConsent } from "../utils/consent";
+import { filmDone } from "../mascots/index.js";
 import "./welcome.css";
 
 // Lần đầu ghé: chọn ngôn ngữ, rồi chọn cookie. Mở lại từ chân trang bằng sự kiện "hugo:welcome".
@@ -17,8 +18,10 @@ const HELLO = { vi: "Xin chào", en: "Hello", zh: "你好" };
 
 export default function Welcome() {
   const { i18n } = useTranslation(), lang = languageCode(i18n.resolvedLanguage || i18n.language), c = COPY[lang] || COPY.en;
-  const box = useRef(null), [step, setStep] = useState(() => (readConsent() ? null : getStoredAppLanguage() ? "cookies" : "language"));
+  const box = useRef(null), [step, setStep] = useState(null);
 
+  // Phim mở đầu chiếu xong rồi mới hỏi.
+  useEffect(() => { let gone = false; filmDone.then(() => { if (!gone && !readConsent()) setStep(getStoredAppLanguage() ? "cookies" : "language"); }); return () => { gone = true; }; }, []);
   useEffect(() => { const open = () => setStep("cookies"); window.addEventListener("hugo:welcome", open); return () => window.removeEventListener("hugo:welcome", open); }, []);
   useEffect(() => { if (step && !box.current?.open) box.current?.showModal(); }, [step]);
   if (!step) return null;
