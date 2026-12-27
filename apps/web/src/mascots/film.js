@@ -1,8 +1,8 @@
 // The opening film: plays by itself on the first visit, can be skipped from the first second, comes back from the friend's menu.
 const SEEN = "hugo-film-seen", T = {
-  vi: { skip: "Bỏ qua", on: "Bật tiếng", off: "Tắt tiếng", name: "Phim mở đầu" },
-  en: { skip: "Skip", on: "Sound on", off: "Mute", name: "Opening film" },
-  zh: { skip: "跳过", on: "打开声音", off: "静音", name: "开场短片" },
+  vi: { skip: "Bỏ qua", on: "Bật tiếng", off: "Tắt tiếng", name: "Phim mở đầu", by: "Giọng đọc" },
+  en: { skip: "Skip", on: "Sound on", off: "Mute", name: "Opening film", by: "Voices" },
+  zh: { skip: "跳过", on: "打开声音", off: "静音", name: "开场短片", by: "配音" },
 };
 // [from, to, line]; the voices are Vietnamese, every language gets its own subtitles.
 const STORY = [
@@ -12,12 +12,15 @@ const STORY = [
   [15.6, 17.9, { vi: "Khoan! Khoan! Đợi tui với!", en: "Wait! Wait! Wait for me!", zh: "等等！等等！等等我！" }],
   [19.2, 20.4, { vi: "Oa!", en: "Whoa!", zh: "哇！" }],
   [20.8, 22.6, { vi: "Tui mang chìa khoá nè!", en: "I brought the keys!", zh: "我带了钥匙！" }],
-  [23.1, 24.6, { vi: "Bạn mang nước mát.", en: "One brings cool water.", zh: "有人带来清水。" }],
-  [24.8, 26.9, { vi: "Bạn ôm theo một cuốn sách.", en: "One hugs a book.", zh: "有人抱着一本书。" }],
+  [22.9, 24.5, { vi: "Mình có nước mát nè!", en: "I've got cool water!", zh: "我带了清凉的水！" }],
+  [24.8, 27.0, { vi: "Còn mình có một cuốn sách!", en: "And I've got a book!", zh: "我呢，有一本书！" }],
   [27.8, 30.5, { vi: "Ưm… ngủ thêm chút nữa đi mà…", en: "Mmm… just a little more sleep…", zh: "嗯……再睡一会儿嘛……" }],
   [30.5, 32.4, { vi: "Nhìn nè! Đẹp trai chưa?", en: "Look at me! Handsome, right?", zh: "看我！帅不帅？" }],
+  [32.4, 33.7, { vi: "Cảm động quá à!", en: "I'm so touched!", zh: "太感动了！" }],
   [33.7, 36.1, { vi: "Hề hề hề… tui có cái này hay lắm!", en: "Heh heh heh… I've got something good!", zh: "嘿嘿嘿……我有个好东西！" }],
+  [36.1, 37.4, { vi: "Ủa? Trái hay phải ta?", en: "Huh? Left or right?", zh: "咦？左边还是右边？" }],
   [37.4, 39.0, { vi: "Trễ năm phút rồi đó nha!", en: "You're five minutes late!", zh: "迟到五分钟了哦！" }],
+  [39.0, 40.2, { vi: "Dễ thương quá đi!", en: "How adorable!", zh: "太可爱啦！" }],
   [40.2, 41.6, { vi: "Bay thôi!", en: "Let's fly!", zh: "飞吧！" }],
   [42.8, 44.8, { vi: "Mỗi người một chút sáng.", en: "Each of them, a little light.", zh: "每个人都有一点光。" }],
   [45.0, 48.4, { vi: "Đứng cạnh nhau… là thành cả bầu trời.", en: "Side by side… a whole sky.", zh: "站在一起……就是整片天空。" }],
@@ -32,6 +35,7 @@ const CSS = `:host{all:initial}dialog{position:fixed;inset:0;width:100%;height:1
 video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.end{position:absolute;inset:auto 0 0;height:38%;background:linear-gradient(transparent,rgb(6 9 30/.72));pointer-events:none}
 p{position:absolute;left:50%;bottom:calc(max(20px,env(safe-area-inset-bottom)) + 72px);width:min(720px,88vw);margin:0;translate:-50% 0;text-align:center;font-size:clamp(18px,2.4vw,26px);text-wrap:balance;text-shadow:0 2px 12px rgb(0 0 0/.65)}
 .row{position:absolute;right:max(16px,env(safe-area-inset-right));left:max(16px,env(safe-area-inset-left));bottom:max(20px,env(safe-area-inset-bottom));display:flex;justify-content:space-between;gap:12px}
+small{position:absolute;top:max(14px,env(safe-area-inset-top));right:max(18px,env(safe-area-inset-right));font-size:13px;opacity:.75;text-shadow:0 1px 6px rgb(0 0 0/.7)}
 button{min-height:48px;padding:0 22px;border:0;border-radius:999px;background:rgb(10 15 46/.62);color:#fff;font:inherit;cursor:pointer}button:hover{background:rgb(10 15 46/.85)}button:focus-visible{outline:3px solid #ffd479;outline-offset:2px}button.call{background:#ffd479;color:#1b1440}
 i{position:absolute;inset:auto 0 0;height:3px;background:#ffd479;transform-origin:0 0;transform:scaleX(0)}`;
 
@@ -49,7 +53,7 @@ export function playFilm(site) {
   playing ||= new Promise((done) => {
     const lang = pageLang(), t = T[lang], lines = [...STORY, [50.9, 56.2, ENDING[site]]], back = document.activeElement;
     const host = document.createElement("div"), root = host.attachShadow({ mode: "open" }), shape = innerHeight > innerWidth ? "tall" : "wide";
-    root.innerHTML = `<style>${CSS}</style><dialog aria-label="${t.name}"><video playsinline preload="auto" poster="/mascots/film-${shape}.jpg" src="/mascots/film-${shape}.mp4"></video><div class="end"></div><p aria-live="off"></p><div class="row"><button type="button" class="sound"></button><button type="button" class="skip" autofocus>${t.skip}</button></div><i></i></dialog>`;
+    root.innerHTML = `<style>${CSS}</style><dialog aria-label="${t.name} · elevenlabs.io"><video playsinline preload="auto" poster="/mascots/film-${shape}.jpg" src="/mascots/film-${shape}.mp4"></video><div class="end"></div><small>${t.by}: elevenlabs.io</small><p aria-live="off"></p><div class="row"><button type="button" class="sound"></button><button type="button" class="skip" autofocus>${t.skip}</button></div><i></i></dialog>`;
     document.body.append(host);
     ["pointerdown", "pointerup", "click", "keydown"].forEach((k) => host.addEventListener(k, (e) => e.stopPropagation()));   // the page behind must not start its own music
     const box = root.querySelector("dialog"), film = root.querySelector("video"), words = root.querySelector("p"), sound = root.querySelector(".sound"), bar = root.querySelector("i"); let over = false, raf = 0;
