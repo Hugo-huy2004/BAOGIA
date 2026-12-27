@@ -6,6 +6,7 @@ import { spawnSync } from 'node:child_process';
 
 const CHECKS = [
   { name: 'lint', cmd: 'npm', args: ['run', 'lint'] },
+  { name: 'check:audit', cmd: 'npm', args: ['run', 'check:audit'] }, // CI cũng chặn bước này
   { name: 'check:imports', cmd: 'npm', args: ['run', 'check:imports'] },
   { name: 'check:app-standard', cmd: 'npm', args: ['run', 'check:app-standard'] },
   { name: 'check:gateway', cmd: 'npm', args: ['run', 'check:gateway'] },

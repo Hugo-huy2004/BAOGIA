@@ -38,7 +38,11 @@ let hot = 0;      // số giây liên tiếp vượt ngưỡng
 let lastRps = 0;
 let lastLagMs = 0;
 
+// Máy yếu có thể bật/hạ khiên cả chục lần một ngày: cùng một câu chỉ nhắn 6 giờ một lần, log vẫn đủ.
+const told = new Map();
 function alert(text) {
+  if (Date.now() - (told.get(text) || 0) < 6 * 60 * 60 * 1000) return;
+  told.set(text, Date.now());
   sendTelegramAlert(`🛡️ <b>Khiên tải</b>: ${text}\nreq/s: <b>${lastRps}</b> · nền: <b>${baseline.toFixed(1)}</b> · lag p99: <b>${lastLagMs}ms</b>`)
     .catch(() => {});
 }

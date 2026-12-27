@@ -44,7 +44,7 @@ export function touchActivity(email, path = '') {
     'push.opened': { $add: [{ $ifNull: ['$push.opened', 0] }, { $cond: [answered, 1, 0] }] },
     'push.ignored': { $cond: [answered, 0, { $ifNull: ['$push.ignored', 0] }] },
     lastActiveAt: now,
-  } }], { upsert: true }).catch(() => {}); // theo dõi hỏng không được làm hỏng request
+  } }], { upsert: true, updatePipeline: true }).catch(() => {}); // theo dõi hỏng không được làm hỏng request
 }
 
 export function markPushSent(email) {

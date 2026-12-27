@@ -127,14 +127,13 @@ const DataSchema = new mongoose.Schema(
 
 // Contact numbers are private operational data. Keep them encrypted at rest;
 // only server-side code and authenticated admin responses ever see plaintext.
-DataSchema.pre('save', function encryptPrivateContact(next) {
+DataSchema.pre('save', function encryptPrivateContact() {
   if (this.isModified('profile.zaloNumber') && this.profile?.zaloNumber) {
     this.profile.zaloNumber = encryptText(this.profile.zaloNumber);
   }
-  next();
 });
 
-DataSchema.pre('findOneAndUpdate', function encryptUpdatedPrivateContact(next) {
+DataSchema.pre('findOneAndUpdate', function encryptUpdatedPrivateContact() {
   const update = this.getUpdate();
   const candidates = [update, update?.$set].filter(Boolean);
 
@@ -146,7 +145,6 @@ DataSchema.pre('findOneAndUpdate', function encryptUpdatedPrivateContact(next) {
       candidate['profile.zaloNumber'] = encryptText(candidate['profile.zaloNumber']);
     }
   }
-  next();
 });
 
 function decryptPrivateContact(doc) {

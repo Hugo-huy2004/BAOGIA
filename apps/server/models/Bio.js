@@ -353,13 +353,12 @@ const SENSITIVE_FIELDS = [
   'locationGeocode'
 ];
 
-BioSchema.pre('save', function (next) {
+BioSchema.pre('save', function () {
   for (const field of SENSITIVE_FIELDS) {
     if (this.isModified(field) && typeof this[field] === 'string' && this[field]) {
       this[field] = encryptText(this[field]);
     }
   }
-  next();
 });
 
 function decryptBioFields(doc) {

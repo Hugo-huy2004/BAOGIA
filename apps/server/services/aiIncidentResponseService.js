@@ -1,9 +1,13 @@
 import { createHash } from 'node:crypto';
+import ErrorLog from '../models/ErrorLog.js';
 import { logError } from '../utils/alert.js';
 import { sendTelegramAlert } from './telegramService.js';
 import { createAndRunAIWorkforceTask } from './aiWorkforceService.js';
 
 const INCIDENT_COOLDOWN_MS = 5 * 60 * 1000;
+// Cùng một lỗi chỉ nhắn Telegram và gọi AI một lần mỗi ngày; các lần sau vẫn ghi vào sổ lỗi.
+// Tra trong DB chứ không trong RAM: Render free khởi động lại nhiều lần mỗi ngày.
+const REPEAT_WINDOW_MS = 24 * 60 * 60 * 1000;
 const MAX_NEW_INCIDENTS_PER_HOUR = 20;
 const recentIncidents = new Map();
 const hourlyIncidents = [];
@@ -104,6 +108,11 @@ export async function reportSpecialistIncident({ specialist, event } = {}) {
   const incidentKey = fingerprint(specialist, safeEvent);
   if (!canOpenIncident(incidentKey)) return { skipped: 'throttled', fingerprint: incidentKey };
 
+  const known = await ErrorLog.exists({
+    createdAt: { $gte: new Date(Date.now() - REPEAT_WINDOW_MS) },
+    'meta.fingerprint': incidentKey,
+  }).catch(() => null);
+
   const specialistName = specialist === 'server_specialist' ? 'Server Specialist' : 'UI Specialist';
   const route = [safeEvent.method, safeEvent.path].filter(Boolean).join(' ');
   const telegramMessage = [
@@ -120,7 +129,7 @@ export async function reportSpecialistIncident({ specialist, event } = {}) {
   ].filter(Boolean).join('\n');
 
   await Promise.allSettled([
-    sendTelegramAlert(telegramMessage),
+    known ? null : sendTelegramAlert(telegramMessage),
     logError({
       level: 'error',
       source: specialist,
@@ -138,6 +147,8 @@ export async function reportSpecialistIncident({ specialist, event } = {}) {
       },
     }),
   ]);
+
+  if (known) return { skipped: 'known', fingerprint: incidentKey };
 
   const task = await createAndRunAIWorkforceTask({
     agentKey: specialist,
